@@ -177,6 +177,14 @@ class TestBskySelectionAndWeeklyDraft(unittest.TestCase):
             rec["record"]["embed"]["external"]["uri"],
             "https://ctsignal.org/week/2026-W48",
         )
+        long_rec = bsky_week.build(
+            "2026-W48",
+            "CT Signal: " + ("A long finding about Connecticut housing. " * 8),
+            did="did:plc:test",
+        )
+        long_text = long_rec["record"]["text"]
+        self.assertIn("https://ctsignal.org/week/2026-W48", long_text)
+        self.assertLessEqual(len(long_text), 300)
 
     def test_weekly_social_draft_has_all_four_channels_and_bsky_cap(self):
         cards_data = json.loads((ROOT / "output" / "cards.json").read_text())["cards"]
