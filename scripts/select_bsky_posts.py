@@ -2,15 +2,19 @@
 
 Prevents the social feed from turning into a repetitive weather ticker:
   1. Weather cards require BOTH a large anomaly (>= 5.0°F) AND a material
-     shift from the prior snapshot (>= 1.5°F) — plus a 48h cooldown if
+     shift from the prior snapshot (>= 1.0°F) — plus a 48h cooldown if
      weather was already posted recently.
   2. Desk rotation: Connecticut local/stackup stories rank ahead of US macro,
      and at most one card per topic is selected per cycle; if the newest recent
      post on the feed was from a given topic, other topics rotate ahead.
+  3. Monday fallback: when no card clears the gate, post the latest weekly
+     brief once, so the feed stays alive without a weather ticker.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
+import re
 import sys
 
 
@@ -39,11 +43,33 @@ def _weather_material(card: dict, prev_card: dict | None,
     if prev_card is not None:
         try:
             prev_val = float((prev_card.get("answer_values") or {}).get("value"))
-            if abs(cur_val - prev_val) < 1.5:
+            if abs(cur_val - prev_val) < 1.0:
                 return False
         except (TypeError, ValueError):
             pass
     return True
+
+
+def weekly_post_issue(
+    now: dt.datetime,
+    feed: list[tuple[str, dt.datetime]],
+    latest_issue: str,
+) -> str | None:
+    """Return the latest weekly issue only on Monday UTC, when it matches the
+    week that just ended and no post already links it in the last 7 days."""
+    latest_issue = re.sub(r"\.html$", "", (latest_issue or "").strip())
+    if now.weekday() != 0 or not latest_issue:
+        return None
+    expected = (now.date() - dt.timedelta(days=1)).isocalendar()
+    expected_issue = f"{expected.year}-W{expected.week:02d}"
+    if latest_issue != expected_issue:
+        return None
+    needle = f"/week/{latest_issue}"
+    cut7 = now - dt.timedelta(days=7)
+    for text, when in feed:
+        if needle in (text or "") and when >= cut7:
+            return None
+    return latest_issue
 
 
 def select_candidates(

@@ -36,7 +36,8 @@ explains a number can hand the reader the rows behind it.
   source line, brand colors) rendered from data already in the card.
 - Idempotent social poster keyed on card IDs (`.posted.json` state): Bluesky
   → X → weekly LinkedIn digest post. OG tags from Phase 1 make even manual
-  shares look produced.
+  shares look produced. Bluesky posts material card changes; on Mondays, when
+  no card clears the gate, it posts the latest `/week` brief once.
 - Accounts: @ctsignal everywhere available; one branded avatar; bio = the
   methodology one-liner + link. Bluesky is live; X, LinkedIn and Instagram
   remain manual.

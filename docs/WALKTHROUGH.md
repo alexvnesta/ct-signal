@@ -32,7 +32,7 @@ weather update.”
 Checks run after the walkthrough: 19 representative pages at 320 px and 1280 px
 (no horizontal overflow, exactly one H1), Lighthouse mobile 100/100/100/100 on
 home, a current story, an indicator file, `/towns`, a topic desk and a town
-file, and 123 tests passing.
+file, and 125 tests passing.
 
 ---
 
@@ -363,7 +363,7 @@ These are committed and live on `ctsignal.org`:
    focusable mobile peer toggle, indicator provenance, and the 169-town
    invariant.
 
-Validation after these changes: 123 tests pass; 19 representative pages at
+Validation after these changes: 125 tests pass; 19 representative pages at
 320 px and 1280 px have no horizontal overflow and exactly one H1; Lighthouse
 mobile is 100/100/100/100 on home, a current story, an indicator file,
 `/towns`, a topic desk and a town file. The live deploy was verified after
@@ -480,16 +480,19 @@ The operational picture is mixed:
   roughly every 8 hours**. The site is current, but not as current as the
   README claimed.
 - Bluesky has been **quiet since 2026-11-26**. The selector's weather gate
-  requires ≥5°F anomaly and ≥1.5°F material shift, so the recent 5.0→5.1°F
-  moves do not post. The CI feed read was failing silently because the Python
-  heredoc consumed stdin; the feed is now passed through an environment
-  variable from the public AppView endpoint, and the step completes cleanly.
+  now requires ≥5°F anomaly and ≥1.0°F material shift, so the recent
+  5.0→5.1°F moves still do not post. The CI feed read was failing silently
+  because the Python heredoc consumed stdin; the feed is now passed through
+  an environment variable from the public AppView endpoint, and the step
+  completes cleanly. A Monday fallback posts the latest `/week` brief when no
+  card clears the gate, so the feed stays alive without a weather ticker.
 - Docs were stale on counts (18 indicators / 222 paths / 88 tests); they now
-  say 22 / 235 / 123.
+  say 22 / 235 / 125.
 
 The remaining gaps are the same ones the personas named: saved-town alerts,
-a newsletter archive beyond `/week`, bulk indicator export, a “cite this”
-action, and a decision on pageview measurement.
+a newsletter archive beyond `/week`, bulk indicator export, and a “cite this”
+action. Pageview measurement is already live through Vercel Web Analytics;
+the gap is reading the dashboard and acting on it, not installing a tracker.
 
 ## Bottom line
 

@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import pathlib
 import sys
@@ -120,6 +121,12 @@ class TestBskySelectionAndWeeklyDraft(unittest.TestCase):
         ]
         self.assertEqual(select_bsky_posts.select_candidates(cur_small_delta, prev), [])
 
+        # A 1.0°F shift now clears the loosened material gate.
+        cur_one_degree = [
+            {"id": "w1", "topic": "weather", "stream": "national", "answer_values": {"date": "2026-11-27", "value": 5.6}},
+        ]
+        self.assertEqual([c["id"] for c in select_bsky_posts.select_candidates(cur_one_degree, prev)], ["w1"])
+
         # +6.5°F moved +1.9°F from 4.6 -> passes unless weather cooldown active
         cur_big_jump = [
             {"id": "w1", "topic": "weather", "stream": "national", "answer_values": {"date": "2026-11-27", "value": 6.5}},
@@ -132,6 +139,44 @@ class TestBskySelectionAndWeeklyDraft(unittest.TestCase):
             cur_big_jump, prev, last_topic="housing", recent_weather=True, limit=2)
         self.assertEqual([c["id"] for c in picked], ["e1", "h1"])
         self.assertNotIn("w1", [c["id"] for c in picked])
+
+    def test_weekly_brief_post_is_monday_only_and_deduped(self):
+        now = dt.datetime(2026, 11, 30, 12, 0, tzinfo=dt.timezone.utc)
+        self.assertEqual(
+            select_bsky_posts.weekly_post_issue(now, [], "2026-W48"),
+            "2026-W48",
+        )
+        self.assertEqual(
+            select_bsky_posts.weekly_post_issue(now, [], "2026-W48.html"),
+            "2026-W48",
+        )
+        self.assertIsNone(select_bsky_posts.weekly_post_issue(
+            now,
+            [("brief https://ctsignal.org/week/2026-W48",
+              now - dt.timedelta(days=1))],
+            "2026-W48",
+        ))
+        self.assertIsNone(select_bsky_posts.weekly_post_issue(now, [], "2026-W47"))
+        self.assertIsNone(select_bsky_posts.weekly_post_issue(
+            dt.datetime(2026, 11, 29, 12, 0, tzinfo=dt.timezone.utc),
+            [], "2026-W48",
+        ))
+
+    def test_weekly_brief_payload_links_web_issue(self):
+        import bsky_week
+        rec = bsky_week.build(
+            "2026-W48",
+            "CT Signal: Stamford permitted 15.9% of Connecticut's new housing in 2025",
+            did="did:plc:test",
+        )
+        text = rec["record"]["text"]
+        self.assertIn("https://ctsignal.org/week/2026-W48", text)
+        self.assertLessEqual(len(text), 300)
+        self.assertEqual(rec["collection"], "app.bsky.feed.post")
+        self.assertEqual(
+            rec["record"]["embed"]["external"]["uri"],
+            "https://ctsignal.org/week/2026-W48",
+        )
 
     def test_weekly_social_draft_has_all_four_channels_and_bsky_cap(self):
         cards_data = json.loads((ROOT / "output" / "cards.json").read_text())["cards"]

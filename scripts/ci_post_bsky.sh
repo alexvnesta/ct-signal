@@ -28,7 +28,7 @@ if [ -z "$FEED" ]; then
   exit 0
 fi
 
-NEW=$(FEED="$FEED" python3 - <<'PY'
+OUT=$(FEED="$FEED" python3 - <<'PY'
 import datetime as dt, json, os, re, subprocess, sys
 from pathlib import Path
 
@@ -51,6 +51,7 @@ cut48 = now - dt.timedelta(hours=48)
 recent_ids = set()
 recent_weather = False
 last_topic = None
+feed_texts = []
 for item in feed.get("feed", []):
     rec = (item.get("post") or {}).get("record") or {}
     stamp = rec.get("createdAt") or ""
@@ -58,7 +59,9 @@ for item in feed.get("feed", []):
         when = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
     except ValueError:
         continue
-    ids = re.findall(r"/story/([0-9a-f]{12})", rec.get("text") or "")
+    text = rec.get("text") or ""
+    feed_texts.append((text, when))
+    ids = re.findall(r"/story/([0-9a-f]{12})", text)
     for cid in ids:
         topic = (by_id.get(cid) or {}).get("topic")
         if last_topic is None and topic:
@@ -73,11 +76,20 @@ picked = sel.select_candidates(
     recent_ids=recent_ids, last_topic=last_topic,
     recent_weather=recent_weather, limit=2,
 )
-print(" ".join(c["id"] for c in picked))
+try:
+    latest_issue = Path("output/digest/latest.txt").read_text().strip()
+except Exception:
+    latest_issue = ""
+week_post = sel.weekly_post_issue(now, feed_texts, latest_issue) or "-"
+print("CARDS " + " ".join(c["id"] for c in picked))
+print("WEEK " + week_post)
 PY
 )
-[ -z "$NEW" ] && exit 0
+NEW=$(printf '%s\n' "$OUT" | sed -n 's/^CARDS //p')
+WEEK=$(printf '%s\n' "$OUT" | sed -n 's/^WEEK //p')
+if [ -z "$NEW" ] && { [ -z "$WEEK" ] || [ "$WEEK" = "-" ]; }; then exit 0; fi
 
+if [ -n "$NEW" ]; then
 for ID in $NEW; do
   BLOB_FILE=""
   IMG="assets/share-$ID.png"
@@ -98,3 +110,11 @@ for ID in $NEW; do
        -H "authorization: Bearer $SID" -H 'content-type: application/json' \
        --data @"/tmp/bsky_rec_$ID.json"
 done
+elif [ "$WEEK" != "-" ]; then
+  ISSUE="$WEEK" BSKY_DID="$DID" OUT="/tmp/bsky_week.json" \
+    python3 scripts/bsky_week.py \
+  && curl -s -o /dev/null -w "bsky week $WEEK: %{http_code}\n" \
+       -X POST https://bsky.social/xrpc/com.atproto.repo.createRecord \
+       -H "authorization: Bearer $SID" -H 'content-type: application/json' \
+       --data @"/tmp/bsky_week.json"
+fi
