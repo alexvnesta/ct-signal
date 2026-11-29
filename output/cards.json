@@ -1,9 +1,9 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 5.0\u00b0F warmer than normal over the 30 days ending 2026-11-27 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 5.0\u00b0F warmer than normal over the 30 days ending 2026-11-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
-        "date": "2026-11-27",
+        "date": "2026-11-28",
         "value": 5.0
       },
       "cache": false,
@@ -44,11 +44,6 @@
         },
         "data": {
           "values": [
-            {
-              "date": "2026-10-29",
-              "series": "Bradley Intl",
-              "value": 4.5
-            },
             {
               "date": "2026-10-30",
               "series": "Bradley Intl",
@@ -193,11 +188,6 @@
               "date": "2026-11-27",
               "series": "Bradley Intl",
               "value": 9.0
-            },
-            {
-              "date": "2026-10-29",
-              "series": "Danbury",
-              "value": 4.0
             },
             {
               "date": "2026-10-30",
@@ -422,15 +412,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-11-28T12:47:33+00:00",
+      "generated_at": "2026-11-29T01:54:48+00:00",
       "headline": {
-        "id": "897eabb27d21",
-        "published": "Fri, 27 Nov 2026 05:59:36 -0500",
-        "published_sort": 1795777176,
-        "source": "NPR",
-        "stream": "national",
-        "title": "From Thanksgiving blackouts to Black Friday, a holiday hit by wild weather and economic woes",
-        "url": "https://www.npr.org/2026/11/27/nx-s1-6054884/thanksgiving-weather-black-friday"
+        "id": "93273041b0fd",
+        "published": "Sun, 29 Nov 2026 01:03:04 GMT",
+        "published_sort": 1795914184,
+        "source": "Google News (CT)",
+        "stream": "ct",
+        "title": "Rain, strong winds could hamper Monday morning commute in Connecticut, weather service says - CT Insider",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcWhYRGhFUWw3SURLTGhZWmVKSVBOdlFBWnc5dmdFR1dKdUlEQmlfNnQ4QXg2dWtrQlZXRXYyM2VrN0RueFZtZkpldmNPNm1KdHRTTkhzSEduZjNZRmE4MEdWUm1fVVJ5OXE5dzk4clFhUWFPZVozeUZqWGRxVE5seE5NTnMxaEEtYndER2tB?oc=5"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -11271,7 +11261,7 @@
       "origin": "data desk",
       "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
       "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-      "revalidated_at": "2026-11-28T20:48:12+00:00",
+      "revalidated_at": "2026-11-29T01:55:06+00:00",
       "stream": "stackup",
       "topic": "justice"
     },
@@ -12199,7 +12189,7 @@
       "indicator": "poverty",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
       "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "revalidated_at": "2026-11-28T20:48:12+00:00",
+      "revalidated_at": "2026-11-29T01:55:06+00:00",
       "stream": "stackup",
       "topic": "equity"
     },
@@ -13120,7 +13110,7 @@
       "origin": "data desk",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
       "question": "What do Connecticut households earn compared with the rest of the country?",
-      "revalidated_at": "2026-11-28T20:48:12+00:00",
+      "revalidated_at": "2026-11-29T01:55:06+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -14048,7 +14038,7 @@
       "indicator": "median_rent",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
       "question": "How expensive is renting in Connecticut compared to the rest of America?",
-      "revalidated_at": "2026-11-28T20:48:12+00:00",
+      "revalidated_at": "2026-11-29T01:55:06+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -14722,7 +14712,7 @@
       "indicator": "unemployment",
       "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-10); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
       "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "revalidated_at": "2026-11-28T20:48:12+00:00",
+      "revalidated_at": "2026-11-29T01:55:06+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -21350,7 +21340,7 @@
       "indicator": "median_home_value",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
       "question": "Are Connecticut homes expensive by national standards?",
-      "revalidated_at": "2026-11-28T20:48:12+00:00",
+      "revalidated_at": "2026-11-29T01:55:06+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -35577,5 +35567,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-11-28T12:47:33+00:00"
+  "generated_at": "2026-11-29T01:54:48+00:00"
 }
