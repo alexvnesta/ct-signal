@@ -908,7 +908,7 @@
   "citations": [
     "https://data.census.gov/table/ACSDT1Y2025.B17020?g=040XX00US$0400000"
   ],
-  "generated_at": "2026-11-26T20:33:19+00:00",
+  "generated_at": "2026-11-29T09:58:15+00:00",
   "headline": {
     "id": "cbe7048341da",
     "published": "Thu, 26 Nov 2026 05:01:00 +0000",
@@ -922,7 +922,7 @@
   "indicator": "poverty",
   "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
   "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-  "revalidated_at": "2026-11-29T01:55:06+00:00",
+  "revalidated_at": "2026-11-29T09:58:26+00:00",
   "stream": "stackup",
   "topic": "equity"
 }

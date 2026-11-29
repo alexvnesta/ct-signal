@@ -6,12 +6,30 @@
   "items": [
     {
       "_tags": [
+        "equity"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 153933,
+          "url": "https://ctsignal.org/assets/story-797faed5a836.png"
+        }
+      ],
+      "content_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers. Source: CT Mirror \u2014 CT\u2019s food insecurity crisis needs a two-prong response",
+      "date_published": "2026-11-29T09:58:15+00:00",
+      "id": "https://ctsignal.org/story/797faed5a836",
+      "image": "https://ctsignal.org/assets/story-797faed5a836.png",
+      "title": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
+      "url": "https://ctsignal.org/story/797faed5a836"
+    },
+    {
+      "_tags": [
         "weather"
       ],
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 137375,
+          "size_in_bytes": 137569,
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
@@ -147,24 +165,6 @@
       "image": "https://ctsignal.org/assets/story-90255dce8175.png",
       "title": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
       "url": "https://ctsignal.org/story/90255dce8175"
-    },
-    {
-      "_tags": [
-        "equity"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 153933,
-          "url": "https://ctsignal.org/assets/story-797faed5a836.png"
-        }
-      ],
-      "content_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers. Source: CT Mirror \u2014 CT\u2019s food insecurity crisis needs a two-prong response",
-      "date_published": "2026-11-26T20:33:19+00:00",
-      "id": "https://ctsignal.org/story/797faed5a836",
-      "image": "https://ctsignal.org/assets/story-797faed5a836.png",
-      "title": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "url": "https://ctsignal.org/story/797faed5a836"
     },
     {
       "_tags": [
