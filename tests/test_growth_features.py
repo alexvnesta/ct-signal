@@ -163,6 +163,9 @@ class TestBuiltGrowthSurfaces(unittest.TestCase):
         self.assertIn('"sale":', cmp_html)
         self.assertIn('"school":', cmp_html)
         self.assertIn('"permits":', cmp_html)
+        # The wide comparison table must scroll inside its own wrapper, not
+        # push the whole page sideways at 320 px.
+        self.assertIn(".tscroll{max-width:100%;overflow-x:auto", cmp_html)
         self.assertIn(f"{config.SITE_URL}/compare</loc>", (ROOT / "sitemap.xml").read_text())
         self.assertIn("compare", (ROOT / "vercel.json").read_text())
         self.assertIn("compare.html", (ROOT / "deploy.sh").read_text())

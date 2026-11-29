@@ -864,6 +864,8 @@ _COMPARE_CSS = """<style>
   border:1px solid var(--line);border-radius:5px;color:var(--ink);
   padding:.45rem .65rem;font:600 .9rem/1.2 var(--sans)}
 .cmp-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cmp-table{width:100%;border-collapse:collapse;background:var(--panel);
   border:1px solid var(--rule)}
 .cmp-table th{text-align:left;padding:.75rem .9rem;border-bottom:2px solid var(--ink);
