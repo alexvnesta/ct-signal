@@ -25,6 +25,7 @@ def build(issue: str, subject: str, did: str | None = None) -> dict:
     subject = re.sub(r"^CT Signal:\s*", "", str(subject or "").strip())
     if not subject:
         subject = "The week in Connecticut data."
+    subject = _trim(subject, 200)
     url = f"https://ctsignal.org/week/{issue}"
     text = _trim(f"{subject}\n\n{url}\nKnow where you live — sources on the page.")
     return {
