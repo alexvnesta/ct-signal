@@ -27,6 +27,7 @@ if [ -z "$FEED" ]; then
   echo "bsky: feed unavailable" >&2
   exit 0
 fi
+printf 'bsky: feed bytes=%s head=%s\n' "${#FEED}" "${FEED:0:120}" >&2
 
 NEW=$(printf '%s' "$FEED" | python3 - <<'PY'
 import datetime as dt, json, re, subprocess, sys
