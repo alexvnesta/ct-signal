@@ -111,6 +111,7 @@ for ID in $NEW; do
        --data @"/tmp/bsky_rec_$ID.json"
 done
 elif [ "$WEEK" != "-" ]; then
+  # Monday fallback: no card cleared the gate, so post the latest weekly brief.
   ISSUE="$WEEK" BSKY_DID="$DID" OUT="/tmp/bsky_week.json" \
     python3 scripts/bsky_week.py \
   && curl -s -o /dev/null -w "bsky week $WEEK: %{http_code}\n" \
