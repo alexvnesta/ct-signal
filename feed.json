@@ -6,24 +6,6 @@
   "items": [
     {
       "_tags": [
-        "equity"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 153933,
-          "url": "https://ctsignal.org/assets/story-797faed5a836.png"
-        }
-      ],
-      "content_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers. Source: CT Mirror \u2014 CT\u2019s food insecurity crisis needs a two-prong response",
-      "date_published": "2026-11-29T09:58:15+00:00",
-      "id": "https://ctsignal.org/story/797faed5a836",
-      "image": "https://ctsignal.org/assets/story-797faed5a836.png",
-      "title": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "url": "https://ctsignal.org/story/797faed5a836"
-    },
-    {
-      "_tags": [
         "weather"
       ],
       "attachments": [
@@ -33,12 +15,48 @@
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
-      "content_text": "Connecticut ran 5.0\u00b0F warmer than normal over the 30 days ending 2026-11-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Rain, strong winds could hamper Monday morning commute in Connecticut, weather service says - CT Insider",
-      "date_published": "2026-11-29T01:54:48+00:00",
+      "content_text": "Connecticut ran 5.1\u00b0F warmer than normal over the 30 days ending 2026-11-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: PBS NewsHour \u2014 Thanksgiving travel weekend ends with foul weather in the forecast in some areas",
+      "date_published": "2026-11-29T18:38:30+00:00",
       "id": "https://ctsignal.org/story/0785479c5e31",
       "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
       "title": "Is Connecticut running warmer or colder than normal?",
       "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
+        "housing"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 140992,
+          "url": "https://ctsignal.org/assets/story-517fafa716bc.png"
+        }
+      ],
+      "content_text": "The median Connecticut home is worth $423,900 (2025), the 18th-highest of 52 peers. Source: NYT U.S. \u2014 History vs. Housing: Juneau Shows How Hard Tackling Affordability Can Be",
+      "date_published": "2026-11-29T18:38:28+00:00",
+      "id": "https://ctsignal.org/story/517fafa716bc",
+      "image": "https://ctsignal.org/assets/story-517fafa716bc.png",
+      "title": "Are Connecticut homes expensive by national standards?",
+      "url": "https://ctsignal.org/story/517fafa716bc"
+    },
+    {
+      "_tags": [
+        "equity"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 154795,
+          "url": "https://ctsignal.org/assets/story-797faed5a836.png"
+        }
+      ],
+      "content_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers. Source: CT Mirror \u2014 CT\u2019s food insecurity crisis needs a two-prong response",
+      "date_published": "2026-11-29T09:58:15+00:00",
+      "id": "https://ctsignal.org/story/797faed5a836",
+      "image": "https://ctsignal.org/assets/story-797faed5a836.png",
+      "title": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
+      "url": "https://ctsignal.org/story/797faed5a836"
     },
     {
       "_tags": [
@@ -273,24 +291,6 @@
       "image": "https://ctsignal.org/assets/story-5c5c307e3f19.png",
       "title": "Is America still hiring people into new jobs?",
       "url": "https://ctsignal.org/story/5c5c307e3f19"
-    },
-    {
-      "_tags": [
-        "housing"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 140992,
-          "url": "https://ctsignal.org/assets/story-517fafa716bc.png"
-        }
-      ],
-      "content_text": "The median Connecticut home is worth $423,900 (2025), the 18th-highest of 52 peers. Source: NPR \u2014 'Affordability? For who?' Voters decide between helping homeowners or public services",
-      "date_published": "2026-10-30T13:37:22+00:00",
-      "id": "https://ctsignal.org/story/517fafa716bc",
-      "image": "https://ctsignal.org/assets/story-517fafa716bc.png",
-      "title": "Are Connecticut homes expensive by national standards?",
-      "url": "https://ctsignal.org/story/517fafa716bc"
     },
     {
       "_tags": [

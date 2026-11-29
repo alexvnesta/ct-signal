@@ -1,8 +1,8 @@
 {
-  "answer_text": "Connecticut ran 5.0\u00b0F warmer than normal over the 30 days ending 2026-11-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+  "answer_text": "Connecticut ran 5.1\u00b0F warmer than normal over the 30 days ending 2026-11-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
   "answer_values": {
     "date": "2026-11-28",
-    "value": 5.0
+    "value": 5.1
   },
   "cache": false,
   "chart": {
@@ -188,6 +188,11 @@
           "value": 9.0
         },
         {
+          "date": "2026-11-28",
+          "series": "Bradley Intl",
+          "value": 7.0
+        },
+        {
           "date": "2026-10-30",
           "series": "Danbury",
           "value": 6.5
@@ -331,6 +336,11 @@
           "date": "2026-11-27",
           "series": "Danbury",
           "value": 10.5
+        },
+        {
+          "date": "2026-11-28",
+          "series": "Danbury",
+          "value": 7.5
         }
       ]
     },
@@ -410,15 +420,15 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-11-29T01:54:48+00:00",
+  "generated_at": "2026-11-29T18:38:30+00:00",
   "headline": {
-    "id": "93273041b0fd",
-    "published": "Sun, 29 Nov 2026 01:03:04 GMT",
-    "published_sort": 1795914184,
-    "source": "Google News (CT)",
-    "stream": "ct",
-    "title": "Rain, strong winds could hamper Monday morning commute in Connecticut, weather service says - CT Insider",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcWhYRGhFUWw3SURLTGhZWmVKSVBOdlFBWnc5dmdFR1dKdUlEQmlfNnQ4QXg2dWtrQlZXRXYyM2VrN0RueFZtZkpldmNPNm1KdHRTTkhzSEduZjNZRmE4MEdWUm1fVVJ5OXE5dzk4clFhUWFPZVozeUZqWGRxVE5seE5NTnMxaEEtYndER2tB?oc=5"
+    "id": "bea414eaba30",
+    "published": "Sun, 29 Nov 2026 12:21:01 -0500",
+    "published_sort": 1795972861,
+    "source": "PBS NewsHour",
+    "stream": "national",
+    "title": "Thanksgiving travel weekend ends with foul weather in the forecast in some areas",
+    "url": "https://www.pbs.org/newshour/nation/thanksgiving-travel-weekend-ends-with-foul-weather-in-the-forecast-in-some-areas"
   },
   "id": "0785479c5e31",
   "indicator": "weather_anomaly",
