@@ -272,11 +272,11 @@ A story passes when:
 
 ## 9. QA gates
 
-- `.venv/bin/python -m unittest discover -s tests` — 88 tests, OK.
+- `.venv/bin/python -m unittest discover -s tests` — 123 tests, OK.
 - Crawl every page at 320 and 1280; no horizontal overflow. Last crawl
-  (2026-11-27): 222 sitemap paths — 18 indicator files, `/indicators`,
-  `/privacy`, 169 real town pages; no aggregate `/town/total`; every page
-  has exactly one H1.
+  (2026-11-29): 235 sitemap paths — 22 indicator files, `/indicators`,
+  `/privacy`, `/compare`, `/week`, 169 real town pages; no aggregate
+  `/town/total`; every page has exactly one H1.
 - Keyboard pass on article header, chart focus, vote controls, embed details.
 - Check one story per stream/topic shape (rank, trend, local, weather).
 - Lighthouse mobile on home, one current story, `/archive`, one archived
@@ -292,6 +292,10 @@ A story passes when:
 - CSV receipts: every indicator file serves `observations.csv` from its own
   chart rows, and `/towns.csv` serves the 169-town table as raw values and
   ranks. Both are linked on the page that explains them.
+- Town utility: `/town/<slug>` carries a FY2027 home/car tax calculator,
+  six-year mill-rate history, and 2025 housing permits; `/towns` carries a
+  mill-rate map, filter, and lowest/highest tables; `/compare` puts two or
+  three towns side by side. `/week` archives the Monday brief.
 - Keyboard pass includes the mobile chart toggle: tab to the checkbox, Space
   expands the full chart and shows its caption.
 - Newsletter: external subscriber delivery proven 2026-11-27

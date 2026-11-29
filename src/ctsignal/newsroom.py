@@ -2026,7 +2026,7 @@ def _tax_estimator_html(town: str, rate: float, state_rate: float | None,
 <div class="taxcalc-k">Interactive calculator · FY{_ESC(fy)} rates</div>
 {tabs_html}
 </div>
-<h3 id="tc-title">Estimate a {_ESC(town)} home property tax bill</h3>
+<h3 id="tc-title">Estimate a home property tax bill in {_ESC(town)}</h3>
 <p class="taxcalc-sub" id="tc-sub">Enter a home\u2019s market value to calculate estimated municipal tax using {_ESC(town)}\u2019s FY{_ESC(fy)} mill rate ({rate:.2f} mills) and Connecticut\u2019s statutory {assess_ratio * 100:.0f}% assessment ratio.</p>
 <div class="taxcalc-in">
 <label class="sr-only" for="tc-val" id="tc-lab">Home market value in dollars</label>
@@ -2069,7 +2069,7 @@ def _tax_estimator_html(town: str, rate: float, state_rate: float | None,
       b.setAttribute("aria-selected",on?"true":"false");
     }});
     if(mode==="car"){{
-      elTitle.textContent="Estimate a "+town+" car (motor vehicle) tax bill";
+      elTitle.textContent="Estimate a car (motor vehicle) tax bill in "+town;
       elSub.textContent="Enter a vehicle\u2019s value (MSRP/depreciated value) to estimate annual CT car tax using "+town+"\u2019s FY"+fy+" motor-vehicle rate ("+mvRate.toFixed(2)+" mills; CT statutory cap is 32.46 mills).";
       elDfk.textContent="Vs. 32.46-mill cap";
       elCt.textContent=mvRate>=32.45?"At CT statutory cap (32.46 mills)":"CT max car cap: 32.46 mills";
@@ -2078,7 +2078,7 @@ def _tax_estimator_html(town: str, rate: float, state_rate: float | None,
       inp.step="1000"; inp.value="25000";
       elChips.innerHTML='<button type="button" data-v="15000">$15k</button><button type="button" data-v="25000">$25k</button><button type="button" data-v="40000">$40k</button><button type="button" data-v="60000">$60k</button>';
     }}else{{
-      elTitle.textContent="Estimate a "+town+" home property tax bill";
+      elTitle.textContent="Estimate a home property tax bill in "+town;
       elSub.textContent="Enter a home\u2019s market value to calculate estimated municipal tax using "+town+"\u2019s FY"+fy+" mill rate ("+homeRate.toFixed(2)+" mills) and Connecticut\u2019s statutory 70% assessment ratio.";
       elDfk.textContent="Vs. statewide rate";
       elCt.textContent=stRate>0?"Weighted CT avg: "+stRate.toFixed(2)+" mills":"\u2014";

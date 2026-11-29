@@ -161,6 +161,8 @@ class TestSprintSurfaces(unittest.TestCase):
         self.assertIn('href="/indicator/', body)
         self.assertIn('"@type":"Place"', body)
         self.assertIn('"@type":"BreadcrumbList"', body)
+        self.assertIn("Estimate a home property tax bill in Bridgeport", body)
+        self.assertIn('"Estimate a car (motor vehicle) tax bill in "+town', body)
 
     def test_towns_page_offers_a_raw_csv(self):
         page = (config.ROOT / "towns.html").read_text()
@@ -473,6 +475,11 @@ class TestCharts(unittest.TestCase):
         self.assertIn("threshold:.2", theme.VEGA_LOAD)
         self.assertIn('setAttribute("role","img")', theme.VEGA_LOAD)
         self.assertIn('setAttribute("aria-label",label)', theme.VEGA_LOAD)
+        # The first chart keeps its server-rendered SVG until the reader
+        # interacts; Vega is an enhancement, not a first-paint dependency.
+        self.assertIn("pointerenter", theme.VEGA_LOAD)
+        self.assertIn("const ensure=", theme.VEGA_LOAD)
+        self.assertNotIn('window.addEventListener("load",boot', theme.VEGA_LOAD)
 
     def test_chart_reserve_survives_mobile_css(self):
         """The mobile chart rule must cap the reserve, not delete it: a

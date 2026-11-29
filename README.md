@@ -47,14 +47,18 @@ python -m http.server -d output      # local preview: http://localhost:8000
 `fixtures/` (labeled `cache` in the UI) so the demo survives a missing key
 or bad WiFi. The CT grand-list card runs live with no key.
 
-**Status (2026-11-27):** live end-to-end. 18 indicators, 169 real Connecticut
-towns, 222 sitemap paths, 88 tests passing, and Lighthouse 100/100/100/100 on
+**Status (2026-11-29):** live end-to-end. 22 indicators, 169 real Connecticut
+towns, 235 sitemap paths, 123 tests passing, and Lighthouse 100/100/100/100 on
 the board, story, topic, archive, indicator and town surfaces. Every desk
 opens with an evergreen explainer; every town file carries a computed
-narrative and cross-links. Every indicator file and the town table also
-serve raw CSV (`observations.csv`, `towns.csv`) for readers who want the
-numbers, not the formatting. Keys live in `.env` (git-ignored); the pulse
-workflow runs every 15 minutes.
+narrative, a FY2027 property/car tax calculator, six years of mill-rate
+history, and cross-links. `/towns` adds a mill-rate map, filter, and
+lowest/highest tables; `/compare` puts two or three towns side by side;
+`/week` archives the Monday brief. Every indicator file and the town table
+also serve raw CSV (`observations.csv`, `towns.csv`) for readers who want the
+numbers, not the formatting. Keys live in `.env` (git-ignored). The pulse
+workflow is scheduled every 15 minutes, though GitHub currently dispatches it
+roughly every 8 hours; the watchdog audits the live site daily.
 
 ## Layout
 
@@ -73,9 +77,11 @@ workflow runs every 15 minutes.
 ## Deploy
 
 Git-integrated static deploy to Vercel; **GitHub Actions (`pulse` workflow)
-runs one cycle every 15 minutes** and pushes — the commit is the deploy and
-the audit trail. The `digest` workflow drafts Sunday and sends Monday, and
-fails unless Buttondown records a delivery. Needs repo secrets `DC_API_KEY`
+is scheduled to run one cycle every 15 minutes** and pushes — the commit is
+the deploy and the audit trail. GitHub's scheduler currently dispatches it
+roughly every 8 hours, so the watchdog is the independent freshness check.
+The `digest` workflow drafts Sunday and sends Monday, and fails unless
+Buttondown records a delivery. Needs repo secrets `DC_API_KEY`
 + `GEMINI_API_KEY`; without them pulses degrade to heuristics + keyless
 Socrata, never break the feed.
 

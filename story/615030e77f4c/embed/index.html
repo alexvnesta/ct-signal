@@ -83,44 +83,56 @@ const mount=(el,holder,label,spec)=>{
     node.setAttribute("tabindex","0");tidy(node);})
   .catch(e=>console.warn("chart:",e));
   }catch(e){console.warn("spec:",e);}};
-const go=()=>{
-document.querySelectorAll("script.vs").forEach(s=>{const el=document.getElementById(
-  s.dataset.target); if(!el) return; const holder=el.parentElement,
-  label=el.getAttribute("aria-label"); let spec;
+const ensure=(cb)=>{
+  if(window.vegaEmbed){cb();return;}
+  const files=["/assets/vendor/vega.min.js?v=6-6-7",
+    "/assets/vendor/vega-lite.min.js?v=6-6-7",
+    "/assets/vendor/vega-embed.min.js?v=6-6-7"];
+  const next=()=>{ if(i>=files.length){cb();return;}
+    const s=document.createElement("script"); s.src=files[i++];
+    s.onload=next; s.onerror=next; document.head.appendChild(s); };
+  let i=0; next();
+};
+const start=(s)=>{
+  const el=document.getElementById(s.dataset.target); if(!el) return;
+  const holder=el.parentElement, label=el.getAttribute("aria-label");
+  if(holder.dataset.vmounted) return;
+  let spec;
   try{ spec=JSON.parse(s.textContent); }catch(e){ console.warn("spec:",e);
     return; }
-  const start=()=>{
-    // A container that is display:none reports width 0, and Vega then keeps a
-    // 0-wide SVG even after CSS reveals it. The peer chart is hidden until its
-    // "show all" box is checked, so mount it only when it actually has width.
-    const peer=holder.querySelector(".peershow");
-    if(!(narrow && peer && !peer.checked)) mount(el,holder,label,spec);
-    if(peer) peer.addEventListener("change",()=>{ if(peer.checked)
-      mount(el,holder,label,spec); });
-  };
+  const peer=holder.querySelector(".peershow");
+  // A container that is display:none reports width 0, and Vega then keeps a
+  // 0-wide SVG even after CSS reveals it. The peer chart is hidden until its
+  // "show all" box is checked, so mount it only when it actually has width.
+  if(narrow && peer && !peer.checked) return;
+  holder.dataset.vmounted="1";
+  ensure(()=>mount(el,holder,label,spec));
+};
+document.querySelectorAll("script.vs").forEach(s=>{
+  const el=document.getElementById(s.dataset.target); if(!el) return;
+  const holder=el.parentElement;
+  const peer=holder.querySelector(".peershow");
+  // The peer chart can be hidden on phones, so the checkbox is the reliable
+  // trigger there; the observer handles the visible desktop case.
+  if(peer) peer.addEventListener("change",()=>{ if(peer.checked) start(s); });
   // The peer map is always below the article's first screen. Mount it when it
   // approaches the viewport so its map compile does not compete with the
   // finding's first paint; the reserved height keeps the page stable.
   if(s.dataset.target==="chart2" && "IntersectionObserver" in window){
     const io=new IntersectionObserver((ents)=>{ if(ents.some(e=>e.isIntersecting)){
-      io.disconnect(); start(); } },{threshold:.2});
+      io.disconnect(); start(s); } },{threshold:.2});
     io.observe(el);
-  } else start();
-});};
-  // The publisher is 833 KB of renderer. If it loads before first paint,
-  // Lighthouse's throttled model puts the whole stack on the critical path:
-  // the finding waits behind 4s of chart JavaScript it does not need yet.
-  // Load it after the page's own content has had its first paint, then render
-  // into the reserved chart boxes (no layout shift in the meantime).
-  const boot=()=>{
-    if(window.vegaEmbed){go();return;}
-    const files=["/assets/vendor/vega.min.js?v=6-6-7",
-      "/assets/vendor/vega-lite.min.js?v=6-6-7",
-      "/assets/vendor/vega-embed.min.js?v=6-6-7"];
-    const next=()=>{ if(i>=files.length){go();return;}
-      const s=document.createElement("script"); s.src=files[i++];
-      s.onload=next; s.onerror=next; document.head.appendChild(s); };
-    let i=0; next();
-  };
-  if(document.readyState==="complete") boot();
-  else window.addEventListener("load",boot,{once:true});});</script></body></html>
+  } else {
+    // The server-rendered SVG is the first paint. The ~813 KB Vega stack is
+    // an enhancement, so load it only when the reader actually interacts
+    // (hover, focus, or tap) instead of putting it on the critical path.
+    const trigger=()=>{ holder.removeEventListener("pointerenter",trigger);
+      holder.removeEventListener("focusin",trigger);
+      holder.removeEventListener("click",trigger);
+      start(s); };
+    holder.addEventListener("pointerenter",trigger,{once:true});
+    holder.addEventListener("focusin",trigger,{once:true});
+    holder.addEventListener("click",trigger,{once:true});
+  }
+});
+});</script></body></html>

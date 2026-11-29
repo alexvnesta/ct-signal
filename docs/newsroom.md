@@ -5,11 +5,14 @@ editorial stance), domain **ctsignal.org** (Porkbun/Cloudflare), social on all
 four platforms in order Bluesky → X → LinkedIn (weekly) → Instagram,
 newsletter: **Buttondown for sending** (the Substack column was dropped).
 
-**Status (2026-11-27):** Phase 1 and the share-image/Bluesky parts of Phase 2
-are live. Phase 3 is partly shipped: 169 town files, 18 indicator files, six
-desk explainers and the Buttondown digest. Phase 4 remains institutional work.
-Every indicator file and the town table now also serve raw CSV, so the page
-that explains a number can hand the reader the rows behind it.
+**Status (2026-11-29):** Phase 1 and the share-image/Bluesky parts of Phase 2
+are live. Phase 3 is partly shipped: 169 town files, 22 indicator files, six
+desk explainers, the Buttondown digest, and the `/week` archive. Town files
+now carry a FY2027 home/car tax calculator and six-year mill-rate history;
+`/towns` carries a mill-rate map and lowest/highest tables; `/compare` puts
+two or three towns side by side. Phase 4 remains institutional work. Every
+indicator file and the town table now also serve raw CSV, so the page that
+explains a number can hand the reader the rows behind it.
 
 ## The ladder
 
@@ -25,6 +28,8 @@ that explains a number can hand the reader the rows behind it.
 - GitHub Actions `pulse` workflow replaces the laptop loop: 15-min cron,
   `python run.py --once` → `deploy.sh --deploy`. The commit is still the
   deploy and the audit trail (now bot-authored, timestamped, reviewable).
+  GitHub's scheduler currently dispatches the cron roughly every 8 hours,
+  so the daily watchdog is the independent freshness check.
 
 **Phase 2 — Presence**
 - Share-image generator: per-story PNG (question top, big number, rank strip,
@@ -43,7 +48,7 @@ that explains a number can hand the reader the rows behind it.
 - Newsletter sending: Buttondown via API — shipped; the digest HTML is
   generated from the week's board and filed Sunday, sent Monday.
 - Topic sections + "for teachers" view (the challenge judges' audience) —
-  six topic desks and 18 indicator files shipped; the teacher view is not.
+  six topic desks and 22 indicator files shipped; the teacher view is not.
 
 **Phase 4 — Institution**
 - CTData white-label digest (their logo, our pipeline — slide 5, executed) —

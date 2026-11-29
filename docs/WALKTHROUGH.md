@@ -32,7 +32,7 @@ weather update.”
 Checks run after the walkthrough: 19 representative pages at 320 px and 1280 px
 (no horizontal overflow, exactly one H1), Lighthouse mobile 100/100/100/100 on
 home, a current story, an indicator file, `/towns`, a topic desk and a town
-file, and 88 tests passing.
+file, and 123 tests passing.
 
 ---
 
@@ -363,7 +363,7 @@ These are committed and live on `ctsignal.org`:
    focusable mobile peer toggle, indicator provenance, and the 169-town
    invariant.
 
-Validation after these changes: 88 tests pass; 19 representative pages at
+Validation after these changes: 123 tests pass; 19 representative pages at
 320 px and 1280 px have no horizontal overflow and exactly one H1; Lighthouse
 mobile is 100/100/100/100 on home, a current story, an indicator file,
 `/towns`, a topic desk and a town file. The live deploy was verified after
@@ -450,6 +450,45 @@ links present, `/towns.csv` and indicator CSVs serving `text/csv`.
   are still waiting on sources.
 
 ---
+
+## Two days later — 2026-11-29
+
+The site kept moving after the walkthrough. The biggest additions are exactly
+the local-utility and return-hook work the personas asked for:
+
+- **`/compare`** — two or three towns side by side: FY2027 mill rates,
+  estimated tax on an entered home value, car tax, 2024 home sales, school
+  spending, housing permits, grand-list change, and ACS benchmarks. Copy
+  summary and copy link are built in.
+- **`/town/<slug>`** — a FY2027 home/car tax calculator, six-year mill-rate
+  history (FY2022–FY2027), 2025 housing permits, school spending, a compare
+  link, and a town share card.
+- **`/towns`** — a mill-rate map with color modes for mill rate, home sale,
+  school spending, and the ACS measures; a filter; and 10 lowest / 10 highest
+  mill-rate tables.
+- **`/week`** — the Monday brief is now a permanent web archive, not only an
+  email. Issue 2026-W48 links the week’s board and top findings.
+- **22 indicators** now, including home sales price, housing permits,
+  Northeast electricity, and school spending per pupil.
+
+The operational picture is mixed:
+
+- The watchdog reports **no broken links, no sitemap gaps, and 200s** on `/`,
+  `/board.json`, `/towns`, and `/feed.xml`; heartbeat age was 2.7 hours at
+  the 21:20 UTC check.
+- The pulse cron is **scheduled every 15 minutes but GitHub dispatches it
+  roughly every 8 hours**. The site is current, but not as current as the
+  README claimed.
+- Bluesky has been **quiet since 2026-11-26**. The selector's weather gate
+  requires ≥5°F anomaly and ≥1.5°F material shift, so the recent 5.0→5.1°F
+  moves do not post. The CI feed read was also failing silently on an empty
+  body; that is now fixed to use the public AppView feed.
+- Docs were stale on counts (18 indicators / 222 paths / 88 tests); they now
+  say 22 / 235 / 123.
+
+The remaining gaps are the same ones the personas named: saved-town alerts,
+a newsletter archive beyond `/week`, bulk indicator export, a “cite this”
+action, and a decision on pageview measurement.
 
 ## Bottom line
 

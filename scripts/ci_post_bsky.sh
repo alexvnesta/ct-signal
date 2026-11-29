@@ -5,17 +5,28 @@ set -uo pipefail
 [ -z "${BSKY_HANDLE:-}" ] || [ -z "${BSKY_APP_PASSWORD:-}" ] && exit 0
 git rev-parse HEAD~1 >/dev/null 2>&1 || exit 0
 
-SESS=$(curl -s -X POST https://bsky.social/xrpc/com.atproto.server.createSession \
+SESS=$(curl -sS --fail -X POST https://bsky.social/xrpc/com.atproto.server.createSession \
   -H 'content-type: application/json' \
-  -d "{\"identifier\":\"$BSKY_HANDLE\",\"password\":\"$BSKY_APP_PASSWORD\"}")
-SID=$(printf '%s' "$SESS" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("accessJwt") or d.get("access_token",""))')
-DID=$(printf '%s' "$SESS" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("did",""))')
+  -d "{\"identifier\":\"$BSKY_HANDLE\",\"password\":\"$BSKY_APP_PASSWORD\"}" 2>/dev/null || true)
+if [ -z "$SESS" ]; then
+  echo "bsky: session unavailable" >&2
+  exit 0
+fi
+SID=$(printf '%s' "$SESS" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("accessJwt") or d.get("access_token",""))' 2>/dev/null || true)
+DID=$(printf '%s' "$SESS" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("did",""))' 2>/dev/null || true)
 [ -z "$SID" ] || [ -z "$DID" ] && { echo "bsky: session failed" >&2; exit 0; }
 
 # Read our own author feed to enforce 24h per-card dedup, 48h weather cooldown,
 # and cross-desk rotation without a separate state file to drift out of sync.
-FEED=$(curl -s -H "authorization: Bearer $SID" \
-  "https://bsky.social/xrpc/app.bsky.feed.getAuthorFeed?actor=$DID&limit=30")
+# Public AppView feed: no auth header needed, and it avoids the empty-body
+# failures the authenticated bsky.social endpoint produced in CI.
+FEED=$(curl -sS --fail \
+  "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=$DID&limit=30" \
+  2>/dev/null || true)
+if [ -z "$FEED" ]; then
+  echo "bsky: feed unavailable" >&2
+  exit 0
+fi
 
 NEW=$(printf '%s' "$FEED" | python3 - <<'PY'
 import datetime as dt, json, re, subprocess, sys
