@@ -481,8 +481,9 @@ The operational picture is mixed:
   README claimed.
 - Bluesky has been **quiet since 2026-11-26**. The selector's weather gate
   requires ≥5°F anomaly and ≥1.5°F material shift, so the recent 5.0→5.1°F
-  moves do not post. The CI feed read was also failing silently on an empty
-  body; that is now fixed to use the public AppView feed.
+  moves do not post. The CI feed read was failing silently because the Python
+  heredoc consumed stdin; the feed is now passed through an environment
+  variable from the public AppView endpoint, and the step completes cleanly.
 - Docs were stale on counts (18 indicators / 222 paths / 88 tests); they now
   say 22 / 235 / 123.
 
