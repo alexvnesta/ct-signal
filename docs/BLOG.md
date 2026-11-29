@@ -264,10 +264,11 @@ A story passes when:
 
 ### Phase 4 — measurement and distribution
 
-- Privacy-respecting analytics: Search Console is verified and Vercel Speed
-  Insights records Core Web Vitals on production. Pageview counts remain open.
+- Privacy-respecting analytics: Search Console is verified, Vercel Speed
+  Insights records Core Web Vitals, and Vercel Web Analytics records
+  cookieless aggregate page-path counts on production.
 - Track article entry paths, not just homepage visits.
-- Digest cadence and Bluesky posts measured against story clicks.
+- Digest cadence and Bluesky posts measured against page paths.
 - Reddit/Nextdoor pilot only after the article pages can hold their own.
 
 ## 9. QA gates
