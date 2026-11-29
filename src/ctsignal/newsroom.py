@@ -2530,7 +2530,9 @@ def week_issue_html(issue_data: dict, all_issues: list[str]) -> str:
         )
         board_html = (
             '<h2>Connecticut board snapshot</h2>'
-            '<div class="tscroll"><table class="week-board"><thead><tr>'
+            '<div class="tscroll" role="region" tabindex="0" '
+            'aria-label="Connecticut board snapshot table">'
+            '<table class="week-board"><thead><tr>'
             '<th>Measure</th><th>Connecticut</th><th>Rank</th><th>Data</th>'
             f'</tr></thead><tbody>{trows}</tbody></table></div>'
         )

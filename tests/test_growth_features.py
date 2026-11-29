@@ -177,6 +177,7 @@ class TestBuiltGrowthSurfaces(unittest.TestCase):
         w48 = (ROOT / "week" / "2026-W48" / "index.html").read_text()
         self.assertIn("Weekly brief", w48)
         self.assertIn("Connecticut board snapshot", w48)
+        self.assertIn('aria-label="Connecticut board snapshot table"', w48)
         sm = (ROOT / "sitemap.xml").read_text()
         self.assertIn(f"{config.SITE_URL}/week</loc>", sm)
         self.assertIn(f"{config.SITE_URL}/week/2026-W48</loc>", sm)
