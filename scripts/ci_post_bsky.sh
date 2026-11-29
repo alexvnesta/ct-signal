@@ -27,10 +27,9 @@ if [ -z "$FEED" ]; then
   echo "bsky: feed unavailable" >&2
   exit 0
 fi
-printf 'bsky: feed bytes=%s head=%s\n' "${#FEED}" "${FEED:0:120}" >&2
 
-NEW=$(printf '%s' "$FEED" | python3 - <<'PY'
-import datetime as dt, json, re, subprocess, sys
+NEW=$(FEED="$FEED" python3 - <<'PY'
+import datetime as dt, json, os, re, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path("scripts").resolve()))
@@ -45,7 +44,7 @@ except Exception:
     prev_cards = cur_cards
 
 by_id = {c["id"]: c for c in cur_cards}
-feed = json.load(sys.stdin)
+feed = json.loads(os.environ["FEED"])
 now = dt.datetime.now(dt.timezone.utc)
 cut24 = now - dt.timedelta(hours=24)
 cut48 = now - dt.timedelta(hours=48)
