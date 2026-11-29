@@ -271,6 +271,8 @@ section{padding:1.6rem 0}
 .towntab td:first-child{color:var(--dim)}
 .towntab td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 @media(max-width:480px){.towntab td:last-child{white-space:normal}}
+.tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* .footgrid a out-ranks .subbtn for the color property — the button needs
    the footer-scoped rule or it renders gray-on-rust, which reads as broken */
 a.subbtn{display:inline-block;background:var(--acc);color:#fff;padding:.4rem .9rem;

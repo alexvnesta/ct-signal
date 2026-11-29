@@ -367,7 +367,7 @@ Validation after these changes: 123 tests pass; 19 representative pages at
 320 px and 1280 px have no horizontal overflow and exactly one H1; Lighthouse
 mobile is 100/100/100/100 on home, a current story, an indicator file,
 `/towns`, a topic desk and a town file. The live deploy was verified after
-the push: CSS token `6c79f6a3`, homepage deck present, story masthead/CSV/desk
+the push: CSS token `d19c52e9`, homepage deck present, story masthead/CSV/desk
 links present, `/towns.csv` and indicator CSVs serving `text/csv`.
 
 ---

@@ -480,6 +480,9 @@ class TestCharts(unittest.TestCase):
         self.assertIn("pointerenter", theme.VEGA_LOAD)
         self.assertIn("const ensure=", theme.VEGA_LOAD)
         self.assertNotIn('window.addEventListener("load",boot', theme.VEGA_LOAD)
+        # Wide tables (week board, town stats, compare) scroll inside their
+        # wrapper instead of pushing the document sideways at 320 px.
+        self.assertIn(".tscroll{max-width:100%;overflow-x:auto", theme.CSS)
 
     def test_chart_reserve_survives_mobile_css(self):
         """The mobile chart rule must cap the reserve, not delete it: a
