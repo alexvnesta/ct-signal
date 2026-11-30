@@ -47,7 +47,9 @@ explains a number can hand the reader the rows behind it.
 - Town pages from the archive (169 grand-list pages = SEO long tail, free) —
   shipped, with a computed town narrative and cross-links.
 - Newsletter sending: Buttondown via API — shipped; the digest HTML is
-  generated from the week's board and filed Sunday, sent Monday.
+  generated from the week's board and filed Sunday, sent Monday. The pulse
+  workflow carries a Monday-after-noon fallback that sends the same draft only
+  if it has zero deliveries, so a missed digest cron does not strand it.
 - Topic sections + "for teachers" view (the challenge judges' audience) —
   six topic desks and 22 indicator files shipped; the teacher view is not.
 

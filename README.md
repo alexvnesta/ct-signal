@@ -48,7 +48,7 @@ python -m http.server -d output      # local preview: http://localhost:8000
 or bad WiFi. The CT grand-list card runs live with no key.
 
 **Status (2026-11-30):** live end-to-end. 22 indicators, 169 real Connecticut
-towns, 236 sitemap paths, 125 tests passing, and Lighthouse 100/100/100/100 on
+towns, 236 sitemap paths, 126 tests passing, and Lighthouse 100/100/100/100 on
 the board, story, topic, archive, indicator and town surfaces. Every desk
 opens with an evergreen explainer; every town file carries a computed
 narrative, a FY2027 property/car tax calculator, six years of mill-rate
@@ -81,7 +81,9 @@ is scheduled to run one cycle every 15 minutes** and pushes — the commit is
 the deploy and the audit trail. GitHub's scheduler currently dispatches it
 roughly every 8 hours, so the watchdog is the independent freshness check.
 The `digest` workflow drafts Sunday and sends Monday, and fails unless
-Buttondown records a delivery. The Bluesky step posts material card changes;
+Buttondown records a delivery. The `pulse` workflow also runs a Monday-after-noon
+fallback that sends the same draft only if it has zero deliveries, so a missed
+digest cron does not strand the weekly email. The Bluesky step posts material card changes;
 on Mondays, when no card clears the gate, it posts the latest `/week` brief
 once. Vercel Web Analytics is live and cookieless — aggregate page-path counts,
 no cookies or cross-site profiles. Needs repo secrets `DC_API_KEY`

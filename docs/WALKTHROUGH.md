@@ -32,7 +32,7 @@ weather update.”
 Checks run after the walkthrough: 19 representative pages at 320 px and 1280 px
 (no horizontal overflow, exactly one H1), Lighthouse mobile 100/100/100/100 on
 home, a current story, an indicator file, `/towns`, a topic desk and a town
-file, and 125 tests passing.
+file, and 126 tests passing.
 
 ---
 
@@ -363,7 +363,7 @@ These are committed and live on `ctsignal.org`:
    focusable mobile peer toggle, indicator provenance, and the 169-town
    invariant.
 
-Validation after these changes: 125 tests pass; 19 representative pages at
+Validation after these changes: 126 tests pass; 19 representative pages at
 320 px and 1280 px have no horizontal overflow and exactly one H1; Lighthouse
 mobile is 100/100/100/100 on home, a current story, an indicator file,
 `/towns`, a topic desk and a town file. The live deploy was verified after
@@ -487,7 +487,7 @@ The operational picture is mixed:
   completes cleanly. A Monday fallback posts the latest `/week` brief when no
   card clears the gate, so the feed stays alive without a weather ticker.
 - Docs were stale on counts (18 indicators / 222 paths / 88 tests); they now
-  say 22 / 236 / 125.
+  say 22 / 236 / 126.
 
 The remaining gaps are the same ones the personas named: saved-town alerts,
 a newsletter archive beyond `/week`, bulk indicator export, and a “cite this”

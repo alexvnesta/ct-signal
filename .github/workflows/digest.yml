@@ -118,6 +118,15 @@ jobs:
               with urllib.request.urlopen(req, timeout=30) as r:
                   return int(json.loads(r.read()).get("deliveries") or 0)
 
+          def active_subscribers():
+              req = urllib.request.Request(
+                  "https://api.buttondown.com/v1/subscribers?status=active",
+                  headers={"Authorization": f"Token {KEY}"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  d = json.loads(r.read())
+              rows = d.get("results") or d.get("data") or []
+              return [e["id"] for e in rows if e.get("id")]
+
           payload = {}
           to = os.environ.get("SEND_TO", "").strip()
           if to:
@@ -128,6 +137,12 @@ jobs:
               bad = [x for x in subs if not x.startswith("sub_")]
               if bad:
                   print("send_to must be Buttondown subscriber ids (sub_...):", bad)
+                  raise SystemExit(1)
+              payload["subscribers"] = subs
+          else:
+              subs = active_subscribers()
+              if not subs:
+                  print("no active subscribers")
                   raise SystemExit(1)
               payload["subscribers"] = subs
           try:
@@ -150,7 +165,7 @@ jobs:
                   # send-draft has delivered (observed 2026-11-26), so status is
                   # not proof. A delivery *increase* is.
                   after = baseline
-                  for _ in range(6):
+                  for _ in range(18):
                       time.sleep(5)
                       after = deliveries()
                       if after > baseline:
@@ -222,6 +237,19 @@ jobs:
               with urllib.request.urlopen(check, timeout=30) as cr:
                   return int(json.loads(cr.read()).get("deliveries") or 0)
 
+          def active_subscribers():
+              req = urllib.request.Request(
+                  "https://api.buttondown.com/v1/subscribers?status=active",
+                  headers={"Authorization": f"Token {KEY}"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  d = json.loads(r.read())
+              rows = d.get("results") or d.get("data") or []
+              return [e["id"] for e in rows if e.get("id")]
+
+          subs = active_subscribers()
+          if not subs:
+              print("no active subscribers")
+              raise SystemExit(1)
           try:
               baseline = deliveries()
           except urllib.error.HTTPError as e:
@@ -229,18 +257,18 @@ jobs:
               baseline = 0
           send = urllib.request.Request(
               f"https://api.buttondown.com/v1/emails/{did}/send-draft",
-              data=b"{}",
+              data=json.dumps({"subscribers": subs}).encode(),
               method="POST",
               headers={"Authorization": f"Token {KEY}",
                        "Content-Type": "application/json"})
           try:
               with urllib.request.urlopen(send, timeout=60) as r:
                   print("Monday send:", did, "HTTP", r.status, "for", needle,
-                        "deliveries before:", baseline)
+                        "subscribers:", subs, "deliveries before:", baseline)
                   # send-draft leaves the email in `draft` status even after
                   # delivery. A delivery increase is the actual proof.
                   after = baseline
-                  for _ in range(6):
+                  for _ in range(18):
                       time.sleep(5)
                       after = deliveries()
                       if after > baseline:

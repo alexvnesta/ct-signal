@@ -23,7 +23,20 @@ from ctsignal import cards, config, questions, theme  # noqa: E402
 from ctsignal.sources import socrata  # noqa: E402
 import make_story_covers  # noqa: E402
 import select_bsky_posts  # noqa: E402
+import send_pending_digest  # noqa: E402
 import weekly_social_draft  # noqa: E402
+
+
+class TestDigestFallback(unittest.TestCase):
+    def test_week_needle_only_monday_after_noon(self):
+        self.assertEqual(
+            send_pending_digest.week_needle(
+                dt.datetime(2026, 11, 30, 12, 3, tzinfo=dt.timezone.utc)),
+            "Issue 2026-W48")
+        self.assertIsNone(send_pending_digest.week_needle(
+            dt.datetime(2026, 11, 30, 11, 59, tzinfo=dt.timezone.utc)))
+        self.assertIsNone(send_pending_digest.week_needle(
+            dt.datetime(2026, 11, 29, 12, 3, tzinfo=dt.timezone.utc)))
 
 
 class TestNewCtAdapters(unittest.TestCase):

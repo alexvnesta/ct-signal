@@ -273,7 +273,7 @@ A story passes when:
 
 ## 9. QA gates
 
-- `.venv/bin/python -m unittest discover -s tests` — 125 tests, OK.
+- `.venv/bin/python -m unittest discover -s tests` — 126 tests, OK.
 - Crawl every page at 320 and 1280; no horizontal overflow. Last crawl
   (2026-11-30): 236 sitemap paths — 22 indicator files, `/indicators`,
   `/privacy`, `/compare`, `/week`, 169 real town pages; no aggregate

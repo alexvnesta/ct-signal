@@ -62,3 +62,14 @@ jobs:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: bash scripts/ci_post_bsky.sh
+
+      # Fallback for GitHub's unreliable digest schedule: send the Sunday
+      # draft on Monday after noon, only if it has zero deliveries. The
+      # digest workflow is still the primary sender; this keeps the weekly
+      # email from being stranded when its cron does not fire.
+      - name: send pending digest
+        if: always()
+        continue-on-error: true
+        env:
+          BUTTONDOWN_KEY: ${{ secrets.BUTTONDOWN_KEY }}
+        run: python scripts/send_pending_digest.py
