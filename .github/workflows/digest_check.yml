@@ -15,15 +15,20 @@ jobs:
           import json, os, urllib.request
           did = "em_6588sbhn7e8k8ra75q984t5cy9"
           key = os.environ["BUTTONDOWN_KEY"]
-          for path in (
-              f"https://api.buttondown.com/v1/emails/{did}",
-              f"https://api.buttondown.com/v1/emails/{did}/analytics",
-          ):
+          def get(path):
               req = urllib.request.Request(path, headers={"Authorization": f"Token {key}"})
-              try:
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      d = json.loads(r.read())
-                      print(path, r.status, json.dumps(d)[:1200])
-              except Exception as e:
-                  print(path, "ERR", e)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.status, json.loads(r.read())
+          s, d = get(f"https://api.buttondown.com/v1/emails/{did}")
+          print("email status:", s)
+          print("keys:", sorted(d.keys()))
+          for k in ("status", "send_at", "publish_date", "recipients", "subject", "creation_date"):
+              print(k, "=", d.get(k))
+          s, a = get(f"https://api.buttondown.com/v1/emails/{did}/analytics")
+          print("analytics:", s, a)
+          s, subs = get("https://api.buttondown.com/v1/subscribers?status=active")
+          rows = subs.get("results") or subs.get("data") or []
+          print("active subscribers:", len(rows))
+          for r in rows[:5]:
+              print("sub:", r.get("id"), r.get("email_address"), r.get("status"))
           PY
