@@ -134,7 +134,7 @@ def home_html(cards: list[dict], board: dict) -> str:
         # quietly borrows freshness the dataset does not have.
         _m = re.search(r"\d{4}", str((c.get("answer_values") or {})
                                      .get("date", "")))
-        _vint = (f" · data through {_m.group()}"
+        _vint = (f" · {_m.group()} annual · latest"
                  if _m and int(_m.group()) < dt.datetime.now().year else "")
         finding = newsroom._finding(c)
         lede_txt = newsroom._story_lede(c)
@@ -281,7 +281,8 @@ and the exact query \u2192</a></div></article>
 <h1 class="vh">Today\u2019s Connecticut data board</h1>
 <div class="frontbar">
 <p class="frontdek">Public data answers the questions Connecticut&rsquo;s news
-cycle is already asking.</p>
+cycle is already asking. Annual series show their latest year; live series run
+through November 2026.</p>
 <p class="frontlinks"><a href="/towns">Find your town &rarr;</a> &middot;
 <a href="/compare">Compare towns &rarr;</a> &middot;
 <a href="/week">Weekly brief &rarr;</a></p>
