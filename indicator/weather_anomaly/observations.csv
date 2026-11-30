@@ -1,5 +1,4 @@
 date,series,value
-2026-10-30,Bradley Intl,10.5
 2026-10-31,Bradley Intl,-1.0
 2026-11-01,Bradley Intl,-2.0
 2026-11-02,Bradley Intl,5.5
@@ -29,7 +28,6 @@ date,series,value
 2026-11-26,Bradley Intl,-0.5
 2026-11-27,Bradley Intl,9.0
 2026-11-28,Bradley Intl,7.0
-2026-10-30,Danbury,6.5
 2026-10-31,Danbury,-3.0
 2026-11-01,Danbury,-1.5
 2026-11-02,Danbury,4.0
