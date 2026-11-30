@@ -275,7 +275,7 @@ A story passes when:
 
 - `.venv/bin/python -m unittest discover -s tests` — 125 tests, OK.
 - Crawl every page at 320 and 1280; no horizontal overflow. Last crawl
-  (2026-11-29): 235 sitemap paths — 22 indicator files, `/indicators`,
+  (2026-11-30): 236 sitemap paths — 22 indicator files, `/indicators`,
   `/privacy`, `/compare`, `/week`, 169 real town pages; no aggregate
   `/town/total`; every page has exactly one H1.
 - Keyboard pass on article header, chart focus, vote controls, embed details.
