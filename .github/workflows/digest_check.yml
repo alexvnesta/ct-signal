@@ -1,0 +1,29 @@
+name: digest-check
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: query draft
+        env:
+          BUTTONDOWN_KEY: ${{ secrets.BUTTONDOWN_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          did = "em_6588sbhn7e8k8ra75q984t5cy9"
+          key = os.environ["BUTTONDOWN_KEY"]
+          for path in (
+              f"https://api.buttondown.com/v1/emails/{did}",
+              f"https://api.buttondown.com/v1/emails/{did}/analytics",
+          ):
+              req = urllib.request.Request(path, headers={"Authorization": f"Token {key}"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      d = json.loads(r.read())
+                      print(path, r.status, json.dumps(d)[:1200])
+              except Exception as e:
+                  print(path, "ERR", e)
+          PY
