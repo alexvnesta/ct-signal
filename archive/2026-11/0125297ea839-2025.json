@@ -908,21 +908,21 @@
   "citations": [
     "https://data.census.gov/table/ACSDT1Y2025.B25113?g=040XX00US$0400000"
   ],
-  "generated_at": "2026-11-11T05:29:13+00:00",
+  "generated_at": "2026-11-30T22:26:24+00:00",
   "headline": {
-    "id": "10bdec6c9a2f",
-    "published": "Tue, 10 Nov 2026 18:30:13 -0500",
-    "published_sort": 1794353413,
-    "source": "PBS NewsHour",
-    "stream": "national",
-    "title": "U.S. inflation report highlights strain of rising food, energy and housing costs",
-    "url": "https://www.pbs.org/newshour/show/u-s-inflation-report-highlights-strain-of-rising-food-energy-and-housing-costs"
+    "id": "99203fda1247",
+    "published": "Mon, 30 Nov 2026 18:08:48 +0000",
+    "published_sort": 1796062128,
+    "source": "CT Examiner",
+    "stream": "ct",
+    "title": "As Rents Rise, College Residence Jobs Offer a Housing Lifeline",
+    "url": "https://ctexaminer.com/2026/11/30/as-rents-rise-college-residence-jobs-offer-a-housing-lifeline/"
   },
   "id": "0125297ea839",
   "indicator": "median_rent",
   "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
   "question": "How expensive is renting in Connecticut compared to the rest of America?",
-  "revalidated_at": "2026-11-30T09:34:38+00:00",
+  "revalidated_at": "2026-11-30T22:26:29+00:00",
   "stream": "stackup",
   "topic": "housing"
 }
