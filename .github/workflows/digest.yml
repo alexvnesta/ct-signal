@@ -246,15 +246,18 @@ jobs:
               rows = d.get("results") or d.get("data") or []
               return [e["id"] for e in rows if e.get("id")]
 
-          subs = active_subscribers()
-          if not subs:
-              print("no active subscribers")
-              raise SystemExit(1)
           try:
               baseline = deliveries()
           except urllib.error.HTTPError as e:
               print("analytics before send said:", e.code)
               baseline = 0
+          if baseline > 0:
+              print("Monday send: already sent", did, "deliveries", baseline)
+              raise SystemExit(0)
+          subs = active_subscribers()
+          if not subs:
+              print("no active subscribers")
+              raise SystemExit(1)
           send = urllib.request.Request(
               f"https://api.buttondown.com/v1/emails/{did}/send-draft",
               data=json.dumps({"subscribers": subs}).encode(),
