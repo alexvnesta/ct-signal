@@ -6,6 +6,24 @@
   "items": [
     {
       "_tags": [
+        "weather"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 137342,
+          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
+        }
+      ],
+      "content_text": "Connecticut ran 5.3\u00b0F warmer than normal over the 30 days ending 2026-11-30 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Chilly December feels today with dry weather ahead - WTNH.com",
+      "date_published": "2026-12-01T11:35:00+00:00",
+      "id": "https://ctsignal.org/story/0785479c5e31",
+      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
+      "title": "Is Connecticut running warmer or colder than normal?",
+      "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
         "housing"
       ],
       "attachments": [
@@ -21,24 +39,6 @@
       "image": "https://ctsignal.org/assets/story-0125297ea839.png",
       "title": "How expensive is renting in Connecticut compared to the rest of America?",
       "url": "https://ctsignal.org/story/0125297ea839"
-    },
-    {
-      "_tags": [
-        "weather"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 137342,
-          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
-        }
-      ],
-      "content_text": "Connecticut ran 5.0\u00b0F warmer than normal over the 30 days ending 2026-11-29 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: PBS NewsHour \u2014 Thanksgiving travel weekend ends with foul weather in the forecast in some areas",
-      "date_published": "2026-11-30T00:01:37+00:00",
-      "id": "https://ctsignal.org/story/0785479c5e31",
-      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
-      "title": "Is Connecticut running warmer or colder than normal?",
-      "url": "https://ctsignal.org/story/0785479c5e31"
     },
     {
       "_tags": [
