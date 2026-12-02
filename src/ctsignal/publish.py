@@ -277,12 +277,21 @@ and the exact query \u2192</a></div></article>
 <ul class="wirelist">{wire_items}</ul>
 </div></section>""" if wire_items else "")
 
+    _live = max((m.group(0) for c in cards
+                 for m in re.finditer(r"\d{4}-\d{2}",
+                                      str((c.get("answer_values") or {})
+                                          .get("date", "")))), default="")
+    _months = ("January", "February", "March", "April", "May", "June",
+               "July", "August", "September", "October", "November",
+               "December")
+    _live_txt = (f"{_months[int(_live[5:7]) - 1]} {_live[:4]}"
+                 if _live else "the latest release")
     latest = f"""<section class="latest" id="signals"><div class="wrap">
 <h1 class="vh">Today\u2019s Connecticut data board</h1>
 <div class="frontbar">
 <p class="frontdek">Public data answers the questions Connecticut&rsquo;s news
 cycle is already asking. Annual series show their latest year; live series run
-through November 2026.</p>
+through {_live_txt}.</p>
 <p class="frontlinks"><a href="/towns">Find your town &rarr;</a> &middot;
 <a href="/compare">Compare towns &rarr;</a> &middot;
 <a href="/week">Weekly brief &rarr;</a></p>
