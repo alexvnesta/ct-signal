@@ -11,16 +11,52 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 137417,
+          "size_in_bytes": 137336,
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
-      "content_text": "Connecticut ran 5.8\u00b0F warmer than normal over the 30 days ending 2026-12-01 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 3 Snow Forecasts For CT: When Will It Arrive? - Patch",
-      "date_published": "2026-12-02T09:27:26+00:00",
+      "content_text": "Connecticut ran 5.7\u00b0F warmer than normal over the 30 days ending 2026-12-01 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 3 Snow Forecasts For CT: When Will It Arrive? - Patch",
+      "date_published": "2026-12-02T21:40:54+00:00",
       "id": "https://ctsignal.org/story/0785479c5e31",
       "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
       "title": "Is Connecticut running warmer or colder than normal?",
       "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
+        "economy"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 144699,
+          "url": "https://ctsignal.org/assets/story-c77ecc1c1e06.png"
+        }
+      ],
+      "content_text": "Northeast urban electricity averaged $0.266 per kWh in 2026-10 \u2014 unchanged from September 2026 for this BLS series. Source: CT Mirror \u2014 Why Eversource\u2019s plan for a pipeline under the CT River stalled",
+      "date_published": "2026-12-02T21:40:52+00:00",
+      "id": "https://ctsignal.org/story/c77ecc1c1e06",
+      "image": "https://ctsignal.org/assets/story-c77ecc1c1e06.png",
+      "title": "What are Northeast households paying for electricity?",
+      "url": "https://ctsignal.org/story/c77ecc1c1e06"
+    },
+    {
+      "_tags": [
+        "housing"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 146137,
+          "url": "https://ctsignal.org/assets/story-5db571f537f4.png"
+        }
+      ],
+      "content_text": "Stamford permitted 1,564 new housing units in 2025, leading 169 Connecticut towns (9,834 units permitted statewide). Source: CT News Junkie \u2014 CT Housing Needs Report Sets Target Of Nearly 144,000 New Units Over 10 Years",
+      "date_published": "2026-12-02T21:40:52+00:00",
+      "id": "https://ctsignal.org/story/5db571f537f4",
+      "image": "https://ctsignal.org/assets/story-5db571f537f4.png",
+      "title": "Which Connecticut towns permitted the most new housing?",
+      "url": "https://ctsignal.org/story/5db571f537f4"
     },
     {
       "_tags": [
@@ -132,24 +168,6 @@
     },
     {
       "_tags": [
-        "economy"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 144699,
-          "url": "https://ctsignal.org/assets/story-c77ecc1c1e06.png"
-        }
-      ],
-      "content_text": "Northeast urban electricity averaged $0.266 per kWh in 2026-10 \u2014 unchanged from September 2026 for this BLS series.",
-      "date_published": "2026-11-27T19:33:54+00:00",
-      "id": "https://ctsignal.org/story/c77ecc1c1e06",
-      "image": "https://ctsignal.org/assets/story-c77ecc1c1e06.png",
-      "title": "What are Northeast households paying for electricity?",
-      "url": "https://ctsignal.org/story/c77ecc1c1e06"
-    },
-    {
-      "_tags": [
         "housing"
       ],
       "attachments": [
@@ -165,24 +183,6 @@
       "image": "https://ctsignal.org/assets/story-ea89b34f9217.png",
       "title": "Where do Connecticut single-family homes sell for the most?",
       "url": "https://ctsignal.org/story/ea89b34f9217"
-    },
-    {
-      "_tags": [
-        "housing"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 146137,
-          "url": "https://ctsignal.org/assets/story-5db571f537f4.png"
-        }
-      ],
-      "content_text": "Stamford permitted 1,564 new housing units in 2025, leading 169 Connecticut towns (9,834 units permitted statewide).",
-      "date_published": "2026-11-27T19:33:49+00:00",
-      "id": "https://ctsignal.org/story/5db571f537f4",
-      "image": "https://ctsignal.org/assets/story-5db571f537f4.png",
-      "title": "Which Connecticut towns permitted the most new housing?",
-      "url": "https://ctsignal.org/story/5db571f537f4"
     },
     {
       "_tags": [
@@ -281,7 +281,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 139206,
+          "size_in_bytes": 138801,
           "url": "https://ctsignal.org/assets/story-5c5c307e3f19.png"
         }
       ],
@@ -299,7 +299,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 144703,
+          "size_in_bytes": 135072,
           "url": "https://ctsignal.org/assets/story-d5873d2851dd.png"
         }
       ],
@@ -371,7 +371,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 140814,
+          "size_in_bytes": 139123,
           "url": "https://ctsignal.org/assets/story-138bf32c8350.png"
         }
       ],

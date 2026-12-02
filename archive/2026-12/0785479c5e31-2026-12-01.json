@@ -1,8 +1,8 @@
 {
-  "answer_text": "Connecticut ran 5.8\u00b0F warmer than normal over the 30 days ending 2026-12-01 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+  "answer_text": "Connecticut ran 5.7\u00b0F warmer than normal over the 30 days ending 2026-12-01 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
   "answer_values": {
     "date": "2026-12-01",
-    "value": 5.8
+    "value": 5.7
   },
   "cache": false,
   "chart": {
@@ -188,6 +188,11 @@
           "value": 12.5
         },
         {
+          "date": "2026-12-01",
+          "series": "Bradley Intl",
+          "value": 1.0
+        },
+        {
           "date": "2026-11-02",
           "series": "Danbury",
           "value": 4.0
@@ -331,6 +336,11 @@
           "date": "2026-11-30",
           "series": "Danbury",
           "value": 11.0
+        },
+        {
+          "date": "2026-12-01",
+          "series": "Danbury",
+          "value": 1.0
         }
       ]
     },
@@ -410,7 +420,7 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-12-02T09:27:26+00:00",
+  "generated_at": "2026-12-02T21:40:54+00:00",
   "headline": {
     "id": "2cdfcf712f2e",
     "published": "Tue, 01 Dec 2026 17:52:00 GMT",
