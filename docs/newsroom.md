@@ -5,7 +5,7 @@ editorial stance), domain **ctsignal.org** (Porkbun/Cloudflare), social on all
 four platforms in order Bluesky → X → LinkedIn (weekly) → Instagram,
 newsletter: **Buttondown for sending** (the Substack column was dropped).
 
-**Status (2026-11-30):** Phase 1 and the share-image/Bluesky parts of Phase 2
+**Status (2026-12-02):** Phase 1 and the share-image/Bluesky parts of Phase 2
 are live. Phase 3 is partly shipped: 169 town files, 22 indicator files, six
 desk explainers, the Buttondown digest, and the `/week` archive. Town files
 now carry a FY2027 home/car tax calculator and six-year mill-rate history;

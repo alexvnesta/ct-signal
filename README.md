@@ -47,7 +47,7 @@ python -m http.server -d output      # local preview: http://localhost:8000
 `fixtures/` (labeled `cache` in the UI) so the demo survives a missing key
 or bad WiFi. The CT grand-list card runs live with no key.
 
-**Status (2026-11-30):** live end-to-end. 22 indicators, 169 real Connecticut
+**Status (2026-12-02):** live end-to-end. 22 indicators, 169 real Connecticut
 towns, 236 sitemap paths, 126 tests passing, and Lighthouse 100/100/100/100 on
 the board, story, topic, archive, indicator and town surfaces. Every desk
 opens with an evergreen explainer; every town file carries a computed

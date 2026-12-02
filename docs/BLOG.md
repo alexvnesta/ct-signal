@@ -275,19 +275,19 @@ A story passes when:
 
 - `.venv/bin/python -m unittest discover -s tests` — 126 tests, OK.
 - Crawl every page at 320 and 1280; no horizontal overflow. Last crawl
-  (2026-11-30): 236 sitemap paths — 22 indicator files, `/indicators`,
+  (2026-12-02): 236 sitemap paths — 22 indicator files, `/indicators`,
   `/privacy`, `/compare`, `/week`, 169 real town pages; no aggregate
   `/town/total`; every page has exactly one H1.
 - Keyboard pass on article header, chart focus, vote controls, embed details.
 - Check one story per stream/topic shape (rank, trend, local, weather).
 - Lighthouse mobile on home, one current story, `/archive`, one archived
   story, `/towns`, `/about`, a topic desk and a town page; keep the
-  100/100/100/100 bar. Last run (2026-11-26): home, current story, growth
+  100/100/100/100 bar. Last run (2026-12-02): home, current story, growth
   story, archive and archived story all 100/100/100/100 with FCP 1.1s and
   TBT 0; `/towns` 100/100/100/100 (FCP 1.5s, CLS 0.012); `/about`, topic desk
   and town page 100/100/100/100.
 - Stable indicator pages, `/indicators` and topic desks hold 100/100/100/100
-  on mobile (last run 2026-11-27; FCP 0.9s, CLS 0, TBT 0). The desk intro and
+  on mobile (last run 2026-12-02; FCP 0.9s, CLS 0, TBT 0). The desk intro and
   town narrative blocks keep the same scores: topic desk and town file both
   100/100/100/100 after the Phase 3 copy shipped.
 - CSV receipts: every indicator file serves `observations.csv` from its own
