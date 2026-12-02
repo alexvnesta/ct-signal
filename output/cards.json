@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 5.3\u00b0F warmer than normal over the 30 days ending 2026-11-30 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 5.8\u00b0F warmer than normal over the 30 days ending 2026-12-01 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
-        "date": "2026-11-30",
-        "value": 5.3
+        "date": "2026-12-01",
+        "value": 5.8
       },
       "cache": false,
       "chart": {
@@ -44,11 +44,6 @@
         },
         "data": {
           "values": [
-            {
-              "date": "2026-11-01",
-              "series": "Bradley Intl",
-              "value": -2.0
-            },
             {
               "date": "2026-11-02",
               "series": "Bradley Intl",
@@ -193,11 +188,6 @@
               "date": "2026-11-30",
               "series": "Bradley Intl",
               "value": 12.5
-            },
-            {
-              "date": "2026-11-01",
-              "series": "Danbury",
-              "value": -1.5
             },
             {
               "date": "2026-11-02",
@@ -422,15 +412,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-01T11:35:00+00:00",
+      "generated_at": "2026-12-02T09:27:26+00:00",
       "headline": {
-        "id": "f270acdd44e9",
-        "published": "Tue, 01 Dec 2026 09:49:05 GMT",
-        "published_sort": 1796118545,
+        "id": "2cdfcf712f2e",
+        "published": "Tue, 01 Dec 2026 17:52:00 GMT",
+        "published_sort": 1796147520,
         "source": "Google News (CT)",
         "stream": "ct",
-        "title": "Chilly December feels today with dry weather ahead - WTNH.com",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTmpsVFBtbTEydUxXbEVnQkhnc1hHYjg4b1ZLOEVidDJ3NjRPb2JyRDFJN0lyVllhMWtHbWdWVEppZEFTd1ZUSlNsSktOZHMxR25iRkhveGlqcjNuX2JCX3dPUUgxX3RiaFl2VXdyMUdtYWZQaUtzOEpJT010UHV2WWRKNmVONU1nTmg5Y2xvd3V6eGZtZ3Y2c0dkTHoyUkE5aUNzVUo1bmVVeEc50gGyAUFVX3lxTE9TQWVLRWZZelV1Z0oyeHVXd2owYWJRbm1uREpHb2Z5ajkxdmt5Um5XRDRaSkJVLXI3N0NtVUI5NUlvZTZEYzBlNGMyUTBZbVVkUVdnNXBUcklBU19hTHlmNF9KMVkwSjQ3d1lXTDhtcG4xZFR5UW1VdlRCYjl6anBYTzlGMElEb0JSUF9ZVWNCdm5Pakp2NG9yR0lFWXpncHVIZjJhbEluTC1HNjJ3VFdQdUE?oc=5"
+        "title": "3 Snow Forecasts For CT: When Will It Arrive? - Patch",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT0lKYTE0WEJiaVFTdHlIckZST0huNGdDdEVWSmRzN25QZndXdjI4M04wNDJzTGVqMnFSQ0g0NDY1QUVtM2tXMm5yZHNtakd3NW5KNnZ3eEFzWHpETGF3TVF5c2FwMFc0aVN4WU5oS1JwVl8xel9ualVacGNfVVdRRTVPbGxmd9IBnAFBVV95cUxOcHp1N0pLNEpnTkRWMzJUaFlGY3U3dkg4NVpydmhydzVWOWxUNWNZUDlFUVFnQUduOHJCOVNqVkNqbHBHTFRKZXl4aHJ6d2RqUGRlTEVINEVvTHc3TmdUblNmekUtOEpSTHB6NVVyRlNodFhvSFYwSTAxOW1uSGJ2ZE11UjUzY3QwdE9ZVlppOGdQQmYzLWpLaWN1Tm4?oc=5"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -1364,7 +1354,7 @@
       "indicator": "median_rent",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
       "question": "How expensive is renting in Connecticut compared to the rest of America?",
-      "revalidated_at": "2026-12-01T11:35:22+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -2292,7 +2282,7 @@
       "indicator": "median_home_value",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
       "question": "Are Connecticut homes expensive by national standards?",
-      "revalidated_at": "2026-12-01T11:35:22+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -3220,7 +3210,7 @@
       "indicator": "poverty",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
       "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "revalidated_at": "2026-12-01T11:35:22+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "stream": "stackup",
       "topic": "equity"
     },
@@ -14055,7 +14045,7 @@
       "origin": "data desk",
       "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
       "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-      "revalidated_at": "2026-12-01T11:35:22+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "stream": "stackup",
       "topic": "justice"
     },
@@ -14976,7 +14966,7 @@
       "origin": "data desk",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
       "question": "What do Connecticut households earn compared with the rest of the country?",
-      "revalidated_at": "2026-12-01T11:35:22+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -15650,7 +15640,7 @@
       "indicator": "unemployment",
       "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-10); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
       "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "revalidated_at": "2026-12-01T11:35:22+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -19622,9 +19612,9 @@
       "topic": "economy"
     },
     {
-      "answer_text": "Employers hired 3.4% of America's workforce into new jobs in 2026-09 \u2014 up from August 2026.",
+      "answer_text": "Employers hired 3.4% of America's workforce into new jobs in 2026-10 \u2014 unchanged from September 2026.",
       "answer_values": {
-        "date": "2026-09",
+        "date": "2026-10",
         "value": 3.4
       },
       "cache": false,
@@ -21217,6 +21207,11 @@
                   "date": "2026-09",
                   "series": "United States",
                   "value": 3.4
+                },
+                {
+                  "date": "2026-10",
+                  "series": "United States",
+                  "value": 3.4
                 }
               ]
             },
@@ -21280,7 +21275,7 @@
             "data": {
               "values": [
                 {
-                  "date": "2026-09",
+                  "date": "2026-10",
                   "series": "United States",
                   "short": "US",
                   "value": 3.4
@@ -21350,14 +21345,15 @@
       "indicator": "hires_rate",
       "query": "FRED fredgraph.csv id=JTSHIR; agency of record: US Bureau of Labor Statistics, Job Openings and Labor Turnover Survey",
       "question": "Is America still hiring people into new jobs?",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "series_freq": "monthly",
       "stream": "national",
       "topic": "economy"
     },
     {
-      "answer_text": "Only 2.1% of US workers quit their jobs in 2026-09 \u2014 up from August 2026.",
+      "answer_text": "Only 2.1% of US workers quit their jobs in 2026-10 \u2014 lowest since August 2026.",
       "answer_values": {
-        "date": "2026-09",
+        "date": "2026-10",
         "value": 2.1
       },
       "cache": false,
@@ -22949,6 +22945,11 @@
                 {
                   "date": "2026-09",
                   "series": "United States",
+                  "value": 2.2
+                },
+                {
+                  "date": "2026-10",
+                  "series": "United States",
                   "value": 2.1
                 }
               ]
@@ -23013,7 +23014,7 @@
             "data": {
               "values": [
                 {
-                  "date": "2026-09",
+                  "date": "2026-10",
                   "series": "United States",
                   "short": "US",
                   "value": 2.1
@@ -23077,7 +23078,7 @@
       "origin": "data desk",
       "query": "FRED fredgraph.csv id=JTSQUR; agency of record: US Bureau of Labor Statistics, Job Openings and Labor Turnover Survey",
       "question": "Are workers still confident enough to quit?",
-      "revalidated_at": "2026-11-03T17:37:33+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "series_freq": "monthly",
       "stream": "national",
       "topic": "economy"
@@ -32077,9 +32078,9 @@
       "topic": "economy"
     },
     {
-      "answer_text": "US layoffs and discharges ran at 1.0% in 2026-09 \u2014 lowest since June 2024 for this series, which began in 2000.",
+      "answer_text": "US layoffs and discharges ran at 1.0% in 2026-10 \u2014 unchanged from September 2026 for this series, which began in 2000.",
       "answer_values": {
-        "date": "2026-09",
+        "date": "2026-10",
         "value": 1.0
       },
       "cache": false,
@@ -33672,6 +33673,11 @@
                   "date": "2026-09",
                   "series": "United States",
                   "value": 1.0
+                },
+                {
+                  "date": "2026-10",
+                  "series": "United States",
+                  "value": 1.0
                 }
               ]
             },
@@ -33735,7 +33741,7 @@
             "data": {
               "values": [
                 {
-                  "date": "2026-09",
+                  "date": "2026-10",
                   "series": "United States",
                   "short": "US",
                   "value": 1.0
@@ -33793,12 +33799,13 @@
         "https://fred.stlouisfed.org/series/JTSLDR"
       ],
       "generated_at": "2026-10-15T19:19:30+00:00",
+      "headline": null,
       "id": "138bf32c8350",
       "indicator": "layoffs_rate",
       "origin": "data desk",
       "query": "FRED fredgraph.csv id=JTSLDR; agency of record: US Bureau of Labor Statistics, Job Openings and Labor Turnover Survey",
       "question": "Are employers laying everyone off, really?",
-      "revalidated_at": "2026-11-03T17:37:33+00:00",
+      "revalidated_at": "2026-12-02T09:27:37+00:00",
       "series_freq": "monthly",
       "stream": "national",
       "topic": "economy"
@@ -35577,5 +35584,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-01T11:35:00+00:00"
+  "generated_at": "2026-12-02T09:27:26+00:00"
 }
