@@ -6,12 +6,30 @@
   "items": [
     {
       "_tags": [
+        "economy"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 140987,
+          "url": "https://ctsignal.org/assets/story-498e46c75cd7.png"
+        }
+      ],
+      "content_text": "5.1% of Connecticut's workforce was unemployed in 2026-10 \u2014 unchanged from September 2026 for a series that has run monthly since 1976. Source: CT Mirror \u2014 In January, CT\u2019s minimum wage will be the 2nd highest in U.S.",
+      "date_published": "2026-12-04T23:27:32+00:00",
+      "id": "https://ctsignal.org/story/498e46c75cd7",
+      "image": "https://ctsignal.org/assets/story-498e46c75cd7.png",
+      "title": "Is Connecticut's job market loosening?",
+      "url": "https://ctsignal.org/story/498e46c75cd7"
+    },
+    {
+      "_tags": [
         "weather"
       ],
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 137686,
+          "size_in_bytes": 137354,
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
@@ -245,7 +263,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 141131,
+          "size_in_bytes": 140692,
           "url": "https://ctsignal.org/assets/story-9089da248fbd.png"
         }
       ],
@@ -263,7 +281,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 142268,
+          "size_in_bytes": 140988,
           "url": "https://ctsignal.org/assets/story-615030e77f4c.png"
         }
       ],
@@ -309,24 +327,6 @@
       "image": "https://ctsignal.org/assets/story-d5873d2851dd.png",
       "title": "Are workers still confident enough to quit?",
       "url": "https://ctsignal.org/story/d5873d2851dd"
-    },
-    {
-      "_tags": [
-        "economy"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 140987,
-          "url": "https://ctsignal.org/assets/story-498e46c75cd7.png"
-        }
-      ],
-      "content_text": "5.1% of Connecticut's workforce was unemployed in 2026-10 \u2014 unchanged from September 2026 for a series that has run monthly since 1976. Source: CT Mirror \u2014 Weak economy, vanishing federal aid limit CT\u2019s tax-cutting options",
-      "date_published": "2026-10-29T13:23:40+00:00",
-      "id": "https://ctsignal.org/story/498e46c75cd7",
-      "image": "https://ctsignal.org/assets/story-498e46c75cd7.png",
-      "title": "Is Connecticut's job market loosening?",
-      "url": "https://ctsignal.org/story/498e46c75cd7"
     },
     {
       "_tags": [
