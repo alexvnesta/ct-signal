@@ -47,7 +47,6 @@ date,series,value
 2026-08,Connecticut,5.1
 2026-09,Connecticut,5.1
 2026-10,Connecticut,5.1
-2022-10,United States,3.6
 2022-11,United States,3.6
 2022-12,United States,3.5
 2023-01,United States,3.5
@@ -95,5 +94,6 @@ date,series,value
 2026-08,United States,4.1
 2026-09,United States,4.2
 2026-10,United States,4.1
+2026-11,United States,4.0
 2026-10,Connecticut,5.1
-2026-10,United States,4.1
+2026-11,United States,4.0
