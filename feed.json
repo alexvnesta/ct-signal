@@ -6,6 +6,24 @@
   "items": [
     {
       "_tags": [
+        "weather"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 137151,
+          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
+        }
+      ],
+      "content_text": "Connecticut ran 5.1\u00b0F warmer than normal over the 30 days ending 2026-12-04 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Becoming cloudier through a mild Friday, rain moves in tonight - NBC Connecticut",
+      "date_published": "2026-12-05T13:48:18+00:00",
+      "id": "https://ctsignal.org/story/0785479c5e31",
+      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
+      "title": "Is Connecticut running warmer or colder than normal?",
+      "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
         "economy"
       ],
       "attachments": [
@@ -21,24 +39,6 @@
       "image": "https://ctsignal.org/assets/story-498e46c75cd7.png",
       "title": "Is Connecticut's job market loosening?",
       "url": "https://ctsignal.org/story/498e46c75cd7"
-    },
-    {
-      "_tags": [
-        "weather"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 137354,
-          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
-        }
-      ],
-      "content_text": "Connecticut ran 5.0\u00b0F warmer than normal over the 30 days ending 2026-12-04 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Tracking rain coming to Connecticut late Friday ahead of possible record highs. Here's the timeline - CT Insider",
-      "date_published": "2026-12-04T16:27:00+00:00",
-      "id": "https://ctsignal.org/story/0785479c5e31",
-      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
-      "title": "Is Connecticut running warmer or colder than normal?",
-      "url": "https://ctsignal.org/story/0785479c5e31"
     },
     {
       "_tags": [
