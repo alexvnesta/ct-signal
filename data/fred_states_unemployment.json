@@ -6,7 +6,7 @@
     "rank": 2,
     "value": 5.1
   },
-  "fetched_at": "2026-12-06T11:57:03+00:00",
+  "fetched_at": "2026-12-06T20:15:18+00:00",
   "n": 51,
   "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-10); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
   "rows": [
