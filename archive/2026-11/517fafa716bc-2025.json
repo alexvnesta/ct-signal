@@ -922,7 +922,7 @@
   "indicator": "median_home_value",
   "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
   "question": "Are Connecticut homes expensive by national standards?",
-  "revalidated_at": "2026-12-07T01:55:51+00:00",
+  "revalidated_at": "2026-12-07T11:10:40+00:00",
   "stream": "stackup",
   "topic": "housing"
 }
