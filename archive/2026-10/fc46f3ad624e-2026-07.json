@@ -1,8 +1,8 @@
 {
-  "answer_text": "Labor's share of US nonfarm output sits at 93.7 on the 2017=100 index (2026-07) \u2014 lowest on record for this series, which began in 1947.",
+  "answer_text": "Labor's share of US nonfarm output sits at 93.3 on the 2017=100 index (2026-07) \u2014 lowest on record for this series, which began in 1947.",
   "answer_values": {
     "date": "2026-07",
-    "value": 93.729
+    "value": 93.279
   },
   "cache": false,
   "chart": {
@@ -1633,12 +1633,12 @@
             {
               "date": "2026-04",
               "series": "United States",
-              "value": 94.36
+              "value": 94.13
             },
             {
               "date": "2026-07",
               "series": "United States",
-              "value": 93.73
+              "value": 93.28
             }
           ]
         },
@@ -1705,7 +1705,7 @@
               "date": "2026-07",
               "series": "United States",
               "short": "US",
-              "value": 93.73
+              "value": 93.28
             }
           ]
         },
@@ -1766,7 +1766,7 @@
   "origin": "data desk",
   "query": "FRED fredgraph.csv id=PRS85006173; agency of record: US Bureau of Labor Statistics, Productivity and Costs",
   "question": "Are workers keeping their share of what they produce?",
-  "revalidated_at": "2026-11-05T19:00:27+00:00",
+  "revalidated_at": "2026-12-08T22:34:55+00:00",
   "series_freq": "quarterly",
   "stream": "national",
   "topic": "equity"
