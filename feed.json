@@ -6,6 +6,24 @@
   "items": [
     {
       "_tags": [
+        "economy"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 146188,
+          "url": "https://ctsignal.org/assets/story-916a9da3173f.png"
+        }
+      ],
+      "content_text": "Connecticut's median household income is $100,056 (2025), the 9th-highest of 52 peers. Source: CT Mirror \u2014 Poll points Lamont, legislature to agenda on affordability",
+      "date_published": "2026-12-09T07:10:53+00:00",
+      "id": "https://ctsignal.org/story/916a9da3173f",
+      "image": "https://ctsignal.org/assets/story-916a9da3173f.png",
+      "title": "What do Connecticut households earn compared with the rest of the country?",
+      "url": "https://ctsignal.org/story/916a9da3173f"
+    },
+    {
+      "_tags": [
         "weather"
       ],
       "attachments": [
@@ -15,7 +33,7 @@
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
-      "content_text": "Connecticut ran 4.9\u00b0F warmer than normal over the 30 days ending 2026-12-07 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Connecticut hit near 70 Monday. Now colder air and a snow chance are ahead - Yahoo",
+      "content_text": "Connecticut ran 4.8\u00b0F warmer than normal over the 30 days ending 2026-12-08 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Connecticut hit near 70 Monday. Now colder air and a snow chance are ahead - Yahoo",
       "date_published": "2026-12-08T11:18:50+00:00",
       "id": "https://ctsignal.org/story/0785479c5e31",
       "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
@@ -227,24 +245,6 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 146188,
-          "url": "https://ctsignal.org/assets/story-916a9da3173f.png"
-        }
-      ],
-      "content_text": "Connecticut's median household income is $100,056 (2025), the 9th-highest of 52 peers.",
-      "date_published": "2026-11-24T16:29:03+00:00",
-      "id": "https://ctsignal.org/story/916a9da3173f",
-      "image": "https://ctsignal.org/assets/story-916a9da3173f.png",
-      "title": "What do Connecticut households earn compared with the rest of the country?",
-      "url": "https://ctsignal.org/story/916a9da3173f"
-    },
-    {
-      "_tags": [
-        "economy"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
           "size_in_bytes": 146228,
           "url": "https://ctsignal.org/assets/story-0b26178760d4.png"
         }
@@ -389,7 +389,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 145232,
+          "size_in_bytes": 134779,
           "url": "https://ctsignal.org/assets/story-fc46f3ad624e.png"
         }
       ],
