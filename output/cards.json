@@ -924,14 +924,14 @@
       "indicator": "household_income",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
       "question": "What do Connecticut households earn compared with the rest of the country?",
-      "revalidated_at": "2026-12-09T22:28:57+00:00",
+      "revalidated_at": "2026-12-10T10:43:17+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
     {
-      "answer_text": "Connecticut ran 4.8\u00b0F warmer than normal over the 30 days ending 2026-12-08 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 4.8\u00b0F warmer than normal over the 30 days ending 2026-12-09 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "value": 4.8
       },
       "cache": false,
@@ -972,11 +972,6 @@
         },
         "data": {
           "values": [
-            {
-              "date": "2026-11-09",
-              "series": "Bradley Intl",
-              "value": 4.5
-            },
             {
               "date": "2026-11-10",
               "series": "Bradley Intl",
@@ -1118,9 +1113,14 @@
               "value": 19.5
             },
             {
-              "date": "2026-11-09",
-              "series": "Danbury",
-              "value": 2.5
+              "date": "2026-12-08",
+              "series": "Bradley Intl",
+              "value": 6.5
+            },
+            {
+              "date": "2026-12-09",
+              "series": "Bradley Intl",
+              "value": 5.5
             },
             {
               "date": "2026-11-10",
@@ -1248,14 +1248,19 @@
               "value": 8.5
             },
             {
-              "date": "2026-12-06",
-              "series": "Danbury",
-              "value": 6.0
-            },
-            {
               "date": "2026-12-07",
               "series": "Danbury",
               "value": 18.5
+            },
+            {
+              "date": "2026-12-08",
+              "series": "Danbury",
+              "value": 3.0
+            },
+            {
+              "date": "2026-12-09",
+              "series": "Danbury",
+              "value": 2.5
             }
           ]
         },
@@ -1349,7 +1354,7 @@
       "indicator": "weather_anomaly",
       "query": "NOAA ACIS StnData sid=KBDL,KDXR elems=maxt,mint,pcpn normals=1991-2020; agency of record: NOAA Regional Climate Centers",
       "question": "Is Connecticut running warmer or colder than normal?",
-      "revalidated_at": "2026-12-09T07:11:07+00:00",
+      "revalidated_at": "2026-12-10T10:43:17+00:00",
       "series_freq": "daily",
       "stream": "national",
       "topic": "weather"
@@ -7484,7 +7489,7 @@
       "indicator": "median_rent",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
       "question": "How expensive is renting in Connecticut compared to the rest of America?",
-      "revalidated_at": "2026-12-09T22:28:57+00:00",
+      "revalidated_at": "2026-12-10T10:43:17+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -8412,7 +8417,7 @@
       "indicator": "median_home_value",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
       "question": "Are Connecticut homes expensive by national standards?",
-      "revalidated_at": "2026-12-09T22:28:57+00:00",
+      "revalidated_at": "2026-12-10T10:43:17+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -9340,7 +9345,7 @@
       "indicator": "poverty",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
       "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "revalidated_at": "2026-12-09T22:28:57+00:00",
+      "revalidated_at": "2026-12-10T10:43:17+00:00",
       "stream": "stackup",
       "topic": "equity"
     },
@@ -16967,7 +16972,7 @@
       "origin": "data desk",
       "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
       "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-      "revalidated_at": "2026-12-09T22:28:57+00:00",
+      "revalidated_at": "2026-12-10T10:43:17+00:00",
       "stream": "stackup",
       "topic": "justice"
     },
@@ -17641,7 +17646,7 @@
       "indicator": "unemployment",
       "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-10); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
       "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "revalidated_at": "2026-12-09T22:28:57+00:00",
+      "revalidated_at": "2026-12-10T10:43:17+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
