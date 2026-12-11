@@ -1,5 +1,4 @@
 date,series,value
-1996-10,Northeast Urban,0.12
 1996-11,Northeast Urban,0.12
 1996-12,Northeast Urban,0.12
 1997-01,Northeast Urban,0.12
@@ -359,3 +358,4 @@ date,series,value
 2026-08,Northeast Urban,0.26
 2026-09,Northeast Urban,0.27
 2026-10,Northeast Urban,0.27
+2026-11,Northeast Urban,0.27
