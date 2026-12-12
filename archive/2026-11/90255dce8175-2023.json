@@ -915,7 +915,7 @@
   "origin": "data desk",
   "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
   "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-  "revalidated_at": "2026-12-11T20:35:40+00:00",
+  "revalidated_at": "2026-12-12T10:45:34+00:00",
   "stream": "stackup",
   "topic": "justice"
 }

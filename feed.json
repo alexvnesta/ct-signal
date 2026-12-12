@@ -6,6 +6,24 @@
   "items": [
     {
       "_tags": [
+        "weather"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 137285,
+          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
+        }
+      ],
+      "content_text": "Connecticut ran 4.7\u00b0F warmer than normal over the 30 days ending 2026-12-11 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Connecticut\u2019s weekend weather starts sunny and chilly as rain and wind storm looms - CT Insider",
+      "date_published": "2026-12-12T10:45:15+00:00",
+      "id": "https://ctsignal.org/story/0785479c5e31",
+      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
+      "title": "Is Connecticut running warmer or colder than normal?",
+      "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
         "economy"
       ],
       "attachments": [
@@ -57,24 +75,6 @@
       "image": "https://ctsignal.org/assets/story-916a9da3173f.png",
       "title": "What do Connecticut households earn compared with the rest of the country?",
       "url": "https://ctsignal.org/story/916a9da3173f"
-    },
-    {
-      "_tags": [
-        "weather"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 137285,
-          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
-        }
-      ],
-      "content_text": "Connecticut ran 4.8\u00b0F warmer than normal over the 30 days ending 2026-12-10 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Connecticut hit near 70 Monday. Now colder air and a snow chance are ahead - Yahoo",
-      "date_published": "2026-12-08T11:18:50+00:00",
-      "id": "https://ctsignal.org/story/0785479c5e31",
-      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
-      "title": "Is Connecticut running warmer or colder than normal?",
-      "url": "https://ctsignal.org/story/0785479c5e31"
     },
     {
       "_tags": [

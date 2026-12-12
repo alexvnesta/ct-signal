@@ -922,7 +922,7 @@
   "indicator": "household_income",
   "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
   "question": "What do Connecticut households earn compared with the rest of the country?",
-  "revalidated_at": "2026-12-11T20:35:40+00:00",
+  "revalidated_at": "2026-12-12T10:45:34+00:00",
   "stream": "stackup",
   "topic": "economy"
 }
