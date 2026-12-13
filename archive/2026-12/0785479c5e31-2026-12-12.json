@@ -1,8 +1,8 @@
 {
-  "answer_text": "Connecticut ran 4.8\u00b0F warmer than normal over the 30 days ending 2026-12-12 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+  "answer_text": "Connecticut ran 4.7\u00b0F warmer than normal over the 30 days ending 2026-12-12 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
   "answer_values": {
     "date": "2026-12-12",
-    "value": 4.8
+    "value": 4.7
   },
   "cache": false,
   "chart": {
@@ -188,6 +188,11 @@
           "value": 6.0
         },
         {
+          "date": "2026-12-12",
+          "series": "Bradley Intl",
+          "value": 3.5
+        },
+        {
           "date": "2026-11-13",
           "series": "Danbury",
           "value": -1.5
@@ -321,6 +326,11 @@
           "date": "2026-12-11",
           "series": "Danbury",
           "value": 5.5
+        },
+        {
+          "date": "2026-12-12",
+          "series": "Danbury",
+          "value": 1.5
         }
       ]
     },
@@ -400,15 +410,15 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-12-13T02:24:00+00:00",
+  "generated_at": "2026-12-13T16:29:41+00:00",
   "headline": {
-    "id": "11a001361ade",
-    "published": "Fri, 11 Dec 2026 13:54:41 GMT",
-    "published_sort": 1796997281,
+    "id": "45e896694b36",
+    "published": "Sun, 13 Dec 2026 12:58:12 GMT",
+    "published_sort": 1797166692,
     "source": "Google News (CT)",
     "stream": "ct",
-    "title": "Connecticut storm could bring 2 inches of rain, 50 mph wind gusts and record-warmth on Monday - Yahoo",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWW1YVGZiYzJBOVVsekZiY19ydklsX2I1aDNNbG50NE9VMU9MUmFlRFRaaXh3V2w5UlFEVXhFUkp4SS1SaHFQNTYwQ3hXS0dWOWJCb0pvM21nbnB1YWQ5X0xSVE4tZTdWWFI0M0Q3U2EwWEFrcjJYRml3Rjg3ZTNhcnQ0UWwxdzk5MlhMQ1R2cVlFbTgzbkV0SHdBOA?oc=5"
+    "title": "Tracking Connecticut storm: Possible record highs in 60s, rain and wind gusts near 50 mph on Monday - CT Insider",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdXRDMzFvRVVTY1BmUDY3cVJuWmMwcU1QTUoyOHJ3WG5jRkdxZjhsV1RCVFlCdkdhUkZJVjhkNU9XckUwTVo3ckRQbU02cjhLYk5kS2w3Zk1mcHNnNFE1S2hhekJpT1BfcUREQjhnMmdoVzcyeDlvYVhnMTBBdUpaN2lzUnkwMnlnVnFWaHBxUnZfLVRsdkY0Sm5ITUg?oc=5"
   },
   "id": "0785479c5e31",
   "indicator": "weather_anomaly",

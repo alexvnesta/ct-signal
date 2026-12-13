@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 4.8\u00b0F warmer than normal over the 30 days ending 2026-12-12 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 4.7\u00b0F warmer than normal over the 30 days ending 2026-12-12 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
         "date": "2026-12-12",
-        "value": 4.8
+        "value": 4.7
       },
       "cache": false,
       "chart": {
@@ -190,6 +190,11 @@
               "value": 6.0
             },
             {
+              "date": "2026-12-12",
+              "series": "Bradley Intl",
+              "value": 3.5
+            },
+            {
               "date": "2026-11-13",
               "series": "Danbury",
               "value": -1.5
@@ -323,6 +328,11 @@
               "date": "2026-12-11",
               "series": "Danbury",
               "value": 5.5
+            },
+            {
+              "date": "2026-12-12",
+              "series": "Danbury",
+              "value": 1.5
             }
           ]
         },
@@ -402,15 +412,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-13T02:24:00+00:00",
+      "generated_at": "2026-12-13T16:29:41+00:00",
       "headline": {
-        "id": "11a001361ade",
-        "published": "Fri, 11 Dec 2026 13:54:41 GMT",
-        "published_sort": 1796997281,
+        "id": "45e896694b36",
+        "published": "Sun, 13 Dec 2026 12:58:12 GMT",
+        "published_sort": 1797166692,
         "source": "Google News (CT)",
         "stream": "ct",
-        "title": "Connecticut storm could bring 2 inches of rain, 50 mph wind gusts and record-warmth on Monday - Yahoo",
-        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWW1YVGZiYzJBOVVsekZiY19ydklsX2I1aDNNbG50NE9VMU9MUmFlRFRaaXh3V2w5UlFEVXhFUkp4SS1SaHFQNTYwQ3hXS0dWOWJCb0pvM21nbnB1YWQ5X0xSVE4tZTdWWFI0M0Q3U2EwWEFrcjJYRml3Rjg3ZTNhcnQ0UWwxdzk5MlhMQ1R2cVlFbTgzbkV0SHdBOA?oc=5"
+        "title": "Tracking Connecticut storm: Possible record highs in 60s, rain and wind gusts near 50 mph on Monday - CT Insider",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdXRDMzFvRVVTY1BmUDY3cVJuWmMwcU1QTUoyOHJ3WG5jRkdxZjhsV1RCVFlCdkdhUkZJVjhkNU9XckUwTVo3ckRQbU02cjhLYk5kS2w3Zk1mcHNnNFE1S2hhekJpT1BfcUREQjhnMmdoVzcyeDlvYVhnMTBBdUpaN2lzUnkwMnlnVnFWaHBxUnZfLVRsdkY0Sm5ITUg?oc=5"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -4906,7 +4916,7 @@
       "indicator": "household_income",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
       "question": "What do Connecticut households earn compared with the rest of the country?",
-      "revalidated_at": "2026-12-13T02:24:23+00:00",
+      "revalidated_at": "2026-12-13T16:29:46+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -9102,7 +9112,7 @@
       "indicator": "median_rent",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
       "question": "How expensive is renting in Connecticut compared to the rest of America?",
-      "revalidated_at": "2026-12-13T02:24:23+00:00",
+      "revalidated_at": "2026-12-13T16:29:46+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -10030,7 +10040,7 @@
       "indicator": "median_home_value",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
       "question": "Are Connecticut homes expensive by national standards?",
-      "revalidated_at": "2026-12-13T02:24:23+00:00",
+      "revalidated_at": "2026-12-13T16:29:46+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -10958,7 +10968,7 @@
       "indicator": "poverty",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
       "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "revalidated_at": "2026-12-13T02:24:23+00:00",
+      "revalidated_at": "2026-12-13T16:29:46+00:00",
       "stream": "stackup",
       "topic": "equity"
     },
@@ -18585,7 +18595,7 @@
       "origin": "data desk",
       "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
       "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-      "revalidated_at": "2026-12-13T02:24:23+00:00",
+      "revalidated_at": "2026-12-13T16:29:46+00:00",
       "stream": "stackup",
       "topic": "justice"
     },
@@ -19259,7 +19269,7 @@
       "indicator": "unemployment",
       "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-10); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
       "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "revalidated_at": "2026-12-13T02:24:23+00:00",
+      "revalidated_at": "2026-12-13T16:29:46+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -35596,5 +35606,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-13T02:24:00+00:00"
+  "generated_at": "2026-12-13T16:29:41+00:00"
 }
