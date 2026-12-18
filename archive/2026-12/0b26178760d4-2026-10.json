@@ -47,11 +47,6 @@
         "data": {
           "values": [
             {
-              "date": "2022-10",
-              "series": "Connecticut",
-              "value": 3.7
-            },
-            {
               "date": "2022-11",
               "series": "Connecticut",
               "value": 3.6
@@ -283,6 +278,11 @@
             },
             {
               "date": "2026-10",
+              "series": "Connecticut",
+              "value": 5.1
+            },
+            {
+              "date": "2026-11",
               "series": "Connecticut",
               "value": 5.1
             },
@@ -590,7 +590,7 @@
         "data": {
           "values": [
             {
-              "date": "2026-10",
+              "date": "2026-11",
               "series": "Connecticut",
               "short": "CT",
               "value": 5.1
@@ -669,7 +669,7 @@
   "indicator": "unemployment",
   "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-10); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
   "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-  "revalidated_at": "2026-12-18T15:15:11+00:00",
+  "revalidated_at": "2026-12-18T19:50:15+00:00",
   "stream": "stackup",
   "topic": "economy"
 }
