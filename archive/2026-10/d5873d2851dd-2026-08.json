@@ -1,10 +1,10 @@
 {
-  "answer_text": "Only 1.9% of US workers quit their jobs in 2026-08 \u2014 lowest since July 2026.",
+  "answer_text": "Only 1.9% of US workers quit their jobs in 2026-08 \u2014 unchanged from July 2026.",
   "answer_values": {
     "date": "2026-08",
     "value": 1.9
   },
-  "cache": false,
+  "cache": true,
   "chart": {
     "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "autosize": {
@@ -16,17 +16,23 @@
         "domainColor": "#b8b2a6",
         "gridColor": "#e4dfd3",
         "labelColor": "#4c5a68",
+        "labelFontSize": 12,
         "tickColor": "#b8b2a6",
-        "titleColor": "#4c5a68"
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
       },
       "legend": {
         "labelColor": "#4c5a68",
+        "labelFontSize": 12,
         "symbolStrokeWidth": 0,
-        "titleColor": "#4c5a68"
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
       },
       "title": {
         "color": "#1c2733",
-        "subtitleColor": "#66717e"
+        "fontSize": 14,
+        "subtitleColor": "#66717e",
+        "subtitleFontSize": 12
       },
       "view": {
         "continuousHeight": 300,
@@ -1633,7 +1639,7 @@
               "format": ".1f"
             },
             "field": "value",
-            "title": "JOLTS quits rate (percent)",
+            "title": null,
             "type": "quantitative"
           }
         },
@@ -1694,7 +1700,7 @@
       "right": 64
     },
     "title": {
-      "text": "JOLTS quits rate"
+      "text": "JOLTS quits rate (percent)"
     },
     "width": "container"
   },
@@ -1704,11 +1710,13 @@
     "https://fred.stlouisfed.org/series/JTSQUR"
   ],
   "generated_at": "2026-10-29T20:56:05+00:00",
+  "headline": null,
   "id": "d5873d2851dd",
   "indicator": "quits_rate",
   "origin": "data desk",
   "query": "FRED fredgraph.csv id=JTSQUR; agency of record: US Bureau of Labor Statistics, Job Openings and Labor Turnover Survey",
   "question": "Are workers still confident enough to quit?",
+  "revalidated_at": "2026-12-18T23:28:35+00:00",
   "series_freq": "monthly",
   "stream": "national",
   "topic": "economy"

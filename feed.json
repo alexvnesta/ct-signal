@@ -6,12 +6,48 @@
   "items": [
     {
       "_tags": [
+        "economy"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 141245,
+          "url": "https://ctsignal.org/assets/story-615030e77f4c.png"
+        }
+      ],
+      "content_text": "The median unemployed US worker has been out of work 11.5 weeks (2026-09) \u2014 highest since May 2026. Source: CT News Junkie \u2014 Senate Leaders Seek Grace From Bills For Those Missing Unemployment Payments Following Cyberattack",
+      "date_published": "2026-12-18T23:26:14+00:00",
+      "id": "https://ctsignal.org/story/615030e77f4c",
+      "image": "https://ctsignal.org/assets/story-615030e77f4c.png",
+      "title": "When Americans lose a job, how long are they out?",
+      "url": "https://ctsignal.org/story/615030e77f4c"
+    },
+    {
+      "_tags": [
+        "economy"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 146042,
+          "url": "https://ctsignal.org/assets/story-0b26178760d4.png"
+        }
+      ],
+      "content_text": "Connecticut's unemployment rate is 5.1% (October 2026), the 2nd-highest of 51 peers. Source: CT News Junkie \u2014 Senate Leaders Seek Grace From Bills For Those Missing Unemployment Payments Following Cyberattack",
+      "date_published": "2026-12-18T23:26:05+00:00",
+      "id": "https://ctsignal.org/story/0b26178760d4",
+      "image": "https://ctsignal.org/assets/story-0b26178760d4.png",
+      "title": "Is Connecticut's job market doing better or worse than the rest of the country?",
+      "url": "https://ctsignal.org/story/0b26178760d4"
+    },
+    {
+      "_tags": [
         "weather"
       ],
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 137451,
+          "size_in_bytes": 137291,
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
@@ -57,42 +93,6 @@
       "image": "https://ctsignal.org/assets/story-138bf32c8350.png",
       "title": "Are employers laying everyone off, really?",
       "url": "https://ctsignal.org/story/138bf32c8350"
-    },
-    {
-      "_tags": [
-        "economy"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 146042,
-          "url": "https://ctsignal.org/assets/story-0b26178760d4.png"
-        }
-      ],
-      "content_text": "Connecticut's unemployment rate is 5.1% (October 2026), the 2nd-highest of 51 peers. Source: NPR \u2014 The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
-      "date_published": "2026-12-17T14:40:35+00:00",
-      "id": "https://ctsignal.org/story/0b26178760d4",
-      "image": "https://ctsignal.org/assets/story-0b26178760d4.png",
-      "title": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "url": "https://ctsignal.org/story/0b26178760d4"
-    },
-    {
-      "_tags": [
-        "economy"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 141245,
-          "url": "https://ctsignal.org/assets/story-615030e77f4c.png"
-        }
-      ],
-      "content_text": "The median unemployed US worker has been out of work 12.2 weeks (2026-11) \u2014 highest since November 2021. Source: Google News (CT) \u2014 Connecticut unemployment system shutdown leaves claimants worried about payments - NBC Connecticut",
-      "date_published": "2026-12-15T02:51:20+00:00",
-      "id": "https://ctsignal.org/story/615030e77f4c",
-      "image": "https://ctsignal.org/assets/story-615030e77f4c.png",
-      "title": "When Americans lose a job, how long are they out?",
-      "url": "https://ctsignal.org/story/615030e77f4c"
     },
     {
       "_tags": [
@@ -155,7 +155,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 132382,
+          "size_in_bytes": 130869,
           "url": "https://ctsignal.org/assets/story-498e46c75cd7.png"
         }
       ],
@@ -375,7 +375,7 @@
           "url": "https://ctsignal.org/assets/story-d5873d2851dd.png"
         }
       ],
-      "content_text": "Only 2.1% of US workers quit their jobs in 2026-10 \u2014 lowest since August 2026.",
+      "content_text": "Only 1.9% of US workers quit their jobs in 2026-08 \u2014 unchanged from July 2026.",
       "date_published": "2026-10-29T20:56:05+00:00",
       "id": "https://ctsignal.org/story/d5873d2851dd",
       "image": "https://ctsignal.org/assets/story-d5873d2851dd.png",
@@ -393,7 +393,7 @@
           "url": "https://ctsignal.org/assets/story-fc46f3ad624e.png"
         }
       ],
-      "content_text": "Labor's share of US nonfarm output sits at 93.3 on the 2017=100 index (2026-07) \u2014 lowest on record for this series, which began in 1947.",
+      "content_text": "Labor's share of US nonfarm output sits at 93.4 on the 2017=100 index (2026-04) \u2014 lowest on record for this series, which began in 1947.",
       "date_published": "2026-10-05T14:54:08+00:00",
       "id": "https://ctsignal.org/story/fc46f3ad624e",
       "image": "https://ctsignal.org/assets/story-fc46f3ad624e.png",

@@ -1,10 +1,10 @@
 {
-  "answer_text": "Labor's share of US nonfarm output sits at 93.4 on the 2017=100 index (2026-04) \u2014 lowest on record since the series began in 1947.",
+  "answer_text": "Labor's share of US nonfarm output sits at 93.4 on the 2017=100 index (2026-04) \u2014 lowest on record for this series, which began in 1947.",
   "answer_values": {
     "date": "2026-04",
     "value": 93.446
   },
-  "cache": false,
+  "cache": true,
   "chart": {
     "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "autosize": {
@@ -13,20 +13,26 @@
     "background": "transparent",
     "config": {
       "axis": {
-        "domainColor": "#26313d",
-        "gridColor": "#26313d",
-        "labelColor": "#9fb0bf",
-        "tickColor": "#26313d",
-        "titleColor": "#9fb0bf"
+        "domainColor": "#b8b2a6",
+        "gridColor": "#e4dfd3",
+        "labelColor": "#4c5a68",
+        "labelFontSize": 12,
+        "tickColor": "#b8b2a6",
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
       },
       "legend": {
-        "labelColor": "#9fb0bf",
+        "labelColor": "#4c5a68",
+        "labelFontSize": 12,
         "symbolStrokeWidth": 0,
-        "titleColor": "#9fb0bf"
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
       },
       "title": {
-        "color": "#eef2f5",
-        "subtitleColor": "#9fb0bf"
+        "color": "#1c2733",
+        "fontSize": 14,
+        "subtitleColor": "#66717e",
+        "subtitleFontSize": 12
       },
       "view": {
         "continuousHeight": 300,
@@ -1640,7 +1646,7 @@
                 "United States"
               ],
               "range": [
-                "#f2a65a"
+                "#d9772b"
               ]
             },
             "type": "nominal"
@@ -1664,7 +1670,7 @@
           ],
           "x": {
             "axis": {
-              "domainColor": "#28394a",
+              "domainColor": "#c9c3b6",
               "format": "%Y",
               "grid": false,
               "tickCount": 6
@@ -1678,7 +1684,7 @@
               "format": ",.0f"
             },
             "field": "value",
-            "title": "Labor share of output (index, 2017=100) (index)",
+            "title": null,
             "type": "quantitative"
           }
         },
@@ -1707,7 +1713,7 @@
                 "United States"
               ],
               "range": [
-                "#f2a65a"
+                "#d9772b"
               ]
             },
             "type": "nominal"
@@ -1749,11 +1755,13 @@
     "https://fred.stlouisfed.org/series/PRS85006173"
   ],
   "generated_at": "2026-10-05T14:54:08+00:00",
+  "headline": null,
   "id": "fc46f3ad624e",
   "indicator": "labor_share",
   "origin": "data desk",
   "query": "FRED fredgraph.csv id=PRS85006173; agency of record: US Bureau of Labor Statistics, Productivity and Costs",
   "question": "Are workers keeping their share of what they produce?",
+  "revalidated_at": "2026-12-18T23:28:45+00:00",
   "series_freq": "quarterly",
   "stream": "national",
   "topic": "equity"
