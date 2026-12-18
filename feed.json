@@ -6,6 +6,24 @@
   "items": [
     {
       "_tags": [
+        "weather"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 137153,
+          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
+        }
+      ],
+      "content_text": "Connecticut ran 7.2\u00b0F warmer than normal over the 30 days ending 2026-12-17 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Inches of snow fall in northwest corner of Connecticut after mild conditions - WFSB",
+      "date_published": "2026-12-18T02:05:44+00:00",
+      "id": "https://ctsignal.org/story/0785479c5e31",
+      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
+      "title": "Is Connecticut running warmer or colder than normal?",
+      "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
         "economy"
       ],
       "attachments": [
@@ -39,24 +57,6 @@
       "image": "https://ctsignal.org/assets/story-0b26178760d4.png",
       "title": "Is Connecticut's job market doing better or worse than the rest of the country?",
       "url": "https://ctsignal.org/story/0b26178760d4"
-    },
-    {
-      "_tags": [
-        "weather"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 137153,
-          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
-        }
-      ],
-      "content_text": "Connecticut ran 7.0\u00b0F warmer than normal over the 30 days ending 2026-12-16 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 Inches of snow fall in northwest corner of Connecticut after mild conditions - WFSB",
-      "date_published": "2026-12-17T14:39:12+00:00",
-      "id": "https://ctsignal.org/story/0785479c5e31",
-      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
-      "title": "Is Connecticut running warmer or colder than normal?",
-      "url": "https://ctsignal.org/story/0785479c5e31"
     },
     {
       "_tags": [
