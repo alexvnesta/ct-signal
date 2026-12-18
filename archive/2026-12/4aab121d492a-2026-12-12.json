@@ -5364,21 +5364,20 @@
   "citations": [
     "https://fred.stlouisfed.org/series/ICSA"
   ],
-  "generated_at": "2026-12-15T02:50:43+00:00",
+  "generated_at": "2026-12-18T15:13:55+00:00",
   "headline": {
-    "id": "d95c99dde286",
-    "published": "Mon, 14 Dec 2026 22:50:19 +0000",
-    "published_sort": 1797288619,
-    "source": "CT Mirror",
+    "id": "531bb0c8af7d",
+    "published": "Fri, 18 Dec 2026 14:00:00 +0000",
+    "published_sort": 1797602400,
+    "source": "CT News Junkie",
     "stream": "ct",
-    "title": "Cyber attack knocks CT\u2019s jobless system off line",
-    "url": "https://ctmirror.org/2026/12/14/cyber-attack-knocks-cts-jobless-system-off-line/"
+    "title": "Senate Leaders Seek Grace From Bills For Those Missing Unemployment Payments Following Cyberattack",
+    "url": "https://ctnewsjunkie.com/2026/12/18/senate-leaders-seek-grace-from-bills-for-those-missing-unemployment-payments-following-cyberattack/"
   },
   "id": "4aab121d492a",
   "indicator": "jobless_claims",
   "query": "FRED fredgraph.csv id=ICSA; agency of record: US Department of Labor, Weekly Unemployment Insurance Claims",
   "question": "How many Americans just lost their jobs?",
-  "revalidated_at": "2026-12-17T14:40:49+00:00",
   "series_freq": "weekly",
   "stream": "national",
   "topic": "economy"
