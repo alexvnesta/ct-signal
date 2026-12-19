@@ -6,12 +6,30 @@
   "items": [
     {
       "_tags": [
+        "weather"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 137291,
+          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
+        }
+      ],
+      "content_text": "Connecticut ran 7.1\u00b0F warmer than normal over the 30 days ending 2026-12-18 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: CT Mirror \u2014 This December has been one of the warmest on record",
+      "date_published": "2026-12-19T02:29:40+00:00",
+      "id": "https://ctsignal.org/story/0785479c5e31",
+      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
+      "title": "Is Connecticut running warmer or colder than normal?",
+      "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
         "economy"
       ],
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 141245,
+          "size_in_bytes": 140665,
           "url": "https://ctsignal.org/assets/story-615030e77f4c.png"
         }
       ],
@@ -29,7 +47,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 146042,
+          "size_in_bytes": 145610,
           "url": "https://ctsignal.org/assets/story-0b26178760d4.png"
         }
       ],
@@ -39,24 +57,6 @@
       "image": "https://ctsignal.org/assets/story-0b26178760d4.png",
       "title": "Is Connecticut's job market doing better or worse than the rest of the country?",
       "url": "https://ctsignal.org/story/0b26178760d4"
-    },
-    {
-      "_tags": [
-        "weather"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 137291,
-          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
-        }
-      ],
-      "content_text": "Connecticut ran 7.0\u00b0F warmer than normal over the 30 days ending 2026-12-17 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: CT Mirror \u2014 This December has been one of the warmest on record",
-      "date_published": "2026-12-18T19:49:32+00:00",
-      "id": "https://ctsignal.org/story/0785479c5e31",
-      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
-      "title": "Is Connecticut running warmer or colder than normal?",
-      "url": "https://ctsignal.org/story/0785479c5e31"
     },
     {
       "_tags": [
@@ -371,7 +371,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 135072,
+          "size_in_bytes": 136042,
           "url": "https://ctsignal.org/assets/story-d5873d2851dd.png"
         }
       ],
@@ -389,7 +389,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 134779,
+          "size_in_bytes": 134941,
           "url": "https://ctsignal.org/assets/story-fc46f3ad624e.png"
         }
       ],
