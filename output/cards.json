@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 7.1\u00b0F warmer than normal over the 30 days ending 2026-12-18 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 6.9\u00b0F warmer than normal over the 30 days ending 2026-12-18 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
         "date": "2026-12-18",
-        "value": 7.1
+        "value": 6.9
       },
       "cache": false,
       "chart": {
@@ -190,6 +190,11 @@
               "value": 2.5
             },
             {
+              "date": "2026-12-18",
+              "series": "Bradley Intl",
+              "value": 1.5
+            },
+            {
               "date": "2026-11-19",
               "series": "Danbury",
               "value": 5.0
@@ -323,6 +328,11 @@
               "date": "2026-12-17",
               "series": "Danbury",
               "value": 1.5
+            },
+            {
+              "date": "2026-12-18",
+              "series": "Danbury",
+              "value": 1.0
             }
           ]
         },
@@ -402,7 +412,7 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-19T02:29:40+00:00",
+      "generated_at": "2026-12-19T14:32:05+00:00",
       "headline": {
         "id": "237802bcb3c5",
         "published": "Fri, 18 Dec 2026 16:00:00 +0000",
@@ -3315,7 +3325,7 @@
       "indicator": "unemployment",
       "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-10); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
       "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "revalidated_at": "2026-12-19T08:29:25+00:00",
+      "revalidated_at": "2026-12-19T14:32:55+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -14928,7 +14938,7 @@
       "indicator": "household_income",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
       "question": "What do Connecticut households earn compared with the rest of the country?",
-      "revalidated_at": "2026-12-19T08:29:25+00:00",
+      "revalidated_at": "2026-12-19T14:32:55+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -19125,7 +19135,7 @@
       "indicator": "median_rent",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
       "question": "How expensive is renting in Connecticut compared to the rest of America?",
-      "revalidated_at": "2026-12-19T08:29:25+00:00",
+      "revalidated_at": "2026-12-19T14:32:55+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -20053,7 +20063,7 @@
       "indicator": "median_home_value",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
       "question": "Are Connecticut homes expensive by national standards?",
-      "revalidated_at": "2026-12-19T08:29:25+00:00",
+      "revalidated_at": "2026-12-19T14:32:55+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -20981,7 +20991,7 @@
       "indicator": "poverty",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
       "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "revalidated_at": "2026-12-19T08:29:25+00:00",
+      "revalidated_at": "2026-12-19T14:32:55+00:00",
       "stream": "stackup",
       "topic": "equity"
     },
@@ -28608,7 +28618,7 @@
       "origin": "data desk",
       "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
       "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-      "revalidated_at": "2026-12-19T08:29:25+00:00",
+      "revalidated_at": "2026-12-19T14:32:55+00:00",
       "stream": "stackup",
       "topic": "justice"
     },
@@ -35828,5 +35838,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-19T02:29:40+00:00"
+  "generated_at": "2026-12-19T14:32:05+00:00"
 }
