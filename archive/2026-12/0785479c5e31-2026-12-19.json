@@ -1,8 +1,8 @@
 {
-  "answer_text": "Connecticut ran 6.9\u00b0F warmer than normal over the 30 days ending 2026-12-19 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+  "answer_text": "Connecticut ran 6.8\u00b0F warmer than normal over the 30 days ending 2026-12-19 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
   "answer_values": {
     "date": "2026-12-19",
-    "value": 6.9
+    "value": 6.8
   },
   "cache": false,
   "chart": {
@@ -188,6 +188,11 @@
           "value": 1.5
         },
         {
+          "date": "2026-12-19",
+          "series": "Bradley Intl",
+          "value": 4.0
+        },
+        {
           "date": "2026-11-20",
           "series": "Danbury",
           "value": 8.0
@@ -321,6 +326,11 @@
           "date": "2026-12-18",
           "series": "Danbury",
           "value": 1.0
+        },
+        {
+          "date": "2026-12-19",
+          "series": "Danbury",
+          "value": 0.5
         }
       ]
     },
@@ -400,15 +410,15 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-12-20T00:35:54+00:00",
+  "generated_at": "2026-12-20T11:12:56+00:00",
   "headline": {
-    "id": "828eea458e09",
-    "published": "Fri, 18 Dec 2026 22:49:00 GMT",
-    "published_sort": 1797634140,
-    "source": "Google News (CT)",
+    "id": "237802bcb3c5",
+    "published": "Fri, 18 Dec 2026 16:00:00 +0000",
+    "published_sort": 1797609600,
+    "source": "CT Mirror",
     "stream": "ct",
-    "title": "Powder Ridge makes snow as most of Connecticut still has no measurable snowfall - WFSB",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRklaaU9KdHZwNDBScWg3MUNnWDFHXzQ5MHl5Vm83UmQxSEhoU21LUGMtY2lxTlBrR2xDZmt0MDBZQVQ1SlZUc0FNVTVCSGdHY2RkVXczVm1BdkpEb3EzQlVDNXpCOFNWM2w3c2Y1OGcxTkVSM0t3Y1hKSG5HRUQ5Rk1GS0R3eVVwUmtaNlNydlFaSUdQSXJjbG9pWFRqWlhCXzVra3NWMXJ0QdIBvgFBVV95cUxQTXhZYnAwRG9XbVhFcVYwVFMyRzJUSkVHejZ6RTEwYVN0d21DaHR4dFdKbmg1TkQzTzRUWVNMZjFNZG1qbElPaXZUd3pUYmJ2VUtWREJnTjUtZ3B0SWttUUdGbmxpc3B6Y040M2JSWE9idlVCV1R3Q2JDdjhnVmJVcmRxOWdtWXFuZ2xzZjZRUXIxYnZBemVwVjhEdV83elUxVkxuWEhDeW9jbXFrSFhUamZjQ2NDMTJiampPYUV3?oc=5"
+    "title": "This December has been one of the warmest on record",
+    "url": "https://ctmirror.org/2026/12/18/this-december-has-been-one-of-the-warmest-on-record/"
   },
   "id": "0785479c5e31",
   "indicator": "weather_anomaly",
