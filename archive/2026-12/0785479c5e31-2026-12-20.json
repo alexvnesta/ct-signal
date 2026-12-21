@@ -1,8 +1,8 @@
 {
-  "answer_text": "Connecticut ran 6.7\u00b0F warmer than normal over the 30 days ending 2026-12-20 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+  "answer_text": "Connecticut ran 6.5\u00b0F warmer than normal over the 30 days ending 2026-12-20 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
   "answer_values": {
     "date": "2026-12-20",
-    "value": 6.7
+    "value": 6.5
   },
   "cache": false,
   "chart": {
@@ -188,6 +188,11 @@
           "value": 4.0
         },
         {
+          "date": "2026-12-20",
+          "series": "Bradley Intl",
+          "value": -0.5
+        },
+        {
           "date": "2026-11-21",
           "series": "Danbury",
           "value": 7.5
@@ -321,6 +326,11 @@
           "date": "2026-12-19",
           "series": "Danbury",
           "value": 0.5
+        },
+        {
+          "date": "2026-12-20",
+          "series": "Danbury",
+          "value": -0.5
         }
       ]
     },
@@ -400,15 +410,15 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-12-21T02:42:43+00:00",
+  "generated_at": "2026-12-21T19:31:45+00:00",
   "headline": {
-    "id": "2f970ebb484d",
-    "published": "Mon, 21 Dec 2026 00:14:11 GMT",
-    "published_sort": 1797812051,
-    "source": "Google News (CT)",
-    "stream": "ct",
-    "title": "Christmas Eve storm could bring heavy rain, flooding. What CT can expect - CT Insider",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObllmcjFscUpFQ0IyOU1zb3laZy1xdmhLc2h6YVlUYkZRWkstNlplWkdLdzhNVXJRaEptekFnZlB1aE5LNXpHdEhGVVZOZGVXYmFRaVN3OHhXdHZxZkMwVlFmdXJYV2JmMS0ySklINkpuV01NV0d0bGo3cTNQSVBiang3bDN4c2xoN1E?oc=5"
+    "id": "3099574bd8d7",
+    "published": "Mon, 21 Dec 2026 13:18:53 -0500",
+    "published_sort": 1797877133,
+    "source": "PBS NewsHour",
+    "stream": "national",
+    "title": "Heavy snow snarls Christmas travel, knocks out power in Pacific Northwest",
+    "url": "https://www.pbs.org/newshour/nation/heavy-snow-snarls-christmas-travel-knocks-out-power-in-pacific-northwest"
   },
   "id": "0785479c5e31",
   "indicator": "weather_anomaly",
