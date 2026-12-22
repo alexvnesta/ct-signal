@@ -188,6 +188,11 @@
           "value": -0.5
         },
         {
+          "date": "2026-12-21",
+          "series": "Bradley Intl",
+          "value": 11.0
+        },
+        {
           "date": "2026-11-22",
           "series": "Danbury",
           "value": 10.5
@@ -321,6 +326,11 @@
           "date": "2026-12-20",
           "series": "Danbury",
           "value": -0.5
+        },
+        {
+          "date": "2026-12-21",
+          "series": "Danbury",
+          "value": 7.0
         }
       ]
     },
@@ -400,15 +410,15 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-12-22T01:53:31+00:00",
+  "generated_at": "2026-12-22T16:12:55+00:00",
   "headline": {
-    "id": "4fc33577d036",
-    "published": "Mon, 21 Dec 2026 18:45:49 -0500",
-    "published_sort": 1797896749,
-    "source": "PBS NewsHour",
-    "stream": "national",
-    "title": "News Wrap: Severe weather threatens holiday travel for millions",
-    "url": "https://www.pbs.org/newshour/show/news-wrap-severe-weather-threatens-holiday-travel-for-millions-2"
+    "id": "aa6cf615e1a9",
+    "published": "Tue, 22 Dec 2026 14:13:47 GMT",
+    "published_sort": 1797948827,
+    "source": "Google News (CT)",
+    "stream": "ct",
+    "title": "CT Weather: Flood Watch Issued For Christmas Eve Storm - Patch",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRHg1SzBqYTBOaWdkZ3k3VVZWZHZVUFV2ZWR2U1VHWV9VZjNwNFJXa25XbURvVnlGeDZFQUxhNWk1U2lETjFyRVI0YmIxTWllMW9Xa3pLSThBS1YzdW1leTNCSWh0dHlMSUdrV2dEQlZtQTJkcERiVmw4S2d2cjZZeF9pc1dlNEljVE9EZnZtWlpCcFXSAaoBQVVfeXFMTXBvU21NZkpRZUF1Wm84YzlxZTZ4NEVCLWtHVVZjeDRocl9lYlNCaXo5UTFhVmZQUjFrS0VPSVdZWmJnUmdrTi1VN0FYNkFiSkZQRUt6X2xSYjF5bldVVUtSeG5TLVVwbjJFM2ZzMHpEdkcza3cwMTdMSmUwT0hlMkdQMGJ1ekxsOWhTVmw1b1d6VW51VzZtNWE3REc5WlVkVWJnUXZWb2h3b3c?oc=5"
   },
   "id": "0785479c5e31",
   "indicator": "weather_anomaly",

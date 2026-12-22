@@ -1964,21 +1964,20 @@
   "citations": [
     "https://fred.stlouisfed.org/series/CTUR"
   ],
-  "generated_at": "2026-12-04T23:27:32+00:00",
+  "generated_at": "2026-12-22T16:12:48+00:00",
   "headline": {
-    "id": "046390627c8f",
-    "published": "Fri, 04 Dec 2026 16:00:00 +0000",
-    "published_sort": 1796400000,
-    "source": "CT Mirror",
+    "id": "79950499b192",
+    "published": "Tue, 22 Dec 2026 14:28:44 GMT",
+    "published_sort": 1797949724,
+    "source": "Google News (CT)",
     "stream": "ct",
-    "title": "In January, CT\u2019s minimum wage will be the 2nd highest in U.S.",
-    "url": "https://ctmirror.org/2026/12/04/in-january-cts-minimum-wage-will-be-the-2nd-highest-in-u-s/"
+    "title": "Connecticut unemployment system still down after Tuesday reopening target - CT Insider",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMy1QQllXX3BLYmw3R0xuX1lWZkZGdlA0MDdyRXdXTDUyaHY0OTZaOXpnMWo1cThaUWJzQ19Lb3pZSmRTMl9mUVdDYW5nd2IxSHZCUDVZVGhsX1Q0bTNIbkh0WnBKdHU3Qk1lRGZFQUJ6bU4weVN0SFJXaXF3RzJhU2l1dEtLbExRSGtReVI2MlF4eEQ3cXZXSUJR?oc=5"
   },
   "id": "498e46c75cd7",
   "indicator": "ct_unemployment",
   "query": "FRED fredgraph.csv id=CTUR; agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics",
   "question": "Is Connecticut's job market loosening?",
-  "revalidated_at": "2026-12-18T19:50:15+00:00",
   "series_freq": "monthly",
   "stream": "national",
   "topic": "economy"

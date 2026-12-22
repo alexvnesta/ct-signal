@@ -1,6 +1,7 @@
 {
   "ct_unemployment:Is Connecticut's job market loosening?:2026-09:b33f03fe8d": "2026-10-29T13:23:40+00:00",
   "ct_unemployment:Is Connecticut's job market loosening?:2026-10:35fab3bcbd": "2026-12-04T23:27:32+00:00",
+  "ct_unemployment:Is Connecticut's job market loosening?:2026-11:969f9e2d8a": "2026-12-22T16:12:48+00:00",
   "equalized_grand_list:Which Connecticut towns saw the fastest growth in equalized property assessments:2024:d78f13c863": "2026-12-11T03:56:04+00:00",
   "equalized_grand_list:Which Connecticut towns saw the fastest growth in equalized property assessments:2024:de9ab390cd": "2026-10-24T15:44:58+00:00",
   "grand_list_growth:Which Connecticut towns grew their property tax base fastest?": "2026-09-30T19:22:08+00:00",
@@ -157,5 +158,6 @@
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-19:86dd415852": "2026-12-20T11:12:56+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-20:002f72d491": "2026-12-21T19:31:45+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-20:3c8a85c7e5": "2026-12-21T02:42:43+00:00",
+  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-21:4c69cf2510": "2026-12-22T16:12:55+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-21:a60c99003f": "2026-12-22T01:53:31+00:00"
 }
