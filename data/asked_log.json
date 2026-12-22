@@ -72,6 +72,7 @@
   "unemployment:Is Connecticut's job market doing better or worse than the rest of the country?:2026-08": "2026-10-02T18:29:37+00:00",
   "unemployment:Is Connecticut's job market doing better or worse than the rest of the country?:2026-10:89643d69d7": "2026-12-17T14:40:35+00:00",
   "unemployment:Is Connecticut's job market doing better or worse than the rest of the country?:2026-10:c37e9b8b9e": "2026-12-18T23:26:05+00:00",
+  "unemployment:Is Connecticut's job market doing better or worse than the rest of the country?:2026-11:cdf5885e5e": "2026-12-22T01:53:29+00:00",
   "unemployment_duration:When Americans lose a job, how long are they out?:2026-09": "2026-10-05T14:54:08+00:00",
   "unemployment_duration:When Americans lose a job, how long are they out?:2026-09:7fc2e03acc": "2026-10-16T00:47:23+00:00",
   "unemployment_duration:When Americans lose a job, how long are they out?:2026-09:ae86fc4311": "2026-12-18T23:26:14+00:00",
@@ -155,5 +156,6 @@
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-19:32b3410109": "2026-12-20T00:35:54+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-19:86dd415852": "2026-12-20T11:12:56+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-20:002f72d491": "2026-12-21T19:31:45+00:00",
-  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-20:3c8a85c7e5": "2026-12-21T02:42:43+00:00"
+  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-20:3c8a85c7e5": "2026-12-21T02:42:43+00:00",
+  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-21:a60c99003f": "2026-12-22T01:53:31+00:00"
 }

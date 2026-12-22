@@ -477,7 +477,7 @@
       "value": "$1,679"
     },
     {
-      "date": "2026-10",
+      "date": "2026-11",
       "id": "unemployment",
       "n": 51,
       "rank": 2,
@@ -520,7 +520,7 @@
               "highlight": false,
               "rank": 1,
               "state": "District of Columbia",
-              "value": 5.4
+              "value": 5.2
             },
             {
               "highlight": true,
@@ -537,224 +537,224 @@
             {
               "highlight": false,
               "rank": 4,
-              "state": "Michigan",
-              "value": 5.0
-            },
-            {
-              "highlight": false,
-              "rank": 5,
               "state": "Arizona",
               "value": 4.9
             },
             {
               "highlight": false,
-              "rank": 6,
-              "state": "Oregon",
+              "rank": 5,
+              "state": "Michigan",
               "value": 4.9
+            },
+            {
+              "highlight": false,
+              "rank": 6,
+              "state": "Minnesota",
+              "value": 4.7
             },
             {
               "highlight": false,
               "rank": 7,
               "state": "New Mexico",
-              "value": 4.8
+              "value": 4.7
             },
             {
               "highlight": false,
               "rank": 8,
-              "state": "Nevada",
+              "state": "Oregon",
               "value": 4.7
             },
             {
               "highlight": false,
               "rank": 9,
-              "state": "Washington",
-              "value": 4.7
-            },
-            {
-              "highlight": false,
-              "rank": 10,
               "state": "Delaware",
               "value": 4.6
             },
             {
               "highlight": false,
+              "rank": 10,
+              "state": "Nevada",
+              "value": 4.6
+            },
+            {
+              "highlight": false,
               "rank": 11,
-              "state": "Kentucky",
+              "state": "Washington",
               "value": 4.6
             },
             {
               "highlight": false,
               "rank": 12,
-              "state": "Minnesota",
-              "value": 4.6
-            },
-            {
-              "highlight": false,
-              "rank": 13,
-              "state": "Illinois",
-              "value": 4.5
-            },
-            {
-              "highlight": false,
-              "rank": 14,
               "state": "Colorado",
               "value": 4.4
             },
             {
               "highlight": false,
+              "rank": 13,
+              "state": "Alaska",
+              "value": 4.3
+            },
+            {
+              "highlight": false,
+              "rank": 14,
+              "state": "Illinois",
+              "value": 4.3
+            },
+            {
+              "highlight": false,
               "rank": 15,
-              "state": "Texas",
-              "value": 4.4
+              "state": "Kentucky",
+              "value": 4.3
             },
             {
               "highlight": false,
               "rank": 16,
-              "state": "Alaska",
+              "state": "Texas",
               "value": 4.3
             },
             {
               "highlight": false,
               "rank": 17,
               "state": "Florida",
-              "value": 4.3
+              "value": 4.1
             },
             {
               "highlight": false,
               "rank": 18,
               "state": "Massachusetts",
-              "value": 4.2
+              "value": 4.1
             },
             {
               "highlight": false,
               "rank": 19,
               "state": "New Jersey",
-              "value": 4.2
+              "value": 4.1
             },
             {
               "highlight": false,
               "rank": 20,
               "state": "New York",
-              "value": 4.2
+              "value": 4.1
             },
             {
               "highlight": false,
               "rank": 21,
               "state": "Oklahoma",
-              "value": 4.1
-            },
-            {
-              "highlight": false,
-              "rank": 22,
-              "state": "West Virginia",
               "value": 4.0
             },
             {
               "highlight": false,
-              "rank": 23,
+              "rank": 22,
               "state": "Kansas",
               "value": 3.9
             },
             {
               "highlight": false,
-              "rank": 24,
-              "state": "Louisiana",
-              "value": 3.9
-            },
-            {
-              "highlight": false,
-              "rank": 25,
+              "rank": 23,
               "state": "South Carolina",
               "value": 3.9
             },
             {
               "highlight": false,
-              "rank": 26,
+              "rank": 24,
+              "state": "West Virginia",
+              "value": 3.9
+            },
+            {
+              "highlight": false,
+              "rank": 25,
               "state": "Arkansas",
               "value": 3.8
             },
             {
               "highlight": false,
-              "rank": 27,
-              "state": "Maryland",
+              "rank": 26,
+              "state": "Louisiana",
               "value": 3.8
             },
             {
               "highlight": false,
-              "rank": 28,
+              "rank": 27,
               "state": "Idaho",
               "value": 3.7
             },
             {
               "highlight": false,
+              "rank": 28,
+              "state": "Maryland",
+              "value": 3.7
+            },
+            {
+              "highlight": false,
               "rank": 29,
-              "state": "Missouri",
+              "state": "Alabama",
               "value": 3.6
             },
             {
               "highlight": false,
               "rank": 30,
-              "state": "Virginia",
+              "state": "Missouri",
               "value": 3.6
             },
             {
               "highlight": false,
               "rank": 31,
-              "state": "Alabama",
-              "value": 3.5
+              "state": "Virginia",
+              "value": 3.6
             },
             {
               "highlight": false,
               "rank": 32,
-              "state": "Pennsylvania",
+              "state": "Indiana",
               "value": 3.5
             },
             {
               "highlight": false,
               "rank": 33,
-              "state": "Rhode Island",
+              "state": "Mississippi",
               "value": 3.5
             },
             {
               "highlight": false,
               "rank": 34,
-              "state": "Utah",
+              "state": "Tennessee",
               "value": 3.5
             },
             {
               "highlight": false,
               "rank": 35,
-              "state": "Indiana",
+              "state": "Georgia",
               "value": 3.4
             },
             {
               "highlight": false,
               "rank": 36,
-              "state": "Mississippi",
-              "value": 3.4
-            },
-            {
-              "highlight": false,
-              "rank": 37,
               "state": "North Carolina",
               "value": 3.4
             },
             {
               "highlight": false,
-              "rank": 38,
+              "rank": 37,
               "state": "Ohio",
               "value": 3.4
             },
             {
               "highlight": false,
+              "rank": 38,
+              "state": "Pennsylvania",
+              "value": 3.4
+            },
+            {
+              "highlight": false,
               "rank": 39,
-              "state": "Tennessee",
+              "state": "Rhode Island",
               "value": 3.4
             },
             {
               "highlight": false,
               "rank": 40,
-              "state": "Georgia",
-              "value": 3.3
+              "state": "Utah",
+              "value": 3.4
             },
             {
               "highlight": false,
@@ -777,26 +777,26 @@
             {
               "highlight": false,
               "rank": 44,
-              "state": "Montana",
-              "value": 3.1
+              "state": "Wyoming",
+              "value": 3.2
             },
             {
               "highlight": false,
               "rank": 45,
-              "state": "Wyoming",
-              "value": 3.1
+              "state": "Montana",
+              "value": 3.0
             },
             {
               "highlight": false,
               "rank": 46,
-              "state": "Hawaii",
+              "state": "Nebraska",
               "value": 2.8
             },
             {
               "highlight": false,
               "rank": 47,
-              "state": "Nebraska",
-              "value": 2.8
+              "state": "Hawaii",
+              "value": 2.7
             },
             {
               "highlight": false,
@@ -808,13 +808,13 @@
               "highlight": false,
               "rank": 49,
               "state": "New Hampshire",
-              "value": 2.5
+              "value": 2.3
             },
             {
               "highlight": false,
               "rank": 50,
               "state": "North Dakota",
-              "value": 2.2
+              "value": 2.3
             },
             {
               "highlight": false,
@@ -2417,313 +2417,313 @@
               "highlight": false,
               "rank": 1,
               "state": "District of Columbia",
-              "value": 1126.51
+              "value": 1131.2
             },
             {
               "highlight": false,
               "rank": 2,
               "state": "New Mexico",
-              "value": 745.43
+              "value": 749.82
             },
             {
               "highlight": false,
               "rank": 3,
               "state": "Alaska",
-              "value": 722.53
+              "value": 725.37
             },
             {
               "highlight": false,
               "rank": 4,
-              "state": "Tennessee",
-              "value": 612.01
+              "state": "Arkansas",
+              "value": 608.69
             },
             {
               "highlight": false,
               "rank": 5,
-              "state": "Arkansas",
-              "value": 610.51
+              "state": "Tennessee",
+              "value": 608.46
             },
             {
               "highlight": false,
               "rank": 6,
               "state": "Louisiana",
-              "value": 542.75
+              "value": 544.15
             },
             {
               "highlight": false,
               "rank": 7,
               "state": "California",
-              "value": 503.2
+              "value": 505.32
             },
             {
               "highlight": false,
               "rank": 8,
               "state": "Colorado",
-              "value": 463.35
+              "value": 463.15
             },
             {
               "highlight": false,
               "rank": 9,
-              "state": "South Carolina",
-              "value": 454.41
+              "state": "Michigan",
+              "value": 453.14
             },
             {
               "highlight": false,
               "rank": 10,
               "state": "Missouri",
-              "value": 453.21
+              "value": 452.63
             },
             {
               "highlight": false,
               "rank": 11,
-              "state": "Michigan",
-              "value": 453.09
+              "state": "South Carolina",
+              "value": 449.04
             },
             {
               "highlight": false,
               "rank": 12,
               "state": "Montana",
-              "value": 437.41
+              "value": 435.55
             },
             {
               "highlight": false,
               "rank": 13,
               "state": "Kansas",
-              "value": 424.39
+              "value": 424.05
             },
             {
               "highlight": false,
               "rank": 14,
               "state": "Maryland",
-              "value": 420.38
+              "value": 420.78
             },
             {
               "highlight": false,
               "rank": 15,
               "state": "Oklahoma",
-              "value": 406.71
+              "value": 405.69
             },
             {
               "highlight": false,
               "rank": 16,
               "state": "Nevada",
-              "value": 405.61
+              "value": 404.41
             },
             {
               "highlight": false,
               "rank": 17,
               "state": "Arizona",
-              "value": 398.53
+              "value": 397.59
             },
             {
               "highlight": false,
               "rank": 18,
               "state": "Alabama",
-              "value": 397.36
+              "value": 395.7
             },
             {
               "highlight": false,
               "rank": 19,
               "state": "Texas",
-              "value": 390.59
+              "value": 387.88
             },
             {
               "highlight": false,
               "rank": 20,
               "state": "New York",
-              "value": 381.44
+              "value": 383.4
             },
             {
               "highlight": false,
               "rank": 21,
               "state": "North Carolina",
-              "value": 378.71
+              "value": 375.61
             },
             {
               "highlight": false,
               "rank": 22,
               "state": "Delaware",
-              "value": 370.11
+              "value": 366.88
             },
             {
               "highlight": false,
               "rank": 23,
               "state": "Washington",
-              "value": 348.82
+              "value": 347.85
             },
             {
               "highlight": false,
               "rank": 24,
-              "state": "South Dakota",
-              "value": 343.82
+              "state": "Georgia",
+              "value": 341.69
             },
             {
               "highlight": false,
               "rank": 25,
-              "state": "Georgia",
-              "value": 343.28
+              "state": "South Dakota",
+              "value": 341.48
             },
             {
               "highlight": false,
               "rank": 26,
               "state": "Indiana",
-              "value": 326.87
+              "value": 325.97
             },
             {
               "highlight": false,
               "rank": 27,
               "state": "Oregon",
-              "value": 323.22
+              "value": 323.77
             },
             {
               "highlight": false,
               "rank": 28,
               "state": "Massachusetts",
-              "value": 307.49
+              "value": 308.07
             },
             {
               "highlight": false,
               "rank": 29,
               "state": "Illinois",
-              "value": 305.96
+              "value": 307.33
             },
             {
               "highlight": false,
               "rank": 30,
               "state": "Wisconsin",
-              "value": 285.58
+              "value": 285.36
             },
             {
               "highlight": false,
               "rank": 31,
               "state": "Ohio",
-              "value": 283.77
+              "value": 283.75
             },
             {
               "highlight": false,
               "rank": 32,
               "state": "Florida",
-              "value": 279.68
+              "value": 277.31
             },
             {
               "highlight": false,
               "rank": 33,
               "state": "Iowa",
-              "value": 277.24
+              "value": 276.84
             },
             {
               "highlight": false,
               "rank": 34,
               "state": "West Virginia",
-              "value": 266.06
+              "value": 266.55
             },
             {
               "highlight": false,
               "rank": 35,
               "state": "Pennsylvania",
-              "value": 264.44
+              "value": 264.65
             },
             {
               "highlight": false,
               "rank": 36,
               "state": "North Dakota",
-              "value": 262.21
+              "value": 261.53
             },
             {
               "highlight": false,
               "rank": 37,
               "state": "Minnesota",
-              "value": 257.0
+              "value": 256.36
             },
             {
               "highlight": false,
               "rank": 38,
               "state": "Virginia",
-              "value": 231.86
+              "value": 231.6
             },
             {
               "highlight": false,
               "rank": 39,
-              "state": "Idaho",
-              "value": 226.53
+              "state": "Nebraska",
+              "value": 225.12
             },
             {
               "highlight": false,
               "rank": 40,
-              "state": "Nebraska",
-              "value": 225.22
+              "state": "Idaho",
+              "value": 223.51
             },
             {
               "highlight": false,
               "rank": 41,
               "state": "Utah",
-              "value": 224.25
+              "value": 222.56
             },
             {
               "highlight": false,
               "rank": 42,
               "state": "Kentucky",
-              "value": 220.39
+              "value": 220.0
             },
             {
               "highlight": false,
               "rank": 43,
               "state": "New Jersey",
-              "value": 215.37
+              "value": 215.48
             },
             {
               "highlight": false,
               "rank": 44,
               "state": "Vermont",
-              "value": 211.27
+              "value": 212.38
             },
             {
               "highlight": false,
               "rank": 45,
               "state": "Mississippi",
-              "value": 201.78
+              "value": 202.19
             },
             {
               "highlight": false,
               "rank": 46,
               "state": "Wyoming",
-              "value": 189.55
+              "value": 189.43
             },
             {
               "highlight": false,
               "rank": 47,
               "state": "Hawaii",
-              "value": 187.39
+              "value": 187.83
             },
             {
               "highlight": false,
               "rank": 48,
               "state": "Puerto Rico",
-              "value": 180.7
+              "value": 181.25
             },
             {
               "highlight": false,
               "rank": 49,
               "state": "Rhode Island",
-              "value": 165.0
+              "value": 164.77
             },
             {
               "highlight": true,
               "rank": 50,
               "state": "Connecticut",
-              "value": 147.32
+              "value": 147.4
             },
             {
               "highlight": false,
               "rank": 51,
               "state": "New Hampshire",
-              "value": 106.19
+              "value": 105.91
             },
             {
               "highlight": false,
               "rank": 52,
               "state": "Maine",
-              "value": 101.07
+              "value": 101.11
             }
           ]
         },

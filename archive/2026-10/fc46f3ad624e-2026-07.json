@@ -1766,7 +1766,7 @@
   "origin": "data desk",
   "query": "FRED fredgraph.csv id=PRS85006173; agency of record: US Bureau of Labor Statistics, Productivity and Costs",
   "question": "Are workers keeping their share of what they produce?",
-  "revalidated_at": "2026-12-08T22:34:55+00:00",
+  "revalidated_at": "2026-12-22T01:53:34+00:00",
   "series_freq": "quarterly",
   "stream": "national",
   "topic": "equity"

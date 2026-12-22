@@ -1964,20 +1964,21 @@
   "citations": [
     "https://fred.stlouisfed.org/series/UEMPMED"
   ],
-  "generated_at": "2026-12-15T02:51:20+00:00",
+  "generated_at": "2026-12-18T23:26:14+00:00",
   "headline": {
-    "id": "1df9af13a1b3",
-    "published": "Tue, 15 Dec 2026 02:27:16 GMT",
-    "published_sort": 1797301636,
-    "source": "Google News (CT)",
+    "id": "531bb0c8af7d",
+    "published": "Fri, 18 Dec 2026 14:00:00 +0000",
+    "published_sort": 1797602400,
+    "source": "CT News Junkie",
     "stream": "ct",
-    "title": "Connecticut unemployment system shutdown leaves claimants worried about payments - NBC Connecticut",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcm1MbGJhM3NmNkdhWFgyQjRsMDgta050Z1laTUF4b25fb2ZmQzJ1QkpfQV9YNVQ3dzhwelFGNHJHZXRWWFhKd0Fyc0JuLVJWbGI4SXFVQzBXclNXTzZWdDR4R211YjNPQk5vNk9oWmxxMDVBQUpCclZvbEh1YnEtdXVScXdtTll5TEM0MDVrempkU1dvRWdQSGNiVzB6aVRPS08xUjBiSXQ4ZXY2eXFVd3lCbTg3RW5EWVd2blhzS1F5QU56RHd1OTJ4b9IB0wFBVV95cUxOYzFpa05XRm4ybkRqMDZOWE16RTdDaUtPa0dsWDdwNzNUYl9zUXNha3lBcHdpazdFTDBTSG42TzQtVGtSR2tic3RPVzVMMHRWaElheW15ZlQ5emJrTWstWS12cmtXb3NZYlh6cXZUREhEakhTd3V6SmZwU181WVJCVm51SHpUVGkxNjBBcjRBNHByWnRXYVJ5dnVCMkVOOFdzVl9qM2RnUkJfQ1VuUzdFM2ZwWkMxakY0TkE5aU1YaWxoZjVTbTJKaDJjekE1dnBselVn?oc=5"
+    "title": "Senate Leaders Seek Grace From Bills For Those Missing Unemployment Payments Following Cyberattack",
+    "url": "https://ctnewsjunkie.com/2026/12/18/senate-leaders-seek-grace-from-bills-for-those-missing-unemployment-payments-following-cyberattack/"
   },
   "id": "615030e77f4c",
   "indicator": "unemployment_duration",
   "query": "FRED fredgraph.csv id=UEMPMED; agency of record: US Bureau of Labor Statistics, Current Population Survey",
   "question": "When Americans lose a job, how long are they out?",
+  "revalidated_at": "2026-12-22T01:53:34+00:00",
   "series_freq": "monthly",
   "stream": "national",
   "topic": "economy"
