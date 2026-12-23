@@ -1,8 +1,8 @@
 {
-  "answer_text": "Connecticut ran 6.5\u00b0F warmer than normal over the 30 days ending 2026-12-22 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+  "answer_text": "Connecticut ran 6.4\u00b0F warmer than normal over the 30 days ending 2026-12-22 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
   "answer_values": {
     "date": "2026-12-22",
-    "value": 6.5
+    "value": 6.4
   },
   "cache": false,
   "chart": {
@@ -188,6 +188,11 @@
           "value": 11.0
         },
         {
+          "date": "2026-12-22",
+          "series": "Bradley Intl",
+          "value": 4.5
+        },
+        {
           "date": "2026-11-23",
           "series": "Danbury",
           "value": 14.0
@@ -321,6 +326,11 @@
           "date": "2026-12-21",
           "series": "Danbury",
           "value": 7.0
+        },
+        {
+          "date": "2026-12-22",
+          "series": "Danbury",
+          "value": 2.5
         }
       ]
     },
@@ -400,15 +410,15 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-12-23T01:47:06+00:00",
+  "generated_at": "2026-12-23T15:57:46+00:00",
   "headline": {
-    "id": "218b3d3a76b6",
-    "published": "Wed, 23 Dec 2026 00:26:00 GMT",
-    "published_sort": 1797985560,
+    "id": "6df1ae424fc0",
+    "published": "Wed, 23 Dec 2026 12:56:09 GMT",
+    "published_sort": 1798030569,
     "source": "Google News (CT)",
     "stream": "ct",
-    "title": "A warm, rainy Christmas is ahead in Connecticut. How rare is holiday weather this mild? - Yahoo",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMmVsNzdGazgxY2ZwNUhyWmlVV1JMRXIwSWFvRHlBdWluVGItNXpZUkxsZ1U5TDlUTjVZeTZxaDJpTFl6UDRFX1N0aEswV2hmMTVPVFU1TzVTQkp4T041endUUnB2aG9meFIxNnhVWU1fU1h1NUxDSWdreFdULXhtalRwQ0Rkc0d4aVFkUlh5MHVuYURSRDAtM0N0SXJBaXNueVhhWg?oc=5"
+    "title": "Tracking Connecticut Christmas Eve storm: Up to 6 inches of rain, 60 mph gusts, 60-degree temps - CT Insider",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOakRaRVB4ckd1Tnd1bExvU0NEZ09DZGdHRHFzMXdfQXBUb2R5NjJYVE03TDNoVW11bmpMUTRIMVlVSm5yUDdrUTBzbllXZF8zR3hSVFhfb3UzU1hmRC14M0ZiN20wTGtnSHp0bWZLTHdoRlRKak5vX0hRTjNfWWItODBCNkNLR3dET1YtSmdqbXR0RnRhZnRUdDJiYw?oc=5"
   },
   "id": "0785479c5e31",
   "indicator": "weather_anomaly",
