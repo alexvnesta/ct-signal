@@ -1,9 +1,9 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 6.5\u00b0F warmer than normal over the 30 days ending 2026-12-21 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 6.5\u00b0F warmer than normal over the 30 days ending 2026-12-22 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "value": 6.5
       },
       "cache": false,
@@ -44,11 +44,6 @@
         },
         "data": {
           "values": [
-            {
-              "date": "2026-11-22",
-              "series": "Bradley Intl",
-              "value": 7.5
-            },
             {
               "date": "2026-11-23",
               "series": "Bradley Intl",
@@ -193,11 +188,6 @@
               "date": "2026-12-21",
               "series": "Bradley Intl",
               "value": 11.0
-            },
-            {
-              "date": "2026-11-22",
-              "series": "Danbury",
-              "value": 10.5
             },
             {
               "date": "2026-11-23",
@@ -412,15 +402,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-22T16:12:55+00:00",
+      "generated_at": "2026-12-23T01:47:06+00:00",
       "headline": {
-        "id": "aa6cf615e1a9",
-        "published": "Tue, 22 Dec 2026 14:13:47 GMT",
-        "published_sort": 1797948827,
+        "id": "218b3d3a76b6",
+        "published": "Wed, 23 Dec 2026 00:26:00 GMT",
+        "published_sort": 1797985560,
         "source": "Google News (CT)",
         "stream": "ct",
-        "title": "CT Weather: Flood Watch Issued For Christmas Eve Storm - Patch",
-        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRHg1SzBqYTBOaWdkZ3k3VVZWZHZVUFV2ZWR2U1VHWV9VZjNwNFJXa25XbURvVnlGeDZFQUxhNWk1U2lETjFyRVI0YmIxTWllMW9Xa3pLSThBS1YzdW1leTNCSWh0dHlMSUdrV2dEQlZtQTJkcERiVmw4S2d2cjZZeF9pc1dlNEljVE9EZnZtWlpCcFXSAaoBQVVfeXFMTXBvU21NZkpRZUF1Wm84YzlxZTZ4NEVCLWtHVVZjeDRocl9lYlNCaXo5UTFhVmZQUjFrS0VPSVdZWmJnUmdrTi1VN0FYNkFiSkZQRUt6X2xSYjF5bldVVUtSeG5TLVVwbjJFM2ZzMHpEdkcza3cwMTdMSmUwT0hlMkdQMGJ1ekxsOWhTVmw1b1d6VW51VzZtNWE3REc5WlVkVWJnUXZWb2h3b3c?oc=5"
+        "title": "A warm, rainy Christmas is ahead in Connecticut. How rare is holiday weather this mild? - Yahoo",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMmVsNzdGazgxY2ZwNUhyWmlVV1JMRXIwSWFvRHlBdWluVGItNXpZUkxsZ1U5TDlUTjVZeTZxaDJpTFl6UDRFX1N0aEswV2hmMTVPVFU1TzVTQkp4T041endUUnB2aG9meFIxNnhVWU1fU1h1NUxDSWdreFdULXhtalRwQ0Rkc0d4aVFkUlh5MHVuYURSRDAtM0N0SXJBaXNueVhhWg?oc=5"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -3085,7 +3075,7 @@
       "indicator": "unemployment",
       "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-11); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
       "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "revalidated_at": "2026-12-22T21:31:09+00:00",
+      "revalidated_at": "2026-12-23T01:47:24+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -16683,7 +16673,7 @@
       "indicator": "household_income",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
       "question": "What do Connecticut households earn compared with the rest of the country?",
-      "revalidated_at": "2026-12-22T21:31:09+00:00",
+      "revalidated_at": "2026-12-23T01:47:24+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -18895,7 +18885,7 @@
       "indicator": "median_rent",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
       "question": "How expensive is renting in Connecticut compared to the rest of America?",
-      "revalidated_at": "2026-12-22T21:31:09+00:00",
+      "revalidated_at": "2026-12-23T01:47:24+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -19823,7 +19813,7 @@
       "indicator": "median_home_value",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
       "question": "Are Connecticut homes expensive by national standards?",
-      "revalidated_at": "2026-12-22T21:31:09+00:00",
+      "revalidated_at": "2026-12-23T01:47:24+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -20751,7 +20741,7 @@
       "indicator": "poverty",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
       "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "revalidated_at": "2026-12-22T21:31:09+00:00",
+      "revalidated_at": "2026-12-23T01:47:24+00:00",
       "stream": "stackup",
       "topic": "equity"
     },
@@ -28378,7 +28368,7 @@
       "origin": "data desk",
       "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
       "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-      "revalidated_at": "2026-12-22T21:31:09+00:00",
+      "revalidated_at": "2026-12-23T01:47:24+00:00",
       "stream": "stackup",
       "topic": "justice"
     },
@@ -35613,5 +35603,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-22T16:12:55+00:00"
+  "generated_at": "2026-12-23T01:47:06+00:00"
 }
