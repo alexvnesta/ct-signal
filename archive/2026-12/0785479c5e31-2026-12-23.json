@@ -1,8 +1,8 @@
 {
-  "answer_text": "Connecticut ran 6.0\u00b0F warmer than normal over the 30 days ending 2026-12-23 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+  "answer_text": "Connecticut ran 6.1\u00b0F warmer than normal over the 30 days ending 2026-12-23 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
   "answer_values": {
     "date": "2026-12-23",
-    "value": 6.0
+    "value": 6.1
   },
   "cache": false,
   "chart": {
@@ -188,6 +188,11 @@
           "value": 4.5
         },
         {
+          "date": "2026-12-23",
+          "series": "Bradley Intl",
+          "value": 4.5
+        },
+        {
           "date": "2026-11-24",
           "series": "Danbury",
           "value": -1.5
@@ -321,6 +326,11 @@
           "date": "2026-12-22",
           "series": "Danbury",
           "value": 2.5
+        },
+        {
+          "date": "2026-12-23",
+          "series": "Danbury",
+          "value": 11.5
         }
       ]
     },
@@ -400,15 +410,15 @@
   "citations": [
     "https://data.rcc-acis.org/StnData"
   ],
-  "generated_at": "2026-12-24T01:31:58+00:00",
+  "generated_at": "2026-12-24T15:30:05+00:00",
   "headline": {
-    "id": "c63574efac04",
-    "published": "Wed, 23 Dec 2026 12:19:49 -0500",
-    "published_sort": 1798046389,
-    "source": "NPR",
-    "stream": "national",
-    "title": "Snow and heavy rains are making a mess of Christmas holiday travel",
-    "url": "https://www.npr.org/2026/12/23/nx-s1-6090353/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel"
+    "id": "dbe3645cf79c",
+    "published": "Thu, 24 Dec 2026 10:00:00 +0000",
+    "published_sort": 1798106400,
+    "source": "CT News Junkie",
+    "stream": "ct",
+    "title": "All Of CT Under Flood Watch As Christmas Storm Could Bring Up To 6 Inches Of Rain",
+    "url": "https://ctnewsjunkie.com/2026/12/24/all-of-ct-under-flood-watch-as-christmas-storm-could-bring-six-inches-of-rain/"
   },
   "id": "0785479c5e31",
   "indicator": "weather_anomaly",
