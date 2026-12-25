@@ -374,6 +374,13 @@ def _migrate_fixtures(cards_by_id: dict, by_id: dict,
     return touched
 
 
+def _value_changed(card: dict, new: dict) -> bool:
+    old = card.get("answer_values") or {}
+    cur = new.get("answer_values") or {}
+    return (str(old.get("date") or "") != str(cur.get("date") or "")
+            or old.get("value") != cur.get("value"))
+
+
 def _revalidate(cards_by_id: dict, by_id: dict) -> int:
     """Re-fetch every live stackup card; replace it when upstream printed a
     newer data date. Without this pass a fresh vintage only lands when a
@@ -421,7 +428,10 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
             if new["id"] != cid:
                 continue
             new["generated_at"] = card["generated_at"]
-            new["revalidated_at"] = now.isoformat(timespec="seconds")
+            if _value_changed(card, new):
+                new["revalidated_at"] = now.isoformat(timespec="seconds")
+            elif card.get("revalidated_at"):
+                new["revalidated_at"] = card["revalidated_at"]
             if card.get("origin") == "data desk":
                 new["origin"] = "data desk"
             cards_by_id[cid] = new
@@ -510,7 +520,10 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
         if new["id"] != cid:          # question drifted; not our business here
             continue
         new["generated_at"] = card["generated_at"]   # same story, newer number
-        new["revalidated_at"] = now.isoformat(timespec="seconds")
+        if _value_changed(card, new):
+            new["revalidated_at"] = now.isoformat(timespec="seconds")
+        elif card.get("revalidated_at"):
+            new["revalidated_at"] = card["revalidated_at"]
         if card.get("origin") == "data desk":
             new["origin"] = "data desk"   # filing survives a refresh
         cards_by_id[cid] = new

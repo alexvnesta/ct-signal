@@ -30,10 +30,11 @@ indicators:
       small number of very high earners.
   poverty:
     why: >-
-      A poverty rate counts people below a fixed national threshold, not a
-      local cost of living. It shows how many households the safety net is
-      meant to reach, while the threshold itself stays the same whether
-      housing is cheap or expensive.
+      A poverty rate counts people below a federal threshold that varies by
+      family size and is adjusted for inflation, not a local cost of living.
+      It shows how many people report incomes below that line; it does not
+      measure how many households use the safety net, and many programs serve
+      incomes above it.
   violent_crime:
     why: >-
       Reported violent crime measures what police recorded, and reporting
@@ -60,9 +61,9 @@ indicators:
       table belong together.
   housing_permits:
     why: >-
-      Building permits track how much new housing towns are actually approving.
-      Because Connecticut's 169 municipalities control local zoning, a handful of
-      cities often permit more new units than dozens of smaller suburbs combined.
+      Building permits track how much new housing towns are approving. The
+      table shows where permits concentrate; it does not say why, or how many
+      of those units will be built.
   home_sales_price:
     why: >-
       Recorded sale prices capture what buyers actually paid at closing, not

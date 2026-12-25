@@ -26,6 +26,16 @@ def load_seeds(today: dt.date | None = None) -> list[dict]:
     return out
 
 
+# Headlines that match a keyword but are not a Connecticut signal. Keep
+# this short and explicit; the keyword lists are the general fix.
+_HEADLINE_BLOCKLIST = {
+    "eedc3cff9a70",  # NYT: Juneau, Alaska housing preservation
+}
+_HEADLINE_BLOCKLIST_TITLES = (
+    "Juneau Shows How Hard Tackling Affordability",
+)
+
+
 LEDGER_PATH = config.ROOT / "data" / "ledger.json"
 LEDGER_TTL_DAYS = 90
 
@@ -175,6 +185,10 @@ def trigger_worthy(headline: dict, stream: str = "") -> bool:
     title = str(headline.get("title") or "").strip()
     if not title:
         return False
+    if headline.get("id") in _HEADLINE_BLOCKLIST:
+        return False
+    if any(t in title for t in _HEADLINE_BLOCKLIST_TITLES):
+        return False
     if _WIRE_NOISE_RE.search(title):
         return False
     if headline.get("stream") == "ct" or re.search(r"\bconnecticut\b", title, re.I):
@@ -222,6 +236,11 @@ def propose_from_catalog(
 ) -> list[dict]:
     if not trigger_worthy(headline, stream):
         return []
+    if headline.get("id") in _HEADLINE_BLOCKLIST:
+        return []
+    if any(t in str(headline.get("title") or "")
+           for t in _HEADLINE_BLOCKLIST_TITLES):
+        return []
     pool = catalog.get("stackup" if stream == "stackup" else "local", [])
     # national-series cards answer headlines from either stream. Their
     # questions can be Connecticut-specific (CT unemployment, CT weather),
@@ -253,15 +272,17 @@ def propose(headlines: list[dict], catalog: dict) -> list[dict]:
         stream = "local" if headline["stream"] == "ct" else "stackup"
         proposals.extend(propose_from_catalog(headline, catalog, stream))
     for seed in load_seeds():
+        hl = seed.get("headline") or {}
+        title = hl.get("title") or f"[civic calendar] {seed['reason']}"
         proposals.append(
             {
                 "indicator_id": seed.get("indicator"),
                 "stream": seed["stream"],
                 "headline": {
                     "id": f"seed-{seed['date']}",
-                    "title": f"[civic calendar] {seed['reason']}",
-                    "url": "",
-                    "source": "civic calendar",
+                    "title": title,
+                    "url": hl.get("url", ""),
+                    "source": hl.get("source", "civic calendar"),
                     "published": seed["date"],
                     "published_sort": 0,
                 },

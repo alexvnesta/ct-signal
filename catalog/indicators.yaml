@@ -107,7 +107,7 @@ local:
     topic: local-finance
     socrata_id: webp-fgt3
     question: Which Connecticut towns grew their property tax base fastest?
-    keywords: [budget, mill rate, property tax, town meeting, assessment, grand list]
+    keywords: [budget, mill rate, property tax, town meeting, property assessment, grand list]
     answer: "{top_town} added ${added} of net taxable property in {latest_year} (+{pct}%), the fastest growth of {n} towns."
     validated: "row-verified 2026-09-30"
 
@@ -122,7 +122,7 @@ local:
       value: total_net_assessment
     question: Which Connecticut towns saw the fastest growth in equalized property assessments?
     chart_label: Equalized assessment growth
-    keywords: [property tax, assessment, reassessment, revaluation]
+    keywords: [property tax, property assessment, reassessment, revaluation, grand list]
     answer: "{top_town} led the {n} towns measured in equalized assessment growth in {latest_year} (+{pct}%), adding ${added}."
     validated: "row-verified 2026-09-30"
 
@@ -139,7 +139,7 @@ local:
       grand_list_year: 2025
     question: Which Connecticut town has the highest property tax rate?
     chart_label: Property tax rate
-    keywords: [mill rate, property tax, tax bill, budget, town council, assessment]
+    keywords: [mill rate, property tax, tax bill, budget, town council, property assessment]
     answer: "In fiscal year {fiscal_year}, {top_town} taxes real property at
       {rate} mills, {multiple} times the {state}-mill rate that property pays
       statewide across {n} towns."

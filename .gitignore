@@ -16,3 +16,5 @@ output/*
 .pulse.log
 .vercel
 .env*.local
+
+shots/redesign-audit/

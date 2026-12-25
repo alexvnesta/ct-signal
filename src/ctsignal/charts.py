@@ -74,6 +74,7 @@ def _label_fmt(unit: str) -> str:
         "percent": ".1f",
         "%": ".1f",
         "per 100k": ",.0f",
+        "units": ",.0f",
         "mills per $1,000": ".2f",
     }.get(unit, ".2f" if "mill" in unit.lower() else ",.1f")
 

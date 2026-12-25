@@ -18,7 +18,7 @@ import shutil
 
 import yaml
 
-from . import config, theme, util
+from . import angles, config, theme, util
 
 _ESC = html.escape
 
@@ -112,6 +112,11 @@ def _finding(card: dict) -> str:
     """The headline is the finding, not the standing question. Derived from
     the answer so every page is reproducible from its own card JSON; the
     question survives as the deck, never as a duplicated H1."""
+    if card.get("indicator") == "mill_rates":
+        m = angles.mill_rates(card)
+        if m and m["top_bill_town"] != m["top_town"]:
+            return (f"{m['top_town']} has Connecticut's highest tax rate. "
+                    f"On a $300,000 house, {m['top_bill_town']}'s bill is higher")
     raw = str(card.get("answer_text") or card.get("question") or "").strip()
     # The answer often carries a receipt tail after an em dash; the headline
     # needs the finding before it.
@@ -147,9 +152,9 @@ def _peer_label(n) -> str:
     except (TypeError, ValueError):
         return f"{n} peers"
     if n == 51:
-        return "51 states and D.C"
+        return "50 states and D.C."
     if n == 52:
-        return "52 states, D.C. and Puerto Rico"
+        return "50 states, D.C. and Puerto Rico"
     return f"{n} peers"
 
 
@@ -160,6 +165,8 @@ def _story_lede(card: dict) -> str:
     if not full:
         return ""
     finding = _finding(card)
+    if finding and full.rstrip(".").lower() == finding.rstrip(".").lower():
+        return ""
     if finding and full.startswith(finding + ", "):
         tail = full[len(finding) + 2:].strip()
         if tail.startswith("the "):
@@ -385,10 +392,10 @@ def chart_intro(card: dict, *, on_home: bool = False) -> tuple[str, str]:
         rows = len(((card.get("chart") or {}).get("data") or {}).get("values", []))
         if n and rows and rows < n:
             if rows <= 10:
-                desc = ("Top 10 states; Connecticut highlighted in orange. "
+                desc = ("Top 10 peers; Connecticut highlighted in orange. "
                         f"{src_tail}")
             else:
-                desc = ("Top 10 states, plus Connecticut; Connecticut "
+                desc = ("Top 10 peers, plus Connecticut; Connecticut "
                         f"highlighted in orange. {src_tail}")
         else:
             desc = ("Every peer ranked; Connecticut highlighted in orange. "
@@ -442,8 +449,10 @@ def _siblings_html(card: dict, cards: list[dict]) -> str:
     lis = "".join(f'<li style="padding:.2rem 0">'
                   f'<a href="/story/{c["id"]}">{_ESC(_finding(c))}</a></li>'
                   for c in sibs)
-    return (f'<div class="card"><h2 class="label">Same headline, '
-            f'more honest questions</h2>'
+    label = "Same headline, more honest questions"
+    if str((card.get("headline") or {}).get("source") or "").lower() == "ct signal":
+        label = "More from the same record"
+    return (f'<div class="card"><h2 class="label">{label}</h2>'
             f'<ul style="list-style:none;margin:.2rem 0 0;padding:0">{lis}'
             f'</ul></div>')
 
@@ -452,6 +461,19 @@ _TOWN_METRIC = {"household_income": ("income", "income"),
                 "poverty": ("poverty", "poverty"),
                 "median_rent": ("rent", "gross rent"),
                 "median_home_value": ("value", "home value")}
+
+
+def _same_story(a: dict, b: dict) -> bool:
+    if a.get("id") == b.get("id"):
+        return False
+    va = a.get("answer_values") or {}
+    vb = b.get("answer_values") or {}
+    if (va.get("value") == vb.get("value")
+            and str(va.get("date")) == str(vb.get("date"))
+            and {a.get("indicator"), b.get("indicator")}
+            == {"unemployment", "ct_unemployment"}):
+        return True
+    return _finding(a) == _finding(b)
 
 
 def _related_html(card: dict, cards: list[dict]) -> str:
@@ -467,7 +489,8 @@ def _related_html(card: dict, cards: list[dict]) -> str:
                and (c.get("headline") or {}).get("url") == sib_url}
     for c in (cards or []):
         if (c.get("id") != card["id"] and c.get("topic") == card.get("topic")
-                and c["id"] not in sib_ids):
+                and c["id"] not in sib_ids
+                and not _same_story(card, c)):
             lis.append(f'<li style="padding:.15rem 0"><a href="/story/{c["id"]}">'
                        f'{esc(_finding(c))}</a></li>')
             desk_count += 1
@@ -484,7 +507,8 @@ def _related_html(card: dict, cards: list[dict]) -> str:
     else:
         lis.append('<li style="padding:.15rem 0"><a href="/towns">'
                    'See these measures for every Connecticut town →</a></li>')
-    order = sorted((c for c in (cards or []) if c.get("generated_at")),
+    order = sorted((c for c in (cards or [])
+                    if c.get("generated_at") and not _same_story(card, c)),
                    key=lambda c: c["generated_at"], reverse=True)
     ids = [c["id"] for c in order]
     pn = ""
@@ -713,11 +737,11 @@ def _what_changed_paragraph(card: dict) -> str:
     cur_text = _value_text(meta, current)
     pri_text = _value_text(meta, previous)
     if abs(delta) < 1e-9:
-        text = (f"The latest observation ({_ESC(cur_date)}) is "
-                f"{cur_text}, unchanged from {pri_text} ({_ESC(pri_date)}).")
+        text = (f"The current print is {cur_text} ({_ESC(cur_date)}), "
+                f"unchanged from {pri_text} ({_ESC(pri_date)}).")
     else:
         direction = "up" if delta > 0 else "down"
-        text = (f"The latest observation ({_ESC(cur_date)}) is {cur_text}, "
+        text = (f"The current print is {cur_text} ({_ESC(cur_date)}), "
                 f"{direction} {_delta_text(meta, delta)} from {pri_text} "
                 f"({_ESC(pri_date)}).")
     if card.get("indicator") == "weather_anomaly":
@@ -768,14 +792,15 @@ def _context_html(card: dict) -> str:
     why = str((_context_index().get(str(card.get("indicator") or ""), {})
                or {}).get("why") or "").strip()
     changed = _what_changed_paragraph(card)
-    watch = _watch_paragraph(card)
+    if card.get("indicator") in ("unemployment", "ct_unemployment"):
+        changed = ""
+    if card.get("stream") == "stackup" and _prior_observation(card):
+        changed = ""
     parts = []
     if changed:
-        parts.append(f'<h2 class="label">What changed</h2>{changed}')
+        parts.append(f'<h2 class="label">How we got here</h2>{changed}')
     if why:
         parts.append(f'<h2 class="label">Why it matters</h2><p>{_ESC(why)}</p>')
-    if watch:
-        parts.append(f'<h2 class="label">What to watch</h2>{watch}')
     indicator = str(card.get("indicator") or "")
     if not indicator:
         return ""
@@ -787,16 +812,33 @@ def _context_html(card: dict) -> str:
 
 
 def _chart_values(card: dict) -> list[dict]:
-    """Rows from a top-level data block or from each layer's nested data
-    block. National trend charts put their series inside layer.data."""
-    chart = card.get("chart") or {}
+    """Rows from the primary chart and the peer map's embedded rows, deduped.
+    The map carries the full peer set even when the bar chart is trimmed to
+    the top 10, so the receipt table and CSV keep every row."""
     rows = []
-    for source in [chart] + list(chart.get("layer") or []):
-        for block in (source.get("data"), source):
-            vals = (block or {}).get("values")
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            vals = obj.get("values")
             if isinstance(vals, list):
                 rows.extend(r for r in vals if isinstance(r, dict))
-    return rows
+            for value in obj.values():
+                walk(value)
+        elif isinstance(obj, list):
+            for value in obj:
+                walk(value)
+
+    walk(card.get("chart") or {})
+    walk(card.get("chart2") or {})
+    seen = set()
+    out = []
+    for row in rows:
+        key = tuple(sorted((k, str(v)) for k, v in row.items() if k != "short"))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(row)
+    return out
 
 
 def _chart_csv(card: dict) -> str:
@@ -853,6 +895,8 @@ def _table_cell(value, meta: dict, kind: str | None = None) -> str:
         return f"{number:,.2f}"
     if unit == "index":
         return f"{number:.1f}"
+    if unit == "units":
+        return f"{number:,.0f}"
     if unit in ("weeks", "claims"):
         return f"{number:,.1f}" if unit == "weeks" else f"{number:,.0f}"
     return f"{number:,.0f}" if abs(number) >= 100 else f"{number:.2f}"
@@ -923,8 +967,12 @@ def _data_table_html(card: dict) -> str:
                           for row in group[-12:]]
         else:
             chart_rows = chart_rows[-24:]
-    chart_rows = sorted(chart_rows,
-                        key=lambda row: str(row.get("date") or ""))
+    if has_rank:
+        chart_rows = sorted(chart_rows,
+                            key=lambda row: int(row.get("rank") or 999))
+    else:
+        chart_rows = sorted(chart_rows,
+                            key=lambda row: str(row.get("date") or ""))
     label = _indicator_label(card)
     unit = str(meta.get("unit") or "")
     if unit and unit not in label:
@@ -1015,7 +1063,56 @@ def _caveat_html(card: dict) -> str:
     number does not establish before the reader has to guess."""
     stream = str(card.get("stream") or "")
     indicator = str(card.get("indicator") or "")
-    if stream == "national":
+    specific = {
+        "unemployment": ("This counts people who looked for work, not jobs. "
+                         "It doesn't say why Connecticut's rate rose while "
+                         "the nation's fell, and it doesn't break out race, "
+                         "gender, or age. The FRED series has no October 2025 "
+                         "observation; the chart connects September to "
+                         "November."),
+        "mill_rates": ("This is an estimate on one house value. It excludes "
+                       "exemptions, special districts, and phase-ins, and it "
+                       "does not tell you what either town provides for the "
+                       "money."),
+        "housing_permits": ("A permit is not a finished home. It can be "
+                            "delayed, changed, or never built. The count is "
+                            "units, not buildings."),
+        "median_rent": ("Median rent is a survey estimate, not a lease. It "
+                        "mixes new and old leases; it is gross rent, so it "
+                        "includes utilities when the tenant pays them, and it "
+                        "is not what a vacant apartment costs today. ACS "
+                        "estimates carry margins of error; a one-year change "
+                        "can be within them."),
+        "median_home_value": ("Median home value is an estimate, not a sale "
+                              "price. It includes homes that have not sold "
+                              "recently. ACS estimates carry margins of error; "
+                              "a one-year change can be within them."),
+        "poverty": ("The poverty line is national and varies by family size; "
+                    "it does not adjust for Connecticut's cost of living, so "
+                    "it undercounts people who are struggling here. ACS "
+                    "estimates carry margins of error; a one-year change can "
+                    "be within them."),
+        "household_income": ("Median income is a survey estimate; it does not "
+                             "tell you about the top or bottom of the "
+                             "distribution. ACS estimates carry margins of "
+                             "error; a one-year change can be within them."),
+        "northeast_electricity": ("The Northeast urban average is a regional "
+                                  "price, not a Connecticut bill. Your rate "
+                                  "depends on your utility and usage."),
+        "school_spending_per_pupil": ("Per-pupil spending is a budget figure, "
+                                      "not a measure of outcomes."),
+        "equalized_grand_list": ("Equalized assessed value is a tax base, not "
+                                 "market value. A revaluation can move it "
+                                 "without new construction."),
+        "home_sales_price": ("Recorded sales are closed transactions; they "
+                             "do not include every home or every buyer."),
+    }
+    if indicator in specific:
+        text = specific[indicator]
+    elif indicator in ("ct_unemployment", "weather_anomaly"):
+        text = ("This is a Connecticut series, not a national one. It is "
+                "here for the state picture; the national number is context.")
+    elif stream == "national":
         text = ("This is a national or regional series, not a Connecticut "
                 "measurement. It is here for context; the state number is "
                 "the one to use for Connecticut.")
@@ -1036,8 +1133,260 @@ def _caveat_html(card: dict) -> str:
         text = ("This is one measure from one dataset. It does not establish "
                 "cause, and small differences can fall within the source's "
                 "margin of error.")
+    link = ""
+    if indicator == "mill_rates":
+        link = (' <a href="https://www.hartfordct.gov/Government/Departments/'
+                'Tax" rel="noopener">Hartford publishes its residential '
+                'ratio for the current tax year here.</a>')
     return (f'<div class="card caveat"><h2 class="label">What this doesn’t '
-            f'tell you</h2><p>{_ESC(text)}</p></div>')
+            f'tell you</h2><p>{_ESC(text)}{link}</p></div>')
+
+
+def _opening_parts(card: dict, siblings: list[dict] | None = None) -> list[str]:
+    """Plain-text opening paragraphs built from the card's own rows."""
+    indicator = str(card.get("indicator") or "")
+    parts: list[str] = []
+    if indicator == "unemployment":
+        f = angles.unemployment(card, siblings)
+        if f and f["all_neighbors_lower"]:
+            first = (
+                f"Connecticut's unemployment rate was {f['value']:.1f}% in "
+                f"{_data_date(f['date'])}, higher than every state that "
+                f"borders it. Massachusetts and New York were at "
+                f"{f['neighbors']['Massachusetts']:.1f}%; Rhode Island was at "
+                f"{f['neighbors']['Rhode Island']:.1f}%.")
+            if f["only_dc_higher"] and f.get("dc_value") is not None:
+                first += f" Only D.C., at {f['dc_value']:.1f}%, was higher."
+            parts.append(first)
+            second = []
+            if (f.get("us_value") is not None
+                    and f.get("us_year_ago") is not None
+                    and f.get("year_ago") is not None
+                    and f["year_ago"] < f["us_year_ago"]
+                    and f["value"] > f["us_value"]):
+                crossed = f.get("crossed_above")
+                crossed_txt = (f" in {_data_date(crossed)}"
+                               if crossed else "")
+                second.append(
+                    f"A year ago, Connecticut's rate was lower than the "
+                    f"nation's. It crossed above{crossed_txt} and is now "
+                    f"{f['value']:.1f}%, against {f['us_value']:.1f}% "
+                    f"nationally.")
+            elif f["year_ago"] is not None:
+                delta = f["value"] - f["year_ago"]
+                direction = "higher" if delta > 0 else "lower"
+                second.append(
+                    f"The rate is {abs(delta):.1f} points {direction} than in "
+                    f"{_data_date(f['year_ago_key'])}, when it was "
+                    f"{f['year_ago']:.1f}%.")
+            if f["flat_since"] and f["flat_months"] >= 2:
+                second.append(
+                    f"It has been {f['value']:.1f}% every month since "
+                    f"{_data_date(f['flat_since'])}.")
+            if f.get("median") is not None:
+                second.append(f"The median state was {f['median']:.1f}%.")
+            if second:
+                parts.append(" ".join(second))
+    elif indicator == "mill_rates":
+        m = angles.mill_rates(card)
+        if m and m["top_bill_town"] != m["top_town"]:
+            rank = m.get("top_bill_rank")
+            rank_txt = f" ranks {rank}th of 169 towns" if rank else ""
+            parts.append(
+                f"{m['top_town']} has Connecticut's highest property-tax "
+                f"rate: {m['top_rate']:.2f} mills in fiscal 2027. But on a "
+                f"${m['example']:,} house, {m['top_town']}'s bill{rank_txt}; "
+                f"{m['top_bill_town']}'s is highest.")
+            parts.append(
+                f"{m['top_bill_town']}'s {m['top_bill_rate']:.2f} mills "
+                f"produce an estimated ${m['top_bill']:,.0f} a year. "
+                f"{m['top_town']}'s {m['top_rate']:.2f} mills produce about "
+                f"${m['top_town_bill']:,.0f}, because {m['top_town']} "
+                f"assesses residential property at "
+                f"{m['top_ratio'] * 100:.2f}% of market value, not 70%.")
+    elif indicator == "housing_permits":
+        h = angles.housing_permits(card)
+        if h:
+            change = h.get("change")
+            change_pct = h.get("change_pct")
+            if change is not None and change_pct is not None and h.get("prior"):
+                verb = "up from" if change > 0 else "down from"
+                parts.append(
+                    f"Connecticut permitted {h['total']:,} new housing units "
+                    f"in 2025, {verb} {h['prior']:,} in 2024, a "
+                    f"{abs(change_pct):.0f}% {'increase' if change > 0 else 'decrease'}. "
+                    f"{h['top_town']} alone permitted {h['top_units']:,}, "
+                    f"about {h['top_share']:.0f}% of the state total.")
+            else:
+                parts.append(
+                    f"{h['top_town']} permitted {h['top_units']:,} new housing "
+                    f"units in 2025, about {h['top_share']:.0f}% of the "
+                    f"{h['total']:,} permitted statewide.")
+            parts.append(
+                f"The top 10 towns permitted {h['top10_units']:,}, or "
+                f"{h['top10_share']:.0f}% of the total. The median town "
+                f"permitted {h['middle_units']:.0f}.")
+            if h["below10"]:
+                parts.append(
+                    f"{h['below10']} towns permitted fewer than 10 units; "
+                    f"{len(h['zeros'])} were listed at zero.")
+            declines = h.get("top_declines") or []
+            if len(declines) == 2:
+                a, b = declines
+                parts.append(
+                    f"The biggest year-over-year declines were in "
+                    f"{a['town']} ({a['prior']} to {a['value']}) and "
+                    f"{b['town']} ({b['prior']} to {b['value']}).")
+    if not parts and card.get("stream") == "stackup":
+        meta = _indicator_meta(card)
+        pm = angles.peer_median(card)
+        if pm:
+            med_val = (pm.get("median_states")
+                       if pm.get("median_states") is not None
+                       else pm["median"])
+            gap = pm["value"] - med_val
+            med_txt = _value_text(meta, med_val)
+            gap_txt = _delta_text(meta, gap)
+            side = "above" if gap > 0 else "below"
+            title = str((card.get("chart") or {}).get("title") or "").lower()
+            cadence = " a month" if "rent" in title else ""
+            parts.append(
+                f"The median state was {med_txt}{cadence}; Connecticut was "
+                f"{gap_txt} {side} the middle.")
+        prior = _prior_observation(card)
+        if prior:
+            prev = _num((prior.get("answer_values") or {}).get("value"))
+            cur = _num((card.get("answer_values") or {}).get("value"))
+            if prev is not None and cur is not None and abs(cur - prev) > 1e-9:
+                label = {
+                    "median_rent": "median rent",
+                    "median_home_value": "median home value",
+                    "household_income": "median household income",
+                    "poverty": "poverty rate",
+                    "violent_crime": "reported violent crime rate",
+                }.get(indicator, _indicator_label(card).lower())
+                verb = "rose" if cur > prev else "fell"
+                parts.insert(
+                    0,
+                    f"Connecticut's {label} {verb} "
+                    f"{_delta_text(meta, abs(cur - prev))} in a year, to "
+                    f"{_value_text(meta, cur)}.")
+    if parts:
+        return parts
+    lede = _story_lede(card)
+    if lede:
+        return [lede]
+    hh = angles.household(card, siblings)
+    if hh:
+        return [hh["text"]]
+    return []
+
+
+def _opening_html(card: dict, siblings: list[dict] | None = None) -> str:
+    parts = _opening_parts(card, siblings)
+    out = []
+    for i, text in enumerate(parts):
+        cls = ' class="storylede"' if i == 0 else ""
+        out.append(f"<p{cls}>{_ESC(text)}</p>")
+    return "".join(out)
+
+
+def opening_text(card: dict, siblings: list[dict] | None = None) -> str:
+    parts = _opening_parts(card, siblings)
+    return parts[0] if parts else ""
+
+
+def _household_html(card: dict, siblings: list[dict] | None = None) -> str:
+    h = angles.household(card, siblings)
+    if not h:
+        return ""
+    link = ""
+    if h.get("link"):
+        link = (f' <a href="{_ESC(h["link"])}" rel="noopener">'
+                f'{_ESC(h.get("link_text") or "Read the report")}</a>')
+    return (f'<div class="card household"><h2 class="label">What this means '
+            f'at home</h2><p>{_ESC(h["text"])}{link}</p></div>')
+
+
+def _watch_html(card: dict) -> str:
+    text = angles.watch(card)
+    if not text:
+        seed = _next_seed(card)
+        if seed:
+            when = _data_date(str(seed["date"]))
+            text = (f"The next desk-calendar hook is {when}. This page is "
+                    f"rebuilt when the series prints again.")
+    if not text:
+        return ""
+    return (f'<div class="card watch"><h2 class="label">What we’re watching '
+            f'next</h2><p>{_ESC(text)}</p></div>')
+
+
+def _source_name(card: dict) -> str:
+    cites = " ".join(str(c) for c in card.get("citations") or [])
+    if "fred" in cites:
+        return "the Federal Reserve's FRED series"
+    if "census" in cites:
+        return "the Census Bureau's ACS tables"
+    if "data.ct.gov" in cites or "socrata" in cites:
+        return "the Connecticut Open Data Portal"
+    if "datacommons" in cites:
+        return "Data Commons"
+    return "the cited public dataset"
+
+
+def _method_html(card: dict) -> str:
+    label = _indicator_label(card)
+    source = _source_name(card)
+    vals = card.get("answer_values") or {}
+    when = _data_date(vals.get("date"))
+    date_bit = f" The latest data is {when}." if when else ""
+    return (
+        '<div class="card method"><h2 class="label">How we reported this</h2>'
+        f'<p>We fetched the numbers from {_ESC(source)} and compared the '
+        f'rows ourselves.{_ESC(date_bit)} This is a data story: we did '
+        f'not interview anyone, and no language model wrote or rounded the '
+        f'number.</p>'
+        '<p class="meta">A program fetched these numbers and placed them in '
+        'sentences written in advance. If something looks wrong, '
+        '<a href="/corrections">tell us</a>.</p></div>'
+    )
+
+
+def _why_we_asked_html(card: dict) -> str:
+    prefix, title = theme.trigger_parts(card)
+    if not (card.get("headline") or {}).get("title"):
+        return (
+            '<div class="card why"><h2 class="label">Why we asked this</h2>'
+            '<p>No headline started this one. The desk asked it because the '
+            'data showed something worth explaining.</p></div>'
+        )
+    if str(prefix).strip().lower().startswith("ct signal"):
+        note = "This one started with our own data, not a news peg."
+    elif card.get("indicator") in ("unemployment", "ct_unemployment"):
+        note = ("The data doesn't break out race or gender; it compares "
+                "Connecticut with the 50 states and D.C.")
+    else:
+        note = {
+            "median_rent": ("The data can compare Connecticut's rent with "
+                            "other states, not explain what is pushing it up."),
+            "housing_permits": ("The data can show where permits went, not "
+                                "why a town approved or delayed them."),
+            "poverty": ("The data can compare poverty rates, not explain "
+                        "what is driving the change."),
+            "median_home_value": ("The data can compare home values, not "
+                                  "explain what is driving them."),
+            "household_income": ("The data can compare incomes, not explain "
+                                 "what is driving them."),
+            "violent_crime": ("The data can compare reported crime, not "
+                              "explain what is behind it."),
+        }.get(card.get("indicator"),
+              "The data can answer the comparison, not the cause.")
+    return (
+        '<div class="card why"><h2 class="label">Why we asked this</h2>'
+        f'<p>{prefix}{title}</p>'
+        f'<p class="meta">{_ESC(note)}</p></div>'
+    )
 
 
 def story_html(card: dict, siblings: list[dict] | None = None) -> str:
@@ -1106,7 +1455,6 @@ def story_html(card: dict, siblings: list[dict] | None = None) -> str:
         meta.append(f'Updated <time datetime="{rev}">{_ESC(_short_date(rev))}</time>')
     if data_date:
         meta.append(f'<b>Data as of {_ESC(_headline_date(str(vals.get("date"))))}</b>')
-    meta.append('<a href="/masthead">Automated data desk</a>')
     story_meta = '<span class="sep">·</span>'.join(
         f'<span>{m}</span>' for m in meta)
     body = f"""<article class="wrap col story">
@@ -1115,19 +1463,22 @@ def story_html(card: dict, siblings: list[dict] | None = None) -> str:
 <div class="kicker">{kicker}</div>
 <h1 class="storyh1">{_ESC(finding)}</h1>
 <p class="storyq">{q}</p>
+<p class="byline">By the CT Signal desk, which is automated. <a href="/about">How this works.</a></p>
 <p class="storymeta">{story_meta}</p>
 </header>
-<p class="storylede">{a}</p>
-{_place_line(card)}
-<div class="card"><h2 class="label">The data</h2>{chart}{chart2}</div>
+{_opening_html(card, siblings)}
+{_why_we_asked_html(card)}
+<div class="card"><h2 class="label">The evidence</h2>{chart}{chart2}</div>
 {_lowest_mill_rates_html(card)}
+{_household_html(card, siblings)}
 {_context_html(card)}
+{_watch_html(card)}
 {_caveat_html(card)}
+{_method_html(card)}
 {_vote_widget(card)}
 {_siblings_html(card, siblings)}
 {_related_html(card, siblings)}
 <details class="sources"><summary>Sources, data and downloads</summary>
-{_trigger_html(card)}
 {_provenance_html(card)}
 {_freshness_html(card)}
 {_data_table_html(card)}
@@ -1141,17 +1492,19 @@ the underlying data refreshes.</p>
 <p class="meta">Found an error? Corrections are public, annotated, and diffable —
 see <a href="/corrections">the corrections policy</a>.</p>
 </article>"""
+    story_desc = (finding if card.get("indicator") == "mill_rates"
+                  else card["answer_text"][:200])
     return theme.page(
         title=f"{finding} · CT Signal",
-        desc=card["answer_text"][:200],
+        desc=story_desc,
         path=f"/story/{card['id']}",
         body=body, compact=False, og_type="article", og_title=finding,
-        og_desc=card["answer_text"][:200], published=card["generated_at"],
+        og_desc=story_desc, published=card["generated_at"],
         image=og,
         json_ld=theme.graph_json_ld(
             theme.article_json_ld(
                 card_id=card["id"], headline=finding,
-                description=card["answer_text"][:200],
+                description=story_desc,
                 published=card["generated_at"], section=card["topic"],
                 image=og,
                 modified=card.get("revalidated_at")),
@@ -1324,7 +1677,7 @@ from its committed JSON.</p>
          "url": url,
          "name": label,
          "description": (f"{card.get('question', '')} Latest finding: "
-                         f"{card.get('answer_text', '')}")[:300],
+                         f"{_finding(card)}")[:300],
          "isPartOf": {"@type": "WebSite", "@id": f"{config.SITE_URL}/#website"},
          "about": {"@type": "Thing", "name": label},
          "inLanguage": "en-US"},
@@ -1336,7 +1689,7 @@ from its committed JSON.</p>
     return theme.page(
         title=f"{label} · indicator file · CT Signal",
         desc=(f"{card.get('question', '')} Latest finding: "
-              f"{card.get('answer_text', '')}")[:200],
+              f"{_finding(card)}")[:200],
         path=_indicator_path(card), body=body, compact=True,
         og_title=f"{label} — CT Signal", image=_story_og(card),
         json_ld=ld)
@@ -1730,8 +2083,12 @@ def write_all(cards: list[dict]) -> None:
         # of every card a durable, diffable artifact.
         stamp = str(card.get("answer_values", {}).get("date")
                     or card["generated_at"][:10]).replace(":", "-")
-        (arch / f"{card['id']}-{stamp}.json").write_text(
-            json.dumps(card, indent=2, sort_keys=True, default=str))
+        arch_path = arch / f"{card['id']}-{stamp}.json"
+        # The archive is the audit trail: the first print of a vintage stays.
+        # A presentation-only rebuild must not overwrite the original JSON.
+        if not arch_path.exists():
+            arch_path.write_text(
+                json.dumps(card, indent=2, sort_keys=True, default=str))
         story = config.STORY_DIR / card["id"]
         story.mkdir(parents=True, exist_ok=True)
         util.atomic_write_text(story / "index.html", story_html(card, cards))
@@ -2129,13 +2486,20 @@ def _tax_estimator_html(town: str, rate: float, state_rate: float | None,
         '</div>'
     ) if mv_rate is not None else ""
     mv_js = f"{mv_rate:.6f}" if mv_rate is not None else "0"
+    if abs(assess_ratio - 0.70) > 1e-9:
+        ratio_label = (f"{town}\u2019s residential {assess_ratio * 100:.2f}% "
+                       f"assessment ratio")
+    else:
+        ratio_label = (f"Connecticut\u2019s statutory "
+                       f"{assess_ratio * 100:.0f}% assessment ratio")
+    ratio_js = json.dumps(ratio_label)
     return f"""<div class="taxcalc" id="tax-estimator" aria-label="Property and car tax estimator for {_ESC(town)}">
 <div class="taxcalc-head">
 <div class="taxcalc-k">Interactive calculator · FY{_ESC(fy)} rates</div>
 {tabs_html}
 </div>
 <h3 id="tc-title">Estimate a home property tax bill in {_ESC(town)}</h3>
-<p class="taxcalc-sub" id="tc-sub">Enter a home\u2019s market value to calculate estimated municipal tax using {_ESC(town)}\u2019s FY{_ESC(fy)} mill rate ({rate:.2f} mills) and Connecticut\u2019s statutory {assess_ratio * 100:.0f}% assessment ratio.</p>
+<p class="taxcalc-sub" id="tc-sub">Enter a home\u2019s market value to calculate estimated municipal tax using {_ESC(town)}\u2019s FY{_ESC(fy)} mill rate ({rate:.2f} mills) and {_ESC(ratio_label)}.</p>
 <div class="taxcalc-in">
 <label class="sr-only" for="tc-val" id="tc-lab">Home market value in dollars</label>
 <div class="taxcalc-field"><span>$</span><input id="tc-val" type="number" min="1000" step="10000" value="{default_val}" inputmode="numeric"></div>
@@ -2154,7 +2518,7 @@ def _tax_estimator_html(town: str, rate: float, state_rate: float | None,
 </div>
 <script>(function(){{
   var inp=document.getElementById("tc-val"); if(!inp)return;
-  var homeRate={rate:.6f}, mvRate={mv_js}, stRate={state_rate if state_rate else 0:.6f},
+  var homeRate={rate:.6f}, mvRate={mv_js}, ratioLabel={ratio_js}, stRate={state_rate if state_rate else 0:.6f},
       ratio={assess_ratio:.4f}, mvCap=32.46, town={json.dumps(town)}, fy={json.dumps(fy)},
       defHome={default_val}, mode="home";
   var elYr=document.getElementById("tc-yr"), elMo=document.getElementById("tc-mo"),
@@ -2187,7 +2551,7 @@ def _tax_estimator_html(town: str, rate: float, state_rate: float | None,
       elChips.innerHTML='<button type="button" data-v="15000">$15k</button><button type="button" data-v="25000">$25k</button><button type="button" data-v="40000">$40k</button><button type="button" data-v="60000">$60k</button>';
     }}else{{
       elTitle.textContent="Estimate a home property tax bill in "+town;
-      elSub.textContent="Enter a home\u2019s market value to calculate estimated municipal tax using "+town+"\u2019s FY"+fy+" mill rate ("+homeRate.toFixed(2)+" mills) and Connecticut\u2019s statutory 70% assessment ratio.";
+      elSub.textContent="Enter a home\u2019s market value to calculate estimated municipal tax using "+town+"\u2019s FY"+fy+" mill rate ("+homeRate.toFixed(2)+" mills) and "+ratioLabel+".";
       elDfk.textContent="Vs. statewide rate";
       elCt.textContent=stRate>0?"Weighted CT avg: "+stRate.toFixed(2)+" mills":"\u2014";
       elStat.textContent="Per CGS \u00a712-64";

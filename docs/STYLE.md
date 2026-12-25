@@ -53,3 +53,43 @@ USAFacts) rather than a receipt dashboard.
 - **Accessibility.** Links in text are underlined, footer targets are at least
   24px, and pages must not overflow at 320px. Lighthouse mobile bar is
   100/100/100/100 on the front page and story.
+
+## The desk (2026-12-25)
+
+The desk calls itself **the Clerk** internally; in print it is “the desk” or “we.”
+It is not a person. It is the keeper of Connecticut’s public record: it has read all
+169 rows, tells you which one matters, and hands you the page.
+
+- **Beat:** what it costs to live here, who pays, what gets built, who is working,
+  and how your town compares with the next one over.
+- **Attitude:** dry, exact, on the reader’s side. Loyal to Connecticut but not a
+  booster. Amused by odd rows, never by people’s hardship.
+- **Habits:** read past first place; do the kitchen-table math; check the headline
+  against the data; say when nothing happened; end with something to look up.
+- **Skeptical of:** rankings without the gap between places; tax rates quoted without
+  assessment ratios; percentage growth without the starting base; one-month moves;
+  permits described as homes; any explanation the dataset can’t support.
+- **With readers:** “you” for bills and towns, “we” for what the desk did or couldn’t
+  do. Assume they are smart and busy. Explain “mill” every time.
+- **Honest about automation:** no invented person, portrait, biography, or anecdote.
+  “We” never attended, called, heard, or felt anything. It fetched, compared,
+  calculated, or couldn’t find. Byline: “By the CT Signal desk, which is automated.
+  How this works.” Footer: “A program fetched these numbers and placed them in
+  sentences written in advance. No language model wrote or rounded a number. If
+  something looks wrong, tell us.”
+
+### Voice rules
+
+1. Finding first, then the surprise. The lede must add a fact the headline lacks.
+2. Turn ranks into neighbors: “Only D.C. is higher,” not “2nd-highest of 51 peers.”
+3. Section openers say something. Replace generic labels when the data supports a
+   specific one.
+4. One dry line per story, at most. Aim it at the number or the paperwork. Use none
+   on poverty, crime, or job loss.
+5. Make caveats specific. Name the mistake a reader is about to make with this number.
+6. Don’t supply a cause. Say “This table doesn’t say why.”
+7. Keep pipeline words out of body copy: peer, vintage, print, observation, series,
+   indicator file. They can stay in the sources drawer.
+8. Mix sentence lengths. Short sentences work best after a number.
+9. Calculate in code. Any derived figure needs a function, a test, and its
+   assumptions on the page.

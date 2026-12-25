@@ -262,7 +262,7 @@ class TestIndicatorFiles(unittest.TestCase):
         card = next(c for c in self.cards if c["indicator"] == "median_rent")
         text = re.sub(r"<[^>]+>", "", newsroom._what_changed_paragraph(card))
         self.assertIn("up $129 from $1,550 (2024)", text)
-        self.assertIn("The latest observation (2025)", text)
+        self.assertIn("The current print is $1,679 (2025)", text)
 
     def test_value_text_does_not_repeat_currency_or_index_units(self):
         self.assertEqual(newsroom._value_text({"unit": "USD"}, 1679), "$1,679")
@@ -287,7 +287,8 @@ class TestIndicatorFiles(unittest.TestCase):
         card = next(c for c in self.cards if c["indicator"] == "median_rent")
         page = newsroom.story_html(card, [card])
         self.assertIn('href="/indicator/median_rent"', page)
-        self.assertIn("What changed", page)
+        self.assertIn("Connecticut&#x27;s median rent rose $129 in a year",
+                      page)
         self.assertIn("Why it matters", page)
         self.assertIn("See all 52 peer rows behind the chart", page)
 
@@ -360,7 +361,7 @@ class TestIndicatorFiles(unittest.TestCase):
         for card in self.cards:
             self.assertIn(f'href="/indicator/{card["indicator"]}"', body)
         self.assertIn('href="/topic/economy"', body)
-        self.assertIn('href="/indicators">Indicator files</a>', body)
+        self.assertIn('href="/indicators">Statewide numbers</a>', body)
 
 
 class TestLeadFreshness(unittest.TestCase):

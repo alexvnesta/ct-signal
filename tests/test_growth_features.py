@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from ctsignal import cards, config, questions, theme  # noqa: E402
+from ctsignal import cards, config, publish, questions, theme  # noqa: E402
 from ctsignal.sources import socrata  # noqa: E402
 import make_story_covers  # noqa: E402
 import select_bsky_posts  # noqa: E402
@@ -281,6 +281,22 @@ class TestEditorialCleanups(unittest.TestCase):
         self.assertTrue(questions.trigger_worthy({
             "stream": "national",
             "title": "U.S. inflation report highlights strain of rising food, energy and housing costs",
+        }))
+
+    def test_unemployment_lead_is_computed_from_rows(self):
+        data = json.loads((ROOT / "output" / "cards.json").read_text())["cards"]
+        card = next(c for c in data if c["indicator"] == "unemployment")
+        headline, dek = publish._unemployment_lead(card, data)
+        self.assertIn("1.1 points higher", headline)
+        self.assertIn("5.1%", dek)
+        self.assertIn("4.0%", dek)
+
+    def test_juneau_headline_is_blocked_for_llm_and_heuristics(self):
+        self.assertFalse(questions.trigger_worthy({
+            "id": "eedc3cff9a70",
+            "stream": "national",
+            "title": ("History vs. Housing: Juneau Shows How Hard Tackling "
+                      "Affordability Can Be"),
         }))
 
     def test_no_live_card_carries_off_topic_legacy_trigger(self):

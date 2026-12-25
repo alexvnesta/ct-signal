@@ -38,18 +38,42 @@ def main() -> None:
         "grand_list_growth": 5, "northeast_electricity": 6,
     }
 
+    week = dt.date.fromisoformat(
+        max(c["generated_at"] for c in cards)[:10]).isocalendar()
+    issue = f"{week.year}-W{week.week:02d}"
+
+    # Do not lead two consecutive issues with the same story unless its data
+    # actually changed. The previous issue's meta records its lead; exclude
+    # the current issue so re-running this week does not alternate leads.
+    prev_lead = None
+    digest_dir = ROOT / "output" / "digest"
+    if digest_dir.exists():
+        prev_issues = sorted(p for p in digest_dir.glob("*.json")
+                             if p.stem != issue)
+        if prev_issues:
+            try:
+                prev_meta = json.loads(prev_issues[-1].read_text())
+                prev_lead = (prev_meta.get("stories") or [{}])[0].get("id")
+            except (OSError, ValueError):
+                prev_lead = None
+    candidates = [c for c in cards if c["id"] != prev_lead] or cards
+
+    def _fresh(c):
+        ts = max(c.get("revalidated_at") or "", c.get("generated_at") or "")
+        try:
+            return dt.datetime.fromisoformat(ts).timestamp()
+        except ValueError:
+            return 0.0
+
     def _rank_key(c):
         src = str((c.get("headline") or {}).get("source", "")).lower()
         is_demo = "fixture" in src
         is_ct = (c.get("stream") in ("local", "stackup")
                  or c.get("indicator") in ("weather_anomaly", "ct_unemployment", "northeast_electricity"))
         prio = _DIGEST_PRIORITY.get(str(c.get("indicator") or ""), 20)
-        return (1 if is_demo else 0, 0 if is_ct else 1, prio)
+        return (1 if is_demo else 0, 0 if is_ct else 1, -_fresh(c), prio)
 
-    cards = sorted(cards, key=_rank_key)
-    week = dt.date.fromisoformat(
-        max(c["generated_at"] for c in cards)[:10]).isocalendar()
-    issue = f"{week.year}-W{week.week:02d}"
+    cards = sorted(candidates, key=_rank_key)
     lead_card = cards[0]
     if lead_card.get("indicator") == "housing_permits" and lead_card.get("towns"):
         top = lead_card["towns"][0]

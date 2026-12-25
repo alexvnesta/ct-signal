@@ -7802,10 +7802,11 @@
       "answer_text": "Connecticut's unemployment rate is 5.1% (November 2026), the 2nd-highest of 51 peers.",
       "answer_values": {
         "date": "2026-11",
+        "n": 51,
         "rank": 2,
         "value": 5.1
       },
-      "cache": true,
+      "cache": false,
       "chart": {
         "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
         "autosize": {
@@ -7841,81 +7842,501 @@
             "strokeWidth": 0
           }
         },
-        "data": {
-          "values": [
-            {
-              "highlight": false,
-              "rank": 1,
-              "state": "District of Columbia",
-              "value": 5.2
-            },
-            {
-              "highlight": true,
-              "rank": 2,
-              "state": "Connecticut",
-              "value": 5.1
-            },
-            {
-              "highlight": false,
-              "rank": 3,
-              "state": "California",
-              "value": 5.0
-            },
-            {
-              "highlight": false,
-              "rank": 4,
-              "state": "Arizona",
-              "value": 4.9
-            },
-            {
-              "highlight": false,
-              "rank": 5,
-              "state": "Michigan",
-              "value": 4.9
-            },
-            {
-              "highlight": false,
-              "rank": 6,
-              "state": "Minnesota",
-              "value": 4.7
-            },
-            {
-              "highlight": false,
-              "rank": 7,
-              "state": "New Mexico",
-              "value": 4.7
-            },
-            {
-              "highlight": false,
-              "rank": 8,
-              "state": "Oregon",
-              "value": 4.7
-            },
-            {
-              "highlight": false,
-              "rank": 9,
-              "state": "Delaware",
-              "value": 4.6
-            },
-            {
-              "highlight": false,
-              "rank": 10,
-              "state": "Nevada",
-              "value": 4.6
-            }
-          ]
-        },
-        "height": 250,
+        "height": 200,
         "layer": [
           {
+            "data": {
+              "values": [
+                {
+                  "date": "2022-11",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2022-12",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2023-01",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "2023-02",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2023-03",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2023-04",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-05",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-06",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-07",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-08",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-09",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2023-10",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2023-11",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2023-12",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-01",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-02",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-03",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-04",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-05",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-06",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-07",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-08",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-09",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "2024-10",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "2024-11",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2024-12",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2025-01",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2025-02",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2025-03",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2025-04",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2025-05",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2025-06",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2025-07",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2025-08",
+                  "series": "Connecticut",
+                  "value": 4.1
+                },
+                {
+                  "date": "2025-09",
+                  "series": "Connecticut",
+                  "value": 4.2
+                },
+                {
+                  "date": "2025-11",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2025-12",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2026-01",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2026-02",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2026-03",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2026-04",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2026-05",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-06",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "2026-07",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "2026-08",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-09",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-10",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-11",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2022-11",
+                  "series": "United States",
+                  "value": 3.6
+                },
+                {
+                  "date": "2022-12",
+                  "series": "United States",
+                  "value": 3.5
+                },
+                {
+                  "date": "2023-01",
+                  "series": "United States",
+                  "value": 3.5
+                },
+                {
+                  "date": "2023-02",
+                  "series": "United States",
+                  "value": 3.6
+                },
+                {
+                  "date": "2023-03",
+                  "series": "United States",
+                  "value": 3.5
+                },
+                {
+                  "date": "2023-04",
+                  "series": "United States",
+                  "value": 3.4
+                },
+                {
+                  "date": "2023-05",
+                  "series": "United States",
+                  "value": 3.6
+                },
+                {
+                  "date": "2023-06",
+                  "series": "United States",
+                  "value": 3.6
+                },
+                {
+                  "date": "2023-07",
+                  "series": "United States",
+                  "value": 3.5
+                },
+                {
+                  "date": "2023-08",
+                  "series": "United States",
+                  "value": 3.7
+                },
+                {
+                  "date": "2023-09",
+                  "series": "United States",
+                  "value": 3.7
+                },
+                {
+                  "date": "2023-10",
+                  "series": "United States",
+                  "value": 3.9
+                },
+                {
+                  "date": "2023-11",
+                  "series": "United States",
+                  "value": 3.7
+                },
+                {
+                  "date": "2023-12",
+                  "series": "United States",
+                  "value": 3.8
+                },
+                {
+                  "date": "2024-01",
+                  "series": "United States",
+                  "value": 3.7
+                },
+                {
+                  "date": "2024-02",
+                  "series": "United States",
+                  "value": 3.9
+                },
+                {
+                  "date": "2024-03",
+                  "series": "United States",
+                  "value": 3.9
+                },
+                {
+                  "date": "2024-04",
+                  "series": "United States",
+                  "value": 3.9
+                },
+                {
+                  "date": "2024-05",
+                  "series": "United States",
+                  "value": 3.9
+                },
+                {
+                  "date": "2024-06",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2024-07",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2024-08",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2024-09",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2024-10",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2024-11",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2024-12",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2025-01",
+                  "series": "United States",
+                  "value": 4.0
+                },
+                {
+                  "date": "2025-02",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2025-03",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2025-04",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2025-05",
+                  "series": "United States",
+                  "value": 4.3
+                },
+                {
+                  "date": "2025-06",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2025-07",
+                  "series": "United States",
+                  "value": 4.3
+                },
+                {
+                  "date": "2025-08",
+                  "series": "United States",
+                  "value": 4.3
+                },
+                {
+                  "date": "2025-09",
+                  "series": "United States",
+                  "value": 4.4
+                },
+                {
+                  "date": "2025-11",
+                  "series": "United States",
+                  "value": 4.5
+                },
+                {
+                  "date": "2025-12",
+                  "series": "United States",
+                  "value": 4.4
+                },
+                {
+                  "date": "2026-01",
+                  "series": "United States",
+                  "value": 4.3
+                },
+                {
+                  "date": "2026-02",
+                  "series": "United States",
+                  "value": 4.4
+                },
+                {
+                  "date": "2026-03",
+                  "series": "United States",
+                  "value": 4.3
+                },
+                {
+                  "date": "2026-04",
+                  "series": "United States",
+                  "value": 4.3
+                },
+                {
+                  "date": "2026-05",
+                  "series": "United States",
+                  "value": 4.3
+                },
+                {
+                  "date": "2026-06",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2026-07",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2026-08",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2026-09",
+                  "series": "United States",
+                  "value": 4.2
+                },
+                {
+                  "date": "2026-10",
+                  "series": "United States",
+                  "value": 4.1
+                },
+                {
+                  "date": "2026-11",
+                  "series": "United States",
+                  "value": 4.0
+                }
+              ]
+            },
             "encoding": {
               "color": {
-                "field": "highlight",
+                "field": "series",
                 "legend": null,
                 "scale": {
                   "domain": [
-                    true,
-                    false
+                    "Connecticut",
+                    "United States"
                   ],
                   "range": [
                     "#d9772b",
@@ -7926,546 +8347,112 @@
               },
               "tooltip": [
                 {
-                  "field": "state",
-                  "title": "Peer",
+                  "field": "series",
                   "type": "nominal"
                 },
                 {
-                  "field": "value",
-                  "title": "Unemployment rate, top 10 states",
-                  "type": "quantitative"
+                  "field": "date",
+                  "format": "%Y-%m",
+                  "title": "Month",
+                  "type": "temporal"
                 },
                 {
-                  "field": "rank",
-                  "title": "Rank",
+                  "field": "value",
+                  "format": ".1f",
                   "type": "quantitative"
                 }
               ],
               "x": {
                 "axis": {
-                  "format": ".1f",
-                  "grid": false
+                  "domainColor": "#c9c3b6",
+                  "format": "%Y",
+                  "grid": false,
+                  "tickCount": 6
                 },
-                "field": "value",
-                "scale": {
-                  "domain": [
-                    0,
-                    6.136
-                  ],
-                  "nice": true
-                },
-                "title": "percent",
-                "type": "quantitative"
+                "field": "date",
+                "title": null,
+                "type": "temporal"
               },
               "y": {
-                "field": "state",
-                "sort": [
-                  "District of Columbia",
-                  "Connecticut",
-                  "California",
-                  "Arizona",
-                  "Michigan",
-                  "Minnesota",
-                  "New Mexico",
-                  "Oregon",
-                  "Delaware",
-                  "Nevada"
-                ],
+                "axis": {
+                  "format": ".1f"
+                },
+                "field": "value",
                 "title": null,
-                "type": "nominal"
+                "type": "quantitative"
               }
             },
             "mark": {
-              "cornerRadiusEnd": 2,
-              "tooltip": false,
-              "type": "bar"
+              "point": true,
+              "type": "line"
             }
           },
           {
+            "data": {
+              "values": [
+                {
+                  "date": "2026-11",
+                  "series": "Connecticut",
+                  "short": "CT",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-11",
+                  "series": "United States",
+                  "short": "US",
+                  "value": 4.0
+                }
+              ]
+            },
             "encoding": {
               "color": {
-                "field": "highlight",
+                "field": "series",
                 "legend": null,
                 "scale": {
                   "domain": [
-                    true,
-                    false
+                    "Connecticut",
+                    "United States"
                   ],
                   "range": [
-                    "#1c2733",
-                    "#4c5a68"
+                    "#d9772b",
+                    "#b9b3a6"
                   ]
                 },
                 "type": "nominal"
               },
               "text": {
-                "field": "value",
-                "format": ".1f",
-                "type": "quantitative"
+                "field": "short",
+                "type": "nominal"
               },
               "x": {
-                "field": "value",
-                "type": "quantitative"
+                "field": "date",
+                "type": "temporal"
               },
               "y": {
-                "field": "state",
-                "sort": [
-                  "District of Columbia",
-                  "Connecticut",
-                  "California",
-                  "Arizona",
-                  "Michigan",
-                  "Minnesota",
-                  "New Mexico",
-                  "Oregon",
-                  "Delaware",
-                  "Nevada"
-                ],
-                "title": null,
-                "type": "nominal"
+                "field": "value",
+                "type": "quantitative"
               }
             },
             "mark": {
               "align": "left",
-              "baseline": "middle",
-              "dx": 5,
-              "fontSize": 11,
-              "fontWeight": 600,
+              "dx": 8,
+              "dy": -8,
+              "fontSize": 12,
+              "fontWeight": 700,
               "type": "text"
             }
           }
         ],
+        "padding": {
+          "right": 64
+        },
         "title": {
-          "subtitle": "Connecticut highlighted",
-          "text": "Unemployment rate, top 10 states"
+          "text": "Unemployment rate, Connecticut vs. U.S. (percent)"
         },
         "width": "container"
       },
-      "chart2": {
-        "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-        "background": "transparent",
-        "config": {
-          "axis": {
-            "domainColor": "#b8b2a6",
-            "gridColor": "#e4dfd3",
-            "labelColor": "#4c5a68",
-            "labelFontSize": 12,
-            "tickColor": "#b8b2a6",
-            "titleColor": "#4c5a68",
-            "titleFontSize": 12
-          },
-          "legend": {
-            "labelColor": "#4c5a68",
-            "labelFontSize": 12,
-            "symbolStrokeWidth": 0,
-            "titleColor": "#4c5a68",
-            "titleFontSize": 12
-          },
-          "title": {
-            "color": "#1c2733",
-            "fontSize": 14,
-            "subtitleColor": "#66717e",
-            "subtitleFontSize": 12
-          },
-          "view": {
-            "continuousHeight": 300,
-            "continuousWidth": 300,
-            "strokeWidth": 0
-          }
-        },
-        "data": {
-          "format": {
-            "feature": "states",
-            "type": "topojson"
-          },
-          "url": "us.json"
-        },
-        "height": 280,
-        "layer": [
-          {
-            "encoding": {
-              "color": {
-                "field": "value",
-                "legend": {
-                  "direction": "horizontal",
-                  "gradientLength": 180,
-                  "orient": "bottom"
-                },
-                "title": "Unemployment rate, Connecticut vs. U.S. (percent)",
-                "type": "quantitative"
-              },
-              "tooltip": [
-                {
-                  "field": "properties.name",
-                  "title": "Peer",
-                  "type": "nominal"
-                },
-                {
-                  "field": "value",
-                  "title": "Unemployment rate, Connecticut vs. U.S.",
-                  "type": "quantitative"
-                },
-                {
-                  "field": "rank",
-                  "title": "Rank",
-                  "type": "quantitative"
-                }
-              ]
-            },
-            "mark": {
-              "stroke": "#b8b2a6",
-              "strokeWidth": 0.4,
-              "type": "geoshape"
-            },
-            "transform": [
-              {
-                "from": {
-                  "data": {
-                    "values": [
-                      {
-                        "highlight": false,
-                        "rank": 1,
-                        "state": "District of Columbia",
-                        "value": 5.2
-                      },
-                      {
-                        "highlight": true,
-                        "rank": 2,
-                        "state": "Connecticut",
-                        "value": 5.1
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 3,
-                        "state": "California",
-                        "value": 5.0
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 4,
-                        "state": "Arizona",
-                        "value": 4.9
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 5,
-                        "state": "Michigan",
-                        "value": 4.9
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 6,
-                        "state": "Minnesota",
-                        "value": 4.7
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 7,
-                        "state": "New Mexico",
-                        "value": 4.7
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 8,
-                        "state": "Oregon",
-                        "value": 4.7
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 9,
-                        "state": "Delaware",
-                        "value": 4.6
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 10,
-                        "state": "Nevada",
-                        "value": 4.6
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 11,
-                        "state": "Washington",
-                        "value": 4.6
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 12,
-                        "state": "Colorado",
-                        "value": 4.4
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 13,
-                        "state": "Alaska",
-                        "value": 4.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 14,
-                        "state": "Illinois",
-                        "value": 4.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 15,
-                        "state": "Kentucky",
-                        "value": 4.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 16,
-                        "state": "Texas",
-                        "value": 4.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 17,
-                        "state": "Florida",
-                        "value": 4.1
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 18,
-                        "state": "Massachusetts",
-                        "value": 4.1
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 19,
-                        "state": "New Jersey",
-                        "value": 4.1
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 20,
-                        "state": "New York",
-                        "value": 4.1
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 21,
-                        "state": "Oklahoma",
-                        "value": 4.0
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 22,
-                        "state": "Kansas",
-                        "value": 3.9
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 23,
-                        "state": "South Carolina",
-                        "value": 3.9
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 24,
-                        "state": "West Virginia",
-                        "value": 3.9
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 25,
-                        "state": "Arkansas",
-                        "value": 3.8
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 26,
-                        "state": "Louisiana",
-                        "value": 3.8
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 27,
-                        "state": "Idaho",
-                        "value": 3.7
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 28,
-                        "state": "Maryland",
-                        "value": 3.7
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 29,
-                        "state": "Alabama",
-                        "value": 3.6
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 30,
-                        "state": "Missouri",
-                        "value": 3.6
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 31,
-                        "state": "Virginia",
-                        "value": 3.6
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 32,
-                        "state": "Indiana",
-                        "value": 3.5
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 33,
-                        "state": "Mississippi",
-                        "value": 3.5
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 34,
-                        "state": "Tennessee",
-                        "value": 3.5
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 35,
-                        "state": "Georgia",
-                        "value": 3.4
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 36,
-                        "state": "North Carolina",
-                        "value": 3.4
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 37,
-                        "state": "Ohio",
-                        "value": 3.4
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 38,
-                        "state": "Pennsylvania",
-                        "value": 3.4
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 39,
-                        "state": "Rhode Island",
-                        "value": 3.4
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 40,
-                        "state": "Utah",
-                        "value": 3.4
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 41,
-                        "state": "Iowa",
-                        "value": 3.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 42,
-                        "state": "Maine",
-                        "value": 3.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 43,
-                        "state": "Wisconsin",
-                        "value": 3.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 44,
-                        "state": "Wyoming",
-                        "value": 3.2
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 45,
-                        "state": "Montana",
-                        "value": 3.0
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 46,
-                        "state": "Nebraska",
-                        "value": 2.8
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 47,
-                        "state": "Hawaii",
-                        "value": 2.7
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 48,
-                        "state": "Vermont",
-                        "value": 2.6
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 49,
-                        "state": "New Hampshire",
-                        "value": 2.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 50,
-                        "state": "North Dakota",
-                        "value": 2.3
-                      },
-                      {
-                        "highlight": false,
-                        "rank": 51,
-                        "state": "South Dakota",
-                        "value": 2.0
-                      }
-                    ]
-                  },
-                  "fields": [
-                    "value",
-                    "rank"
-                  ],
-                  "key": "state"
-                },
-                "lookup": "properties.name"
-              }
-            ]
-          },
-          {
-            "mark": {
-              "fill": null,
-              "stroke": "#d9772b",
-              "strokeWidth": 2,
-              "type": "geoshape"
-            },
-            "transform": [
-              {
-                "filter": {
-                  "equal": "Connecticut",
-                  "field": "properties.name"
-                }
-              }
-            ]
-          }
-        ],
-        "projection": {
-          "type": "albersUsa"
-        },
-        "title": {
-          "text": "Unemployment rate, Connecticut vs. U.S."
-        },
-        "width": 460
-      },
-      "chart_kind": "rank_strip",
+      "chart2": null,
+      "chart_kind": "trend",
       "citations": [
         "https://fred.stlouisfed.org/series/CTUR"
       ],
@@ -8483,7 +8470,6 @@
       "indicator": "unemployment",
       "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-11); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
       "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-      "revalidated_at": "2026-12-25T14:46:33+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -14404,13 +14390,12 @@
       ],
       "generated_at": "2026-12-11T03:56:04+00:00",
       "headline": {
-        "id": "c28e0541dfb9",
-        "published": "Thu, 10 Dec 2026 17:00:00 +0000",
-        "published_sort": 1796922000,
-        "source": "CT Mirror",
-        "stream": "ct",
-        "title": "CT GOP reflects on election losses in postmortem assessment",
-        "url": "https://ctmirror.org/2026/12/10/ct-gop-reflects-on-election-losses-in-postmortem-assessment/"
+        "id": "seed-2026-10-01-equalized_grand_list",
+        "published": "2026-10-01",
+        "published_sort": 0,
+        "source": "CT Signal",
+        "title": "Connecticut town assessments, 2025",
+        "url": "https://ctsignal.org/indicator/equalized_grand_list"
       },
       "id": "e7de2c32ffea",
       "indicator": "equalized_grand_list",
@@ -15777,12 +15762,16 @@
       "answer_text": "Connecticut's median household income is $100,056 (2025), the 9th-highest of 52 peers.",
       "answer_values": {
         "date": "2025",
+        "n": 52,
         "rank": 9,
         "value": 100056.0
       },
       "cache": false,
       "chart": {
         "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "autosize": {
+          "contains": "padding"
+        },
         "background": "transparent",
         "config": {
           "axis": {
@@ -15874,378 +15863,142 @@
               "rank": 10,
               "state": "Colorado",
               "value": 99729.0
-            },
-            {
-              "highlight": false,
-              "rank": 11,
-              "state": "Virginia",
-              "value": 99322.0
-            },
-            {
-              "highlight": false,
-              "rank": 12,
-              "state": "Utah",
-              "value": 99311.0
-            },
-            {
-              "highlight": false,
-              "rank": 13,
-              "state": "Alaska",
-              "value": 95220.0
-            },
-            {
-              "highlight": false,
-              "rank": 14,
-              "state": "Delaware",
-              "value": 92520.0
-            },
-            {
-              "highlight": false,
-              "rank": 15,
-              "state": "Minnesota",
-              "value": 92297.0
-            },
-            {
-              "highlight": false,
-              "rank": 16,
-              "state": "Rhode Island",
-              "value": 91039.0
-            },
-            {
-              "highlight": false,
-              "rank": 17,
-              "state": "New York",
-              "value": 89210.0
-            },
-            {
-              "highlight": false,
-              "rank": 18,
-              "state": "Oregon",
-              "value": 86953.0
-            },
-            {
-              "highlight": false,
-              "rank": 19,
-              "state": "Illinois",
-              "value": 86676.0
-            },
-            {
-              "highlight": false,
-              "rank": 20,
-              "state": "Vermont",
-              "value": 86018.0
-            },
-            {
-              "highlight": false,
-              "rank": 21,
-              "state": "Nevada",
-              "value": 85198.0
-            },
-            {
-              "highlight": false,
-              "rank": 22,
-              "state": "Idaho",
-              "value": 84234.0
-            },
-            {
-              "highlight": false,
-              "rank": 23,
-              "state": "Arizona",
-              "value": 82940.0
-            },
-            {
-              "highlight": false,
-              "rank": 24,
-              "state": "Texas",
-              "value": 82625.0
-            },
-            {
-              "highlight": false,
-              "rank": 25,
-              "state": "Georgia",
-              "value": 81847.0
-            },
-            {
-              "highlight": false,
-              "rank": 26,
-              "state": "Maine",
-              "value": 81760.0
-            },
-            {
-              "highlight": false,
-              "rank": 27,
-              "state": "Nebraska",
-              "value": 81614.0
-            },
-            {
-              "highlight": false,
-              "rank": 28,
-              "state": "North Dakota",
-              "value": 81545.0
-            },
-            {
-              "highlight": false,
-              "rank": 29,
-              "state": "Pennsylvania",
-              "value": 81473.0
-            },
-            {
-              "highlight": false,
-              "rank": 30,
-              "state": "Wyoming",
-              "value": 80894.0
-            },
-            {
-              "highlight": false,
-              "rank": 31,
-              "state": "Florida",
-              "value": 80846.0
-            },
-            {
-              "highlight": false,
-              "rank": 32,
-              "state": "South Dakota",
-              "value": 80506.0
-            },
-            {
-              "highlight": false,
-              "rank": 33,
-              "state": "Wisconsin",
-              "value": 80213.0
-            },
-            {
-              "highlight": false,
-              "rank": 34,
-              "state": "Kansas",
-              "value": 77824.0
-            },
-            {
-              "highlight": false,
-              "rank": 35,
-              "state": "North Carolina",
-              "value": 77638.0
-            },
-            {
-              "highlight": false,
-              "rank": 36,
-              "state": "Montana",
-              "value": 77099.0
-            },
-            {
-              "highlight": false,
-              "rank": 37,
-              "state": "Iowa",
-              "value": 76483.0
-            },
-            {
-              "highlight": false,
-              "rank": 38,
-              "state": "Tennessee",
-              "value": 75875.0
-            },
-            {
-              "highlight": false,
-              "rank": 39,
-              "state": "Michigan",
-              "value": 75832.0
-            },
-            {
-              "highlight": false,
-              "rank": 40,
-              "state": "Missouri",
-              "value": 75485.0
-            },
-            {
-              "highlight": false,
-              "rank": 41,
-              "state": "Ohio",
-              "value": 74804.0
-            },
-            {
-              "highlight": false,
-              "rank": 42,
-              "state": "Indiana",
-              "value": 74516.0
-            },
-            {
-              "highlight": false,
-              "rank": 43,
-              "state": "South Carolina",
-              "value": 73672.0
-            },
-            {
-              "highlight": false,
-              "rank": 44,
-              "state": "New Mexico",
-              "value": 70342.0
-            },
-            {
-              "highlight": false,
-              "rank": 45,
-              "state": "Oklahoma",
-              "value": 68441.0
-            },
-            {
-              "highlight": false,
-              "rank": 46,
-              "state": "Alabama",
-              "value": 67663.0
-            },
-            {
-              "highlight": false,
-              "rank": 47,
-              "state": "Kentucky",
-              "value": 66447.0
-            },
-            {
-              "highlight": false,
-              "rank": 48,
-              "state": "Arkansas",
-              "value": 65588.0
-            },
-            {
-              "highlight": false,
-              "rank": 49,
-              "state": "Louisiana",
-              "value": 65139.0
-            },
-            {
-              "highlight": false,
-              "rank": 50,
-              "state": "West Virginia",
-              "value": 61340.0
-            },
-            {
-              "highlight": false,
-              "rank": 51,
-              "state": "Mississippi",
-              "value": 59346.0
-            },
-            {
-              "highlight": false,
-              "rank": 52,
-              "state": "Puerto Rico",
-              "value": 29272.0
             }
           ]
         },
-        "encoding": {
-          "color": {
-            "field": "highlight",
-            "legend": null,
-            "scale": {
-              "domain": [
-                true,
-                false
+        "height": 250,
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#d9772b",
+                    "#b9b3a6"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "Peer",
+                  "type": "nominal"
+                },
+                {
+                  "field": "value",
+                  "title": "Median household income, top 10 states",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "rank",
+                  "title": "Rank",
+                  "type": "quantitative"
+                }
               ],
-              "range": [
-                "#d9772b",
-                "#b9b3a6"
-              ]
+              "x": {
+                "axis": {
+                  "format": "$,.0f",
+                  "grid": false
+                },
+                "field": "value",
+                "scale": {
+                  "domain": [
+                    0,
+                    129215.9
+                  ],
+                  "nice": true
+                },
+                "title": "USD",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "District of Columbia",
+                  "New Jersey",
+                  "Maryland",
+                  "New Hampshire",
+                  "Massachusetts",
+                  "Hawaii",
+                  "California",
+                  "Washington",
+                  "Connecticut",
+                  "Colorado"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
             },
-            "type": "nominal"
-          },
-          "tooltip": [
-            {
-              "field": "state",
-              "title": "Peer",
-              "type": "nominal"
-            },
-            {
-              "field": "value",
-              "title": "Median household income",
-              "type": "quantitative"
-            },
-            {
-              "field": "rank",
-              "title": "Rank",
-              "type": "quantitative"
+            "mark": {
+              "cornerRadiusEnd": 2,
+              "tooltip": false,
+              "type": "bar"
             }
-          ],
-          "x": {
-            "axis": {
-              "format": "$,.0f",
-              "grid": true
-            },
-            "field": "value",
-            "scale": {
-              "domain": [
-                0,
-                118265.4
-              ],
-              "nice": true
-            },
-            "title": "USD",
-            "type": "quantitative"
           },
-          "y": {
-            "field": "state",
-            "sort": [
-              "District of Columbia",
-              "New Jersey",
-              "Maryland",
-              "New Hampshire",
-              "Massachusetts",
-              "Hawaii",
-              "California",
-              "Washington",
-              "Connecticut",
-              "Colorado",
-              "Virginia",
-              "Utah",
-              "Alaska",
-              "Delaware",
-              "Minnesota",
-              "Rhode Island",
-              "New York",
-              "Oregon",
-              "Illinois",
-              "Vermont",
-              "Nevada",
-              "Idaho",
-              "Arizona",
-              "Texas",
-              "Georgia",
-              "Maine",
-              "Nebraska",
-              "North Dakota",
-              "Pennsylvania",
-              "Wyoming",
-              "Florida",
-              "South Dakota",
-              "Wisconsin",
-              "Kansas",
-              "North Carolina",
-              "Montana",
-              "Iowa",
-              "Tennessee",
-              "Michigan",
-              "Missouri",
-              "Ohio",
-              "Indiana",
-              "South Carolina",
-              "New Mexico",
-              "Oklahoma",
-              "Alabama",
-              "Kentucky",
-              "Arkansas",
-              "Louisiana",
-              "West Virginia",
-              "Mississippi",
-              "Puerto Rico"
-            ],
-            "title": null,
-            "type": "nominal"
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#1c2733",
+                    "#4c5a68"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "value",
+                "format": "$,.0f",
+                "type": "quantitative"
+              },
+              "x": {
+                "field": "value",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "District of Columbia",
+                  "New Jersey",
+                  "Maryland",
+                  "New Hampshire",
+                  "Massachusetts",
+                  "Hawaii",
+                  "California",
+                  "Washington",
+                  "Connecticut",
+                  "Colorado"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "align": "left",
+              "baseline": "middle",
+              "dx": 5,
+              "fontSize": 11,
+              "fontWeight": 600,
+              "type": "text"
+            }
           }
-        },
-        "height": 728,
-        "mark": {
-          "tooltip": false,
-          "type": "bar"
-        },
+        ],
         "title": {
           "subtitle": "Connecticut highlighted",
-          "text": "Median household income"
+          "text": "Median household income, top 10 peers"
         },
         "width": "container"
       },
@@ -16697,7 +16450,6 @@
       "indicator": "household_income",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B19013&for=state:*",
       "question": "What do Connecticut households earn compared with the rest of the country?",
-      "revalidated_at": "2026-12-25T14:46:33+00:00",
       "stream": "stackup",
       "topic": "economy"
     },
@@ -16907,7 +16659,7 @@
               },
               "text": {
                 "field": "value",
-                "format": ",.1f",
+                "format": ",.0f",
                 "type": "quantitative"
               },
               "x": {
@@ -17989,12 +17741,16 @@
       "answer_text": "Connecticut's median gross rent was $1,679 in 2025, the 15th-highest of 52 peers.",
       "answer_values": {
         "date": "2025",
+        "n": 52,
         "rank": 15,
         "value": 1679.0
       },
       "cache": false,
       "chart": {
         "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "autosize": {
+          "contains": "padding"
+        },
         "background": "transparent",
         "config": {
           "axis": {
@@ -18088,376 +17844,148 @@
               "value": 1742.0
             },
             {
-              "highlight": false,
-              "rank": 11,
-              "state": "Virginia",
-              "value": 1734.0
-            },
-            {
-              "highlight": false,
-              "rank": 12,
-              "state": "New York",
-              "value": 1704.0
-            },
-            {
-              "highlight": false,
-              "rank": 13,
-              "state": "Arizona",
-              "value": 1698.0
-            },
-            {
-              "highlight": false,
-              "rank": 14,
-              "state": "Nevada",
-              "value": 1692.0
-            },
-            {
               "highlight": true,
               "rank": 15,
               "state": "Connecticut",
               "value": 1679.0
-            },
-            {
-              "highlight": false,
-              "rank": 16,
-              "state": "Utah",
-              "value": 1646.0
-            },
-            {
-              "highlight": false,
-              "rank": 17,
-              "state": "Oregon",
-              "value": 1629.0
-            },
-            {
-              "highlight": false,
-              "rank": 18,
-              "state": "Delaware",
-              "value": 1614.0
-            },
-            {
-              "highlight": false,
-              "rank": 19,
-              "state": "Georgia",
-              "value": 1575.0
-            },
-            {
-              "highlight": false,
-              "rank": 20,
-              "state": "Rhode Island",
-              "value": 1531.0
-            },
-            {
-              "highlight": false,
-              "rank": 21,
-              "state": "Texas",
-              "value": 1515.0
-            },
-            {
-              "highlight": false,
-              "rank": 22,
-              "state": "Alaska",
-              "value": 1500.0
-            },
-            {
-              "highlight": false,
-              "rank": 23,
-              "state": "Idaho",
-              "value": 1462.0
-            },
-            {
-              "highlight": false,
-              "rank": 24,
-              "state": "Illinois",
-              "value": 1419.0
-            },
-            {
-              "highlight": false,
-              "rank": 25,
-              "state": "North Carolina",
-              "value": 1412.0
-            },
-            {
-              "highlight": false,
-              "rank": 26,
-              "state": "South Carolina",
-              "value": 1395.0
-            },
-            {
-              "highlight": false,
-              "rank": 27,
-              "state": "Minnesota",
-              "value": 1357.0
-            },
-            {
-              "highlight": false,
-              "rank": 28,
-              "state": "Tennessee",
-              "value": 1356.0
-            },
-            {
-              "highlight": false,
-              "rank": 29,
-              "state": "Vermont",
-              "value": 1338.0
-            },
-            {
-              "highlight": false,
-              "rank": 30,
-              "state": "Maine",
-              "value": 1329.0
-            },
-            {
-              "highlight": false,
-              "rank": 31,
-              "state": "Pennsylvania",
-              "value": 1329.0
-            },
-            {
-              "highlight": false,
-              "rank": 32,
-              "state": "Michigan",
-              "value": 1220.0
-            },
-            {
-              "highlight": false,
-              "rank": 33,
-              "state": "Wisconsin",
-              "value": 1219.0
-            },
-            {
-              "highlight": false,
-              "rank": 34,
-              "state": "Montana",
-              "value": 1208.0
-            },
-            {
-              "highlight": false,
-              "rank": 35,
-              "state": "Nebraska",
-              "value": 1194.0
-            },
-            {
-              "highlight": false,
-              "rank": 36,
-              "state": "Indiana",
-              "value": 1187.0
-            },
-            {
-              "highlight": false,
-              "rank": 37,
-              "state": "Ohio",
-              "value": 1155.0
-            },
-            {
-              "highlight": false,
-              "rank": 38,
-              "state": "New Mexico",
-              "value": 1145.0
-            },
-            {
-              "highlight": false,
-              "rank": 39,
-              "state": "Missouri",
-              "value": 1142.0
-            },
-            {
-              "highlight": false,
-              "rank": 40,
-              "state": "Kansas",
-              "value": 1134.0
-            },
-            {
-              "highlight": false,
-              "rank": 41,
-              "state": "Alabama",
-              "value": 1121.0
-            },
-            {
-              "highlight": false,
-              "rank": 42,
-              "state": "Oklahoma",
-              "value": 1107.0
-            },
-            {
-              "highlight": false,
-              "rank": 43,
-              "state": "Louisiana",
-              "value": 1105.0
-            },
-            {
-              "highlight": false,
-              "rank": 44,
-              "state": "South Dakota",
-              "value": 1089.0
-            },
-            {
-              "highlight": false,
-              "rank": 45,
-              "state": "Wyoming",
-              "value": 1087.0
-            },
-            {
-              "highlight": false,
-              "rank": 46,
-              "state": "Kentucky",
-              "value": 1072.0
-            },
-            {
-              "highlight": false,
-              "rank": 47,
-              "state": "North Dakota",
-              "value": 1071.0
-            },
-            {
-              "highlight": false,
-              "rank": 48,
-              "state": "Arkansas",
-              "value": 1055.0
-            },
-            {
-              "highlight": false,
-              "rank": 49,
-              "state": "Mississippi",
-              "value": 1033.0
-            },
-            {
-              "highlight": false,
-              "rank": 50,
-              "state": "Iowa",
-              "value": 1026.0
-            },
-            {
-              "highlight": false,
-              "rank": 51,
-              "state": "West Virginia",
-              "value": 921.0
-            },
-            {
-              "highlight": false,
-              "rank": 52,
-              "state": "Puerto Rico",
-              "value": 593.0
             }
           ]
         },
-        "encoding": {
-          "color": {
-            "field": "highlight",
-            "legend": null,
-            "scale": {
-              "domain": [
-                true,
-                false
+        "height": 275,
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#d9772b",
+                    "#b9b3a6"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "Peer",
+                  "type": "nominal"
+                },
+                {
+                  "field": "value",
+                  "title": "Median gross rent, top 10 states",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "rank",
+                  "title": "Rank",
+                  "type": "quantitative"
+                }
               ],
-              "range": [
-                "#d9772b",
-                "#b9b3a6"
-              ]
+              "x": {
+                "axis": {
+                  "format": "$,.0f",
+                  "grid": false
+                },
+                "field": "value",
+                "scale": {
+                  "domain": [
+                    0,
+                    2548.8
+                  ],
+                  "nice": true
+                },
+                "title": "USD",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "California",
+                  "District of Columbia",
+                  "Hawaii",
+                  "Massachusetts",
+                  "New Jersey",
+                  "Washington",
+                  "Florida",
+                  "Colorado",
+                  "Maryland",
+                  "New Hampshire",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
             },
-            "type": "nominal"
-          },
-          "tooltip": [
-            {
-              "field": "state",
-              "title": "Peer",
-              "type": "nominal"
-            },
-            {
-              "field": "value",
-              "title": "Median gross rent",
-              "type": "quantitative"
-            },
-            {
-              "field": "rank",
-              "title": "Rank",
-              "type": "quantitative"
+            "mark": {
+              "cornerRadiusEnd": 2,
+              "tooltip": false,
+              "type": "bar"
             }
-          ],
-          "x": {
-            "axis": {
-              "format": "$,.0f",
-              "grid": true
-            },
-            "field": "value",
-            "scale": {
-              "domain": [
-                0,
-                2332.8
-              ],
-              "nice": true
-            },
-            "title": "USD",
-            "type": "quantitative"
           },
-          "y": {
-            "field": "state",
-            "sort": [
-              "California",
-              "District of Columbia",
-              "Hawaii",
-              "Massachusetts",
-              "New Jersey",
-              "Washington",
-              "Florida",
-              "Colorado",
-              "Maryland",
-              "New Hampshire",
-              "Virginia",
-              "New York",
-              "Arizona",
-              "Nevada",
-              "Connecticut",
-              "Utah",
-              "Oregon",
-              "Delaware",
-              "Georgia",
-              "Rhode Island",
-              "Texas",
-              "Alaska",
-              "Idaho",
-              "Illinois",
-              "North Carolina",
-              "South Carolina",
-              "Minnesota",
-              "Tennessee",
-              "Vermont",
-              "Maine",
-              "Pennsylvania",
-              "Michigan",
-              "Wisconsin",
-              "Montana",
-              "Nebraska",
-              "Indiana",
-              "Ohio",
-              "New Mexico",
-              "Missouri",
-              "Kansas",
-              "Alabama",
-              "Oklahoma",
-              "Louisiana",
-              "South Dakota",
-              "Wyoming",
-              "Kentucky",
-              "North Dakota",
-              "Arkansas",
-              "Mississippi",
-              "Iowa",
-              "West Virginia",
-              "Puerto Rico"
-            ],
-            "title": null,
-            "type": "nominal"
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#1c2733",
+                    "#4c5a68"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "value",
+                "format": "$,.0f",
+                "type": "quantitative"
+              },
+              "x": {
+                "field": "value",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "California",
+                  "District of Columbia",
+                  "Hawaii",
+                  "Massachusetts",
+                  "New Jersey",
+                  "Washington",
+                  "Florida",
+                  "Colorado",
+                  "Maryland",
+                  "New Hampshire",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "align": "left",
+              "baseline": "middle",
+              "dx": 5,
+              "fontSize": 11,
+              "fontWeight": 600,
+              "type": "text"
+            }
           }
-        },
-        "height": 728,
-        "mark": {
-          "tooltip": false,
-          "type": "bar"
-        },
+        ],
         "title": {
           "subtitle": "Connecticut highlighted",
-          "text": "Median gross rent"
+          "text": "Median gross rent, top 10 peers"
         },
         "width": "container"
       },
@@ -18909,7 +18437,6 @@
       "indicator": "median_rent",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25113&for=state:*",
       "question": "How expensive is renting in Connecticut compared to the rest of America?",
-      "revalidated_at": "2026-12-25T14:46:33+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -18917,12 +18444,16 @@
       "answer_text": "The median Connecticut home is worth $423,900 (2025), the 18th-highest of 52 peers.",
       "answer_values": {
         "date": "2025",
+        "n": 52,
         "rank": 18,
         "value": 423900.0
       },
       "cache": false,
       "chart": {
         "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "autosize": {
+          "contains": "padding"
+        },
         "background": "transparent",
         "config": {
           "axis": {
@@ -19016,376 +18547,148 @@
               "value": 487100.0
             },
             {
-              "highlight": false,
-              "rank": 11,
-              "state": "Rhode Island",
-              "value": 478700.0
-            },
-            {
-              "highlight": false,
-              "rank": 12,
-              "state": "New York",
-              "value": 470900.0
-            },
-            {
-              "highlight": false,
-              "rank": 13,
-              "state": "Nevada",
-              "value": 459400.0
-            },
-            {
-              "highlight": false,
-              "rank": 14,
-              "state": "Idaho",
-              "value": 457800.0
-            },
-            {
-              "highlight": false,
-              "rank": 15,
-              "state": "Maryland",
-              "value": 445800.0
-            },
-            {
-              "highlight": false,
-              "rank": 16,
-              "state": "Arizona",
-              "value": 427600.0
-            },
-            {
-              "highlight": false,
-              "rank": 17,
-              "state": "Montana",
-              "value": 427500.0
-            },
-            {
               "highlight": true,
               "rank": 18,
               "state": "Connecticut",
               "value": 423900.0
-            },
-            {
-              "highlight": false,
-              "rank": 19,
-              "state": "Virginia",
-              "value": 422600.0
-            },
-            {
-              "highlight": false,
-              "rank": 20,
-              "state": "Florida",
-              "value": 396700.0
-            },
-            {
-              "highlight": false,
-              "rank": 21,
-              "state": "Delaware",
-              "value": 392600.0
-            },
-            {
-              "highlight": false,
-              "rank": 22,
-              "state": "Alaska",
-              "value": 385100.0
-            },
-            {
-              "highlight": false,
-              "rank": 23,
-              "state": "Maine",
-              "value": 370300.0
-            },
-            {
-              "highlight": false,
-              "rank": 24,
-              "state": "Vermont",
-              "value": 359800.0
-            },
-            {
-              "highlight": false,
-              "rank": 25,
-              "state": "Wyoming",
-              "value": 357300.0
-            },
-            {
-              "highlight": false,
-              "rank": 26,
-              "state": "Minnesota",
-              "value": 353800.0
-            },
-            {
-              "highlight": false,
-              "rank": 27,
-              "state": "Georgia",
-              "value": 346500.0
-            },
-            {
-              "highlight": false,
-              "rank": 28,
-              "state": "North Carolina",
-              "value": 342800.0
-            },
-            {
-              "highlight": false,
-              "rank": 29,
-              "state": "Tennessee",
-              "value": 341200.0
-            },
-            {
-              "highlight": false,
-              "rank": 30,
-              "state": "Texas",
-              "value": 318100.0
-            },
-            {
-              "highlight": false,
-              "rank": 31,
-              "state": "Wisconsin",
-              "value": 316500.0
-            },
-            {
-              "highlight": false,
-              "rank": 32,
-              "state": "South Carolina",
-              "value": 306200.0
-            },
-            {
-              "highlight": false,
-              "rank": 33,
-              "state": "South Dakota",
-              "value": 299100.0
-            },
-            {
-              "highlight": false,
-              "rank": 34,
-              "state": "Illinois",
-              "value": 294400.0
-            },
-            {
-              "highlight": false,
-              "rank": 35,
-              "state": "New Mexico",
-              "value": 293400.0
-            },
-            {
-              "highlight": false,
-              "rank": 36,
-              "state": "Pennsylvania",
-              "value": 292400.0
-            },
-            {
-              "highlight": false,
-              "rank": 37,
-              "state": "North Dakota",
-              "value": 281700.0
-            },
-            {
-              "highlight": false,
-              "rank": 38,
-              "state": "Nebraska",
-              "value": 279200.0
-            },
-            {
-              "highlight": false,
-              "rank": 39,
-              "state": "Missouri",
-              "value": 271400.0
-            },
-            {
-              "highlight": false,
-              "rank": 40,
-              "state": "Michigan",
-              "value": 269500.0
-            },
-            {
-              "highlight": false,
-              "rank": 41,
-              "state": "Indiana",
-              "value": 255200.0
-            },
-            {
-              "highlight": false,
-              "rank": 42,
-              "state": "Ohio",
-              "value": 254100.0
-            },
-            {
-              "highlight": false,
-              "rank": 43,
-              "state": "Kansas",
-              "value": 252600.0
-            },
-            {
-              "highlight": false,
-              "rank": 44,
-              "state": "Alabama",
-              "value": 246500.0
-            },
-            {
-              "highlight": false,
-              "rank": 45,
-              "state": "Kentucky",
-              "value": 242000.0
-            },
-            {
-              "highlight": false,
-              "rank": 46,
-              "state": "Iowa",
-              "value": 237000.0
-            },
-            {
-              "highlight": false,
-              "rank": 47,
-              "state": "Oklahoma",
-              "value": 234000.0
-            },
-            {
-              "highlight": false,
-              "rank": 48,
-              "state": "Louisiana",
-              "value": 231800.0
-            },
-            {
-              "highlight": false,
-              "rank": 49,
-              "state": "Arkansas",
-              "value": 228400.0
-            },
-            {
-              "highlight": false,
-              "rank": 50,
-              "state": "Mississippi",
-              "value": 192700.0
-            },
-            {
-              "highlight": false,
-              "rank": 51,
-              "state": "West Virginia",
-              "value": 176300.0
-            },
-            {
-              "highlight": false,
-              "rank": 52,
-              "state": "Puerto Rico",
-              "value": 152800.0
             }
           ]
         },
-        "encoding": {
-          "color": {
-            "field": "highlight",
-            "legend": null,
-            "scale": {
-              "domain": [
-                true,
-                false
+        "height": 275,
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#d9772b",
+                    "#b9b3a6"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "Peer",
+                  "type": "nominal"
+                },
+                {
+                  "field": "value",
+                  "title": "Median home value, top 10 states",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "rank",
+                  "title": "Rank",
+                  "type": "quantitative"
+                }
               ],
-              "range": [
-                "#d9772b",
-                "#b9b3a6"
-              ]
+              "x": {
+                "axis": {
+                  "format": "$,.0f",
+                  "grid": false
+                },
+                "field": "value",
+                "scale": {
+                  "domain": [
+                    0,
+                    1063770.0
+                  ],
+                  "nice": true
+                },
+                "title": "USD",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "Hawaii",
+                  "California",
+                  "District of Columbia",
+                  "Massachusetts",
+                  "Washington",
+                  "Colorado",
+                  "Utah",
+                  "New Jersey",
+                  "Oregon",
+                  "New Hampshire",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
             },
-            "type": "nominal"
-          },
-          "tooltip": [
-            {
-              "field": "state",
-              "title": "Peer",
-              "type": "nominal"
-            },
-            {
-              "field": "value",
-              "title": "Median home value",
-              "type": "quantitative"
-            },
-            {
-              "field": "rank",
-              "title": "Rank",
-              "type": "quantitative"
+            "mark": {
+              "cornerRadiusEnd": 2,
+              "tooltip": false,
+              "type": "bar"
             }
-          ],
-          "x": {
-            "axis": {
-              "format": "$,.0f",
-              "grid": true
-            },
-            "field": "value",
-            "scale": {
-              "domain": [
-                0,
-                973620.0
-              ],
-              "nice": true
-            },
-            "title": "USD",
-            "type": "quantitative"
           },
-          "y": {
-            "field": "state",
-            "sort": [
-              "Hawaii",
-              "California",
-              "District of Columbia",
-              "Massachusetts",
-              "Washington",
-              "Colorado",
-              "Utah",
-              "New Jersey",
-              "Oregon",
-              "New Hampshire",
-              "Rhode Island",
-              "New York",
-              "Nevada",
-              "Idaho",
-              "Maryland",
-              "Arizona",
-              "Montana",
-              "Connecticut",
-              "Virginia",
-              "Florida",
-              "Delaware",
-              "Alaska",
-              "Maine",
-              "Vermont",
-              "Wyoming",
-              "Minnesota",
-              "Georgia",
-              "North Carolina",
-              "Tennessee",
-              "Texas",
-              "Wisconsin",
-              "South Carolina",
-              "South Dakota",
-              "Illinois",
-              "New Mexico",
-              "Pennsylvania",
-              "North Dakota",
-              "Nebraska",
-              "Missouri",
-              "Michigan",
-              "Indiana",
-              "Ohio",
-              "Kansas",
-              "Alabama",
-              "Kentucky",
-              "Iowa",
-              "Oklahoma",
-              "Louisiana",
-              "Arkansas",
-              "Mississippi",
-              "West Virginia",
-              "Puerto Rico"
-            ],
-            "title": null,
-            "type": "nominal"
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#1c2733",
+                    "#4c5a68"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "value",
+                "format": "$,.0f",
+                "type": "quantitative"
+              },
+              "x": {
+                "field": "value",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "Hawaii",
+                  "California",
+                  "District of Columbia",
+                  "Massachusetts",
+                  "Washington",
+                  "Colorado",
+                  "Utah",
+                  "New Jersey",
+                  "Oregon",
+                  "New Hampshire",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "align": "left",
+              "baseline": "middle",
+              "dx": 5,
+              "fontSize": 11,
+              "fontWeight": 600,
+              "type": "text"
+            }
           }
-        },
-        "height": 728,
-        "mark": {
-          "tooltip": false,
-          "type": "bar"
-        },
+        ],
         "title": {
           "subtitle": "Connecticut highlighted",
-          "text": "Median home value"
+          "text": "Median home value, top 10 peers"
         },
         "width": "container"
       },
@@ -19825,19 +19128,17 @@
       ],
       "generated_at": "2026-11-29T18:38:28+00:00",
       "headline": {
-        "id": "eedc3cff9a70",
-        "published": "Sun, 29 Nov 2026 10:01:04 +0000",
-        "published_sort": 1795946464,
-        "source": "NYT U.S.",
-        "stream": "national",
-        "title": "History vs. Housing: Juneau Shows How Hard Tackling Affordability Can Be",
-        "url": "https://www.nytimes.com/2026/11/29/us/politics/affordable-housing-historical-preservation-juneau-alaska.html"
+        "id": "seed-2026-10-01-median_home_value",
+        "published": "2026-10-01",
+        "published_sort": 0,
+        "source": "CT Signal",
+        "title": "Connecticut's median home value, 2025",
+        "url": "https://ctsignal.org/indicator/median_home_value"
       },
       "id": "517fafa716bc",
       "indicator": "median_home_value",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B25077&for=state:*",
       "question": "Are Connecticut homes expensive by national standards?",
-      "revalidated_at": "2026-12-25T14:46:33+00:00",
       "stream": "stackup",
       "topic": "housing"
     },
@@ -19845,12 +19146,16 @@
       "answer_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers.",
       "answer_values": {
         "date": "2025",
+        "n": 52,
         "rank": 47,
         "value": 9.1
       },
       "cache": false,
       "chart": {
         "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "autosize": {
+          "contains": "padding"
+        },
         "background": "transparent",
         "config": {
           "axis": {
@@ -19944,376 +19249,148 @@
               "value": 14.44
             },
             {
-              "highlight": false,
-              "rank": 11,
-              "state": "New York",
-              "value": 13.78
-            },
-            {
-              "highlight": false,
-              "rank": 12,
-              "state": "South Carolina",
-              "value": 13.27
-            },
-            {
-              "highlight": false,
-              "rank": 13,
-              "state": "Texas",
-              "value": 12.69
-            },
-            {
-              "highlight": false,
-              "rank": 14,
-              "state": "Michigan",
-              "value": 12.63
-            },
-            {
-              "highlight": false,
-              "rank": 15,
-              "state": "Tennessee",
-              "value": 12.6
-            },
-            {
-              "highlight": false,
-              "rank": 16,
-              "state": "Ohio",
-              "value": 12.4
-            },
-            {
-              "highlight": false,
-              "rank": 17,
-              "state": "Georgia",
-              "value": 12.29
-            },
-            {
-              "highlight": false,
-              "rank": 18,
-              "state": "North Carolina",
-              "value": 12.07
-            },
-            {
-              "highlight": false,
-              "rank": 19,
-              "state": "Indiana",
-              "value": 11.9
-            },
-            {
-              "highlight": false,
-              "rank": 20,
-              "state": "Arizona",
-              "value": 11.79
-            },
-            {
-              "highlight": false,
-              "rank": 21,
-              "state": "South Dakota",
-              "value": 11.79
-            },
-            {
-              "highlight": false,
-              "rank": 22,
-              "state": "Oregon",
-              "value": 11.7
-            },
-            {
-              "highlight": false,
-              "rank": 23,
-              "state": "Missouri",
-              "value": 11.54
-            },
-            {
-              "highlight": false,
-              "rank": 24,
-              "state": "Illinois",
-              "value": 11.46
-            },
-            {
-              "highlight": false,
-              "rank": 25,
-              "state": "Nevada",
-              "value": 11.44
-            },
-            {
-              "highlight": false,
-              "rank": 26,
-              "state": "California",
-              "value": 11.38
-            },
-            {
-              "highlight": false,
-              "rank": 27,
-              "state": "Pennsylvania",
-              "value": 11.23
-            },
-            {
-              "highlight": false,
-              "rank": 28,
-              "state": "Florida",
-              "value": 11.15
-            },
-            {
-              "highlight": false,
-              "rank": 29,
-              "state": "Montana",
-              "value": 11.06
-            },
-            {
-              "highlight": false,
-              "rank": 30,
-              "state": "Iowa",
-              "value": 11.05
-            },
-            {
-              "highlight": false,
-              "rank": 31,
-              "state": "Alaska",
-              "value": 10.97
-            },
-            {
-              "highlight": false,
-              "rank": 32,
-              "state": "Washington",
-              "value": 10.3
-            },
-            {
-              "highlight": false,
-              "rank": 33,
-              "state": "Wisconsin",
-              "value": 10.26
-            },
-            {
-              "highlight": false,
-              "rank": 34,
-              "state": "Kansas",
-              "value": 10.19
-            },
-            {
-              "highlight": false,
-              "rank": 35,
-              "state": "Nebraska",
-              "value": 10.17
-            },
-            {
-              "highlight": false,
-              "rank": 36,
-              "state": "Wyoming",
-              "value": 10.08
-            },
-            {
-              "highlight": false,
-              "rank": 37,
-              "state": "Maine",
-              "value": 9.91
-            },
-            {
-              "highlight": false,
-              "rank": 38,
-              "state": "Massachusetts",
-              "value": 9.83
-            },
-            {
-              "highlight": false,
-              "rank": 39,
-              "state": "Idaho",
-              "value": 9.71
-            },
-            {
-              "highlight": false,
-              "rank": 40,
-              "state": "Maryland",
-              "value": 9.62
-            },
-            {
-              "highlight": false,
-              "rank": 41,
-              "state": "Rhode Island",
-              "value": 9.53
-            },
-            {
-              "highlight": false,
-              "rank": 42,
-              "state": "Delaware",
-              "value": 9.51
-            },
-            {
-              "highlight": false,
-              "rank": 43,
-              "state": "Virginia",
-              "value": 9.4
-            },
-            {
-              "highlight": false,
-              "rank": 44,
-              "state": "Hawaii",
-              "value": 9.34
-            },
-            {
-              "highlight": false,
-              "rank": 45,
-              "state": "Vermont",
-              "value": 9.22
-            },
-            {
-              "highlight": false,
-              "rank": 46,
-              "state": "Colorado",
-              "value": 9.18
-            },
-            {
               "highlight": true,
               "rank": 47,
               "state": "Connecticut",
               "value": 9.1
-            },
-            {
-              "highlight": false,
-              "rank": 48,
-              "state": "Minnesota",
-              "value": 9.02
-            },
-            {
-              "highlight": false,
-              "rank": 49,
-              "state": "North Dakota",
-              "value": 8.98
-            },
-            {
-              "highlight": false,
-              "rank": 50,
-              "state": "New Jersey",
-              "value": 8.71
-            },
-            {
-              "highlight": false,
-              "rank": 51,
-              "state": "Utah",
-              "value": 8.63
-            },
-            {
-              "highlight": false,
-              "rank": 52,
-              "state": "New Hampshire",
-              "value": 6.16
             }
           ]
         },
-        "encoding": {
-          "color": {
-            "field": "highlight",
-            "legend": null,
-            "scale": {
-              "domain": [
-                true,
-                false
+        "height": 275,
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#d9772b",
+                    "#b9b3a6"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "Peer",
+                  "type": "nominal"
+                },
+                {
+                  "field": "value",
+                  "title": "Share below poverty line, top 10 states",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "rank",
+                  "title": "Rank",
+                  "type": "quantitative"
+                }
               ],
-              "range": [
-                "#d9772b",
-                "#b9b3a6"
-              ]
+              "x": {
+                "axis": {
+                  "format": ".1f",
+                  "grid": false
+                },
+                "field": "value",
+                "scale": {
+                  "domain": [
+                    0,
+                    41.7012
+                  ],
+                  "nice": true
+                },
+                "title": "percent",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "Puerto Rico",
+                  "Louisiana",
+                  "Mississippi",
+                  "West Virginia",
+                  "Kentucky",
+                  "District of Columbia",
+                  "New Mexico",
+                  "Arkansas",
+                  "Alabama",
+                  "Oklahoma",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
             },
-            "type": "nominal"
-          },
-          "tooltip": [
-            {
-              "field": "state",
-              "title": "Peer",
-              "type": "nominal"
-            },
-            {
-              "field": "value",
-              "title": "Share below poverty line",
-              "type": "quantitative"
-            },
-            {
-              "field": "rank",
-              "title": "Rank",
-              "type": "quantitative"
+            "mark": {
+              "cornerRadiusEnd": 2,
+              "tooltip": false,
+              "type": "bar"
             }
-          ],
-          "x": {
-            "axis": {
-              "format": ".1f",
-              "grid": true
-            },
-            "field": "value",
-            "scale": {
-              "domain": [
-                0,
-                38.1672
-              ],
-              "nice": true
-            },
-            "title": "percent",
-            "type": "quantitative"
           },
-          "y": {
-            "field": "state",
-            "sort": [
-              "Puerto Rico",
-              "Louisiana",
-              "Mississippi",
-              "West Virginia",
-              "Kentucky",
-              "District of Columbia",
-              "New Mexico",
-              "Arkansas",
-              "Alabama",
-              "Oklahoma",
-              "New York",
-              "South Carolina",
-              "Texas",
-              "Michigan",
-              "Tennessee",
-              "Ohio",
-              "Georgia",
-              "North Carolina",
-              "Indiana",
-              "Arizona",
-              "South Dakota",
-              "Oregon",
-              "Missouri",
-              "Illinois",
-              "Nevada",
-              "California",
-              "Pennsylvania",
-              "Florida",
-              "Montana",
-              "Iowa",
-              "Alaska",
-              "Washington",
-              "Wisconsin",
-              "Kansas",
-              "Nebraska",
-              "Wyoming",
-              "Maine",
-              "Massachusetts",
-              "Idaho",
-              "Maryland",
-              "Rhode Island",
-              "Delaware",
-              "Virginia",
-              "Hawaii",
-              "Vermont",
-              "Colorado",
-              "Connecticut",
-              "Minnesota",
-              "North Dakota",
-              "New Jersey",
-              "Utah",
-              "New Hampshire"
-            ],
-            "title": null,
-            "type": "nominal"
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#1c2733",
+                    "#4c5a68"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "value",
+                "format": ".1f",
+                "type": "quantitative"
+              },
+              "x": {
+                "field": "value",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "Puerto Rico",
+                  "Louisiana",
+                  "Mississippi",
+                  "West Virginia",
+                  "Kentucky",
+                  "District of Columbia",
+                  "New Mexico",
+                  "Arkansas",
+                  "Alabama",
+                  "Oklahoma",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "align": "left",
+              "baseline": "middle",
+              "dx": 5,
+              "fontSize": 11,
+              "fontWeight": 600,
+              "type": "text"
+            }
           }
-        },
-        "height": 728,
-        "mark": {
-          "tooltip": false,
-          "type": "bar"
-        },
+        ],
         "title": {
           "subtitle": "Connecticut highlighted",
-          "text": "Share below poverty line"
+          "text": "Share below poverty line, top 10 peers"
         },
         "width": "container"
       },
@@ -20765,7 +19842,6 @@
       "indicator": "poverty",
       "query": "api.census.gov ACS 1-Year 2025: get=NAME,B17020&for=state:*",
       "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "revalidated_at": "2026-12-25T14:46:33+00:00",
       "stream": "stackup",
       "topic": "equity"
     },
@@ -21027,9 +20103,9 @@
         "id": "seed-2026-10-01",
         "published": "2026-10-01",
         "published_sort": 0,
-        "source": "civic calendar",
-        "title": "[civic calendar] municipal budgets adopted for fiscal 2027 (July 1) make the new mill rates the operative tax facts; budget-adopt coverage is seasonal and may not mention rates at all",
-        "url": ""
+        "source": "CT Signal",
+        "title": "Connecticut towns set their fiscal 2027 property tax rates",
+        "url": "https://ctsignal.org/indicator/mill_rates"
       },
       "id": "a3514b53fb39",
       "indicator": "mill_rates",
@@ -23826,12 +22902,12 @@
       ],
       "generated_at": "2026-11-27T21:54:56+00:00",
       "headline": {
-        "id": "seed-2026-11-03",
-        "published": "2026-11-03",
+        "id": "seed-2026-10-01-grand_list_growth",
+        "published": "2026-10-01",
         "published_sort": 0,
-        "source": "civic calendar",
-        "title": "[civic calendar] 2026 general election (governor's race)",
-        "url": ""
+        "source": "CT Signal",
+        "title": "Connecticut taxable property values, 2025",
+        "url": "https://ctsignal.org/indicator/grand_list_growth"
       },
       "id": "b37766e764aa",
       "indicator": "grand_list_growth",
@@ -27479,12 +26555,16 @@
       "answer_text": "Connecticut reports 147 violent crimes per 100k people (2023), the 3rd-lowest reported of 52 peers. Reported rates compare reporting, not safety.",
       "answer_values": {
         "date": "2023",
+        "n": 52,
         "rank": 50,
         "value": 147.4
       },
       "cache": false,
       "chart": {
         "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "autosize": {
+          "contains": "padding"
+        },
         "background": "transparent",
         "config": {
           "axis": {
@@ -27578,376 +26658,148 @@
               "value": 452.63
             },
             {
-              "highlight": false,
-              "rank": 11,
-              "state": "South Carolina",
-              "value": 449.04
-            },
-            {
-              "highlight": false,
-              "rank": 12,
-              "state": "Montana",
-              "value": 435.55
-            },
-            {
-              "highlight": false,
-              "rank": 13,
-              "state": "Kansas",
-              "value": 424.05
-            },
-            {
-              "highlight": false,
-              "rank": 14,
-              "state": "Maryland",
-              "value": 420.78
-            },
-            {
-              "highlight": false,
-              "rank": 15,
-              "state": "Oklahoma",
-              "value": 405.69
-            },
-            {
-              "highlight": false,
-              "rank": 16,
-              "state": "Nevada",
-              "value": 404.41
-            },
-            {
-              "highlight": false,
-              "rank": 17,
-              "state": "Arizona",
-              "value": 397.59
-            },
-            {
-              "highlight": false,
-              "rank": 18,
-              "state": "Alabama",
-              "value": 395.7
-            },
-            {
-              "highlight": false,
-              "rank": 19,
-              "state": "Texas",
-              "value": 387.88
-            },
-            {
-              "highlight": false,
-              "rank": 20,
-              "state": "New York",
-              "value": 383.4
-            },
-            {
-              "highlight": false,
-              "rank": 21,
-              "state": "North Carolina",
-              "value": 375.61
-            },
-            {
-              "highlight": false,
-              "rank": 22,
-              "state": "Delaware",
-              "value": 366.88
-            },
-            {
-              "highlight": false,
-              "rank": 23,
-              "state": "Washington",
-              "value": 347.85
-            },
-            {
-              "highlight": false,
-              "rank": 24,
-              "state": "Georgia",
-              "value": 341.69
-            },
-            {
-              "highlight": false,
-              "rank": 25,
-              "state": "South Dakota",
-              "value": 341.48
-            },
-            {
-              "highlight": false,
-              "rank": 26,
-              "state": "Indiana",
-              "value": 325.97
-            },
-            {
-              "highlight": false,
-              "rank": 27,
-              "state": "Oregon",
-              "value": 323.77
-            },
-            {
-              "highlight": false,
-              "rank": 28,
-              "state": "Massachusetts",
-              "value": 308.07
-            },
-            {
-              "highlight": false,
-              "rank": 29,
-              "state": "Illinois",
-              "value": 307.33
-            },
-            {
-              "highlight": false,
-              "rank": 30,
-              "state": "Wisconsin",
-              "value": 285.36
-            },
-            {
-              "highlight": false,
-              "rank": 31,
-              "state": "Ohio",
-              "value": 283.75
-            },
-            {
-              "highlight": false,
-              "rank": 32,
-              "state": "Florida",
-              "value": 277.31
-            },
-            {
-              "highlight": false,
-              "rank": 33,
-              "state": "Iowa",
-              "value": 276.84
-            },
-            {
-              "highlight": false,
-              "rank": 34,
-              "state": "West Virginia",
-              "value": 266.55
-            },
-            {
-              "highlight": false,
-              "rank": 35,
-              "state": "Pennsylvania",
-              "value": 264.65
-            },
-            {
-              "highlight": false,
-              "rank": 36,
-              "state": "North Dakota",
-              "value": 261.53
-            },
-            {
-              "highlight": false,
-              "rank": 37,
-              "state": "Minnesota",
-              "value": 256.36
-            },
-            {
-              "highlight": false,
-              "rank": 38,
-              "state": "Virginia",
-              "value": 231.6
-            },
-            {
-              "highlight": false,
-              "rank": 39,
-              "state": "Nebraska",
-              "value": 225.12
-            },
-            {
-              "highlight": false,
-              "rank": 40,
-              "state": "Idaho",
-              "value": 223.51
-            },
-            {
-              "highlight": false,
-              "rank": 41,
-              "state": "Utah",
-              "value": 222.56
-            },
-            {
-              "highlight": false,
-              "rank": 42,
-              "state": "Kentucky",
-              "value": 220.0
-            },
-            {
-              "highlight": false,
-              "rank": 43,
-              "state": "New Jersey",
-              "value": 215.48
-            },
-            {
-              "highlight": false,
-              "rank": 44,
-              "state": "Vermont",
-              "value": 212.38
-            },
-            {
-              "highlight": false,
-              "rank": 45,
-              "state": "Mississippi",
-              "value": 202.19
-            },
-            {
-              "highlight": false,
-              "rank": 46,
-              "state": "Wyoming",
-              "value": 189.43
-            },
-            {
-              "highlight": false,
-              "rank": 47,
-              "state": "Hawaii",
-              "value": 187.83
-            },
-            {
-              "highlight": false,
-              "rank": 48,
-              "state": "Puerto Rico",
-              "value": 181.25
-            },
-            {
-              "highlight": false,
-              "rank": 49,
-              "state": "Rhode Island",
-              "value": 164.77
-            },
-            {
               "highlight": true,
               "rank": 50,
               "state": "Connecticut",
               "value": 147.4
-            },
-            {
-              "highlight": false,
-              "rank": 51,
-              "state": "New Hampshire",
-              "value": 105.91
-            },
-            {
-              "highlight": false,
-              "rank": 52,
-              "state": "Maine",
-              "value": 101.11
             }
           ]
         },
-        "encoding": {
-          "color": {
-            "field": "highlight",
-            "legend": null,
-            "scale": {
-              "domain": [
-                true,
-                false
+        "height": 275,
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#d9772b",
+                    "#b9b3a6"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "Peer",
+                  "type": "nominal"
+                },
+                {
+                  "field": "value",
+                  "title": "Violent crime per 100k, top 10 states",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "rank",
+                  "title": "Rank",
+                  "type": "quantitative"
+                }
               ],
-              "range": [
-                "#d9772b",
-                "#b9b3a6"
-              ]
+              "x": {
+                "axis": {
+                  "format": ",.0f",
+                  "grid": false
+                },
+                "field": "value",
+                "scale": {
+                  "domain": [
+                    0,
+                    1334.816
+                  ],
+                  "nice": true
+                },
+                "title": "per 100k",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "District of Columbia",
+                  "New Mexico",
+                  "Alaska",
+                  "Arkansas",
+                  "Tennessee",
+                  "Louisiana",
+                  "California",
+                  "Colorado",
+                  "Michigan",
+                  "Missouri",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
             },
-            "type": "nominal"
-          },
-          "tooltip": [
-            {
-              "field": "state",
-              "title": "Peer",
-              "type": "nominal"
-            },
-            {
-              "field": "value",
-              "title": "Violent crime per 100k",
-              "type": "quantitative"
-            },
-            {
-              "field": "rank",
-              "title": "Rank",
-              "type": "quantitative"
+            "mark": {
+              "cornerRadiusEnd": 2,
+              "tooltip": false,
+              "type": "bar"
             }
-          ],
-          "x": {
-            "axis": {
-              "format": ",.0f",
-              "grid": true
-            },
-            "field": "value",
-            "scale": {
-              "domain": [
-                0,
-                1221.696
-              ],
-              "nice": true
-            },
-            "title": "per 100k",
-            "type": "quantitative"
           },
-          "y": {
-            "field": "state",
-            "sort": [
-              "District of Columbia",
-              "New Mexico",
-              "Alaska",
-              "Arkansas",
-              "Tennessee",
-              "Louisiana",
-              "California",
-              "Colorado",
-              "Michigan",
-              "Missouri",
-              "South Carolina",
-              "Montana",
-              "Kansas",
-              "Maryland",
-              "Oklahoma",
-              "Nevada",
-              "Arizona",
-              "Alabama",
-              "Texas",
-              "New York",
-              "North Carolina",
-              "Delaware",
-              "Washington",
-              "Georgia",
-              "South Dakota",
-              "Indiana",
-              "Oregon",
-              "Massachusetts",
-              "Illinois",
-              "Wisconsin",
-              "Ohio",
-              "Florida",
-              "Iowa",
-              "West Virginia",
-              "Pennsylvania",
-              "North Dakota",
-              "Minnesota",
-              "Virginia",
-              "Nebraska",
-              "Idaho",
-              "Utah",
-              "Kentucky",
-              "New Jersey",
-              "Vermont",
-              "Mississippi",
-              "Wyoming",
-              "Hawaii",
-              "Puerto Rico",
-              "Rhode Island",
-              "Connecticut",
-              "New Hampshire",
-              "Maine"
-            ],
-            "title": null,
-            "type": "nominal"
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#1c2733",
+                    "#4c5a68"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "value",
+                "format": ",.0f",
+                "type": "quantitative"
+              },
+              "x": {
+                "field": "value",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "District of Columbia",
+                  "New Mexico",
+                  "Alaska",
+                  "Arkansas",
+                  "Tennessee",
+                  "Louisiana",
+                  "California",
+                  "Colorado",
+                  "Michigan",
+                  "Missouri",
+                  "Connecticut"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "align": "left",
+              "baseline": "middle",
+              "dx": 5,
+              "fontSize": 11,
+              "fontWeight": 600,
+              "type": "text"
+            }
           }
-        },
-        "height": 728,
-        "mark": {
-          "tooltip": false,
-          "type": "bar"
-        },
+        ],
         "title": {
           "subtitle": "Connecticut highlighted",
-          "text": "Violent crime per 100k"
+          "text": "Violent crime per 100k, top 10 peers"
         },
         "width": "container"
       },
@@ -28392,7 +27244,6 @@
       "origin": "data desk",
       "query": "DC v2 observations variable=Count_CriminalActivities_ViolentCrime parent=country/USA type=State",
       "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
-      "revalidated_at": "2026-12-25T14:46:33+00:00",
       "stream": "stackup",
       "topic": "justice"
     },

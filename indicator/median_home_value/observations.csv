@@ -9,6 +9,7 @@ rank,value,state
 8,530800.0,New Jersey
 9,507900.0,Oregon
 10,487100.0,New Hampshire
+18,423900.0,Connecticut
 11,478700.0,Rhode Island
 12,470900.0,New York
 13,459400.0,Nevada
@@ -16,7 +17,6 @@ rank,value,state
 15,445800.0,Maryland
 16,427600.0,Arizona
 17,427500.0,Montana
-18,423900.0,Connecticut
 19,422600.0,Virginia
 20,396700.0,Florida
 21,392600.0,Delaware

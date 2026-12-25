@@ -9,6 +9,7 @@ rank,value,state
 8,15.03,Arkansas
 9,14.68,Alabama
 10,14.44,Oklahoma
+47,9.1,Connecticut
 11,13.78,New York
 12,13.27,South Carolina
 13,12.69,Texas
@@ -45,7 +46,6 @@ rank,value,state
 44,9.34,Hawaii
 45,9.22,Vermont
 46,9.18,Colorado
-47,9.1,Connecticut
 48,9.02,Minnesota
 49,8.98,North Dakota
 50,8.71,New Jersey

@@ -43,25 +43,34 @@ td:first-child{color:var(--dim);font-size:.78rem;text-transform:uppercase;
 _page(
     "about",
     "About · CT Signal",
-    "CT Signal is an automated data desk for Connecticut: real stories, real "
-    "URLs, real receipts — every answer fetched from a named public dataset.",
+    "CT Signal is an automated data desk for Connecticut: what it costs to "
+    "live here, who pays, and how your town compares.",
     """<article class="wrap col">
 <h1>About CT Signal</h1>
 <p class="sub">An automated data desk for Connecticut.</p>
 <p><strong>CT Signal is an automated data desk for Connecticut.</strong> When a story
 breaks, we check what Connecticut's public data says about it — and publish the answer
-within minutes, with the query attached.</p>
+when a named dataset can support it, with the query attached.</p>
 
 <h2>What we are</h2>
-<p>A pipeline that behaves like a newsroom: real stories get real URLs, real timestamps,
-real receipts. Every page on this site was produced the same way: a news story raised a
-question, the closed catalog of validated indicators matched it, a public dataset answered
-it. The ranking, the chart, the date — all fetched from source APIs.</p>
+<p>An automated data desk for Connecticut. It reads public records, does the math, and
+tells you when a ranking misleads. Its beat is what it costs to live here, who pays,
+what gets built, who is working, and how your town compares with the next one over.</p>
+<p>Most stories start with a headline. Some start with our calendar or the data itself.
+Each page says which. The ranking, the chart, the date — all fetched from source APIs.</p>
 
 <h2>What we are not</h2>
-<p>We don't have opinions, predictions, or sponsored posts. We don't accept stories we
-can't verify against a named dataset. If we can't answer a question with fetched data,
-we publish nothing — a missing card is our version of editorial restraint.</p>
+<p>We don't have predictions or sponsored posts. We do sell labeled underwriting;
+<a href="/partner">underwriters</a> can't change a number, ranking, or story. We do
+have a point of view: the reader's. The desk is skeptical of rankings without the gap
+between places, tax rates quoted without assessment ratios, and explanations the data
+can't support. We don't accept stories we can't verify against a named dataset. If we
+can't answer a question with fetched data, we publish nothing.</p>
+
+<h2>The desk</h2>
+<p>The desk calls itself the Clerk internally. It is not a person. In print it says
+“we” only for things it actually did: fetched, compared, calculated, or couldn't find.
+It never says it visited, called, or heard something.</p>
 
 <h2>Why it exists</h2>
 <p>Connecticut has excellent public data and almost no way for a normal reader to meet it
@@ -70,14 +79,16 @@ helpline; the demand is real and the bottleneck is arrival time. CT Signal answe
 questions the news cycle is already asking, so the data shows up when the conversation does.</p>
 
 <h2>How the numbers get here</h2>
-<p>Headlines raise the question; a language model matches the moment to a
-<strong>closed catalog</strong> of validated indicators; numbers come back from executed
-queries against the US Census Bureau, Data Commons, and the Connecticut Open Data
-Portal. <strong>No number on this site was written or rounded by a language model.</strong>
-Every story page carries the dataset link and the literal query. If a fetch fails, the
-card falls back to labeled cache or does not run:
-<a href="https://github.com/alexvnesta/ct-signal">the failure log is public</a> and the
-commits are the audit trail. We fail by absence, never by invention.</p>
+<p>A program picks the question, fetches the numbers from the US Census Bureau, Data
+Commons, FRED, ACIS, and the Connecticut Open Data Portal, and fills in sentences written
+in advance. A language model may help match headlines to datasets; it never writes the
+numbers or sentences. Nobody reviews each story before it publishes. <strong>No number on
+this site was written or rounded by a language model.</strong> Every story page carries the dataset
+link and the literal query. If a fetch fails, the card falls back to labeled cache or
+does not run: <a href="https://github.com/alexvnesta/ct-signal">the failure log is
+public</a> and the commits are the audit trail. We fail by absence, never by
+invention.</p>
+<p>Alex V. Nesta is responsible for the system and its corrections.</p>
 
 <h2>Who runs it</h2>
 <p>Built by <strong>Alex V. Nesta</strong> at Hack for Humanity (UConn School of Business,
@@ -95,18 +106,24 @@ _page(
 <h1>Masthead</h1>
 <p class="sub">One human, one pipeline, and the rules both follow.</p>
 <table class="masttab">
-<tr><td>Publisher &amp; editor</td><td>Alex V. Nesta — final word on corrections,
-catalog changes, and anything with a decimal point.</td></tr>
-<tr><td>Reporting desk</td><td>The pipeline. It picks questions from the news cycle and
-fetches answers from the US Census Bureau, Data Commons, and the Connecticut Open Data
-Portal. It has no access to press releases, vibes, or ad buyers.</td></tr>
+<tr><td>Publisher &amp; editor</td><td>Alex V. Nesta — responsible for the system,
+corrections, and catalog changes. A program publishes each story without a person
+approving it first.</td></tr>
+<tr><td>Reporting desk</td><td>The CT Signal desk. Automated, not a person.
+Its beat is what it costs to live here, who pays, what gets built, who is working, and
+how your town compares with the next one over. It fetches answers from the US Census
+Bureau, Data Commons, FRED, ACIS, and the Connecticut Open Data Portal. Press releases can
+appear in the feeds, but they never supply a number.</td></tr>
 <tr><td>Contact</td><td><a href="mailto:hello@ctsignal.org">hello@ctsignal.org</a>
-— corrections, tips, and republication requests. Every message is read and logged.</td></tr>
-<tr><td>Independence</td><td>CT Signal runs on free-tier public infrastructure and takes
-no paid placement. No dataset, card, or position is influenced by sponsorship.</td></tr>
-<tr><td>Republication</td><td>Story pages and charts may be republished free with
-attribution and a link to the original permalink. Credit the underlying dataset too —
-it did the work.</td></tr>
+— corrections, tips, and republication requests. Messages are read by Alex V. Nesta
+and logged.</td></tr>
+<tr><td>Independence</td><td>CT Signal runs on free-tier public infrastructure. We sell
+labeled underwriting; <a href="/partner">underwriters</a> can't change a number, ranking,
+or story. No dataset, card, or position is influenced by sponsorship.</td></tr>
+<tr><td>Republication</td><td>Story pages and charts may be republished free for
+non-commercial use with attribution and a link to the original permalink. Commercial
+newsrooms can use the embeds and CSVs through the <a href="/partner">partner program</a>.
+Credit the underlying dataset too — it did the work.</td></tr>
 <tr><td>Origin</td><td>Built at Hack for Humanity (UConn School of Business),
 Challenge 4: CTData.org, Made Conversational. Code, logs, and history:
 <a href="https://github.com/alexvnesta/ct-signal">github.com/alexvnesta/ct-signal</a>.</td></tr>

@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>About · CT Signal</title>
-<meta name="description" content="CT Signal is an automated data desk for Connecticut: real stories, real URLs, real receipts — every answer fetched from a named public dataset.">
+<meta name="description" content="CT Signal is an automated data desk for Connecticut: what it costs to live here, who pays, and how your town compares.">
 <link rel="canonical" href="https://ctsignal.org/about">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CT Signal">
 <meta property="og:title" content="About · CT Signal">
-<meta property="og:description" content="CT Signal is an automated data desk for Connecticut: real stories, real URLs, real receipts — every answer fetched from a named public dataset.">
+<meta property="og:description" content="CT Signal is an automated data desk for Connecticut: what it costs to live here, who pays, and how your town compares.">
 <meta property="og:url" content="https://ctsignal.org/about">
 <meta property="og:image" content="https://ctsignal.org/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ctsignal">
 <meta name="twitter:title" content="About · CT Signal">
-<meta name="twitter:description" content="CT Signal is an automated data desk for Connecticut: real stories, real URLs, real receipts — every answer fetched from a named public dataset.">
+<meta name="twitter:description" content="CT Signal is an automated data desk for Connecticut: what it costs to live here, who pays, and how your town compares.">
 <meta name="twitter:image" content="https://ctsignal.org/assets/og-cover.png">
 <meta name="twitter:image:alt" content="About · CT Signal">
 <meta name="theme-color" content="#faf8f3">
@@ -30,8 +30,8 @@
  href="https://ctsignal.org/feed.xml">
 <link rel="alternate" type="application/feed+json" title="CT Signal (JSON)"
  href="https://ctsignal.org/feed.json">
-<link rel="stylesheet" href="/assets/site.css?v=d302841b">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://ctsignal.org/about#webpage","url":"https://ctsignal.org/about","name":"About · CT Signal","description":"CT Signal is an automated data desk for Connecticut: real stories, real URLs, real receipts — every answer fetched from a named public dataset.","isPartOf":{"@type":"WebSite","@id":"https://ctsignal.org/#website"},"inLanguage":"en-US"}</script>
+<link rel="stylesheet" href="/assets/site.css?v=f0aec1f7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://ctsignal.org/about#webpage","url":"https://ctsignal.org/about","name":"About · CT Signal","description":"CT Signal is an automated data desk for Connecticut: what it costs to live here, who pays, and how your town compares.","isPartOf":{"@type":"WebSite","@id":"https://ctsignal.org/#website"},"inLanguage":"en-US"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><header class="site compact" id="top"><div class="compactbar"><a class="brand" href="/">CT<i class="boltwrap" aria-hidden="true"><svg class="bolt" viewBox="0 0 12 18" aria-hidden="true"><path fill="currentColor" d="M7.4 0 0 10.6h4.7L3.2 18l8.8-11.2H6.9L8.9 0z"/></svg></i>Signal</a><nav aria-label="Primary"><a href="/topic/economy">Economy</a><a href="/topic/housing">Housing</a><a href="/topic/local-finance">Taxes</a><a href="/towns">Towns</a><a href="/indicators">Data</a></nav></div></header>
@@ -61,18 +61,27 @@ td:first-child{color:var(--dim);font-size:.78rem;text-transform:uppercase;
 <p class="sub">An automated data desk for Connecticut.</p>
 <p><strong>CT Signal is an automated data desk for Connecticut.</strong> When a story
 breaks, we check what Connecticut's public data says about it — and publish the answer
-within minutes, with the query attached.</p>
+when a named dataset can support it, with the query attached.</p>
 
 <h2>What we are</h2>
-<p>A pipeline that behaves like a newsroom: real stories get real URLs, real timestamps,
-real receipts. Every page on this site was produced the same way: a news story raised a
-question, the closed catalog of validated indicators matched it, a public dataset answered
-it. The ranking, the chart, the date — all fetched from source APIs.</p>
+<p>An automated data desk for Connecticut. It reads public records, does the math, and
+tells you when a ranking misleads. Its beat is what it costs to live here, who pays,
+what gets built, who is working, and how your town compares with the next one over.</p>
+<p>Most stories start with a headline. Some start with our calendar or the data itself.
+Each page says which. The ranking, the chart, the date — all fetched from source APIs.</p>
 
 <h2>What we are not</h2>
-<p>We don't have opinions, predictions, or sponsored posts. We don't accept stories we
-can't verify against a named dataset. If we can't answer a question with fetched data,
-we publish nothing — a missing card is our version of editorial restraint.</p>
+<p>We don't have predictions or sponsored posts. We do sell labeled underwriting;
+<a href="/partner">underwriters</a> can't change a number, ranking, or story. We do
+have a point of view: the reader's. The desk is skeptical of rankings without the gap
+between places, tax rates quoted without assessment ratios, and explanations the data
+can't support. We don't accept stories we can't verify against a named dataset. If we
+can't answer a question with fetched data, we publish nothing.</p>
+
+<h2>The desk</h2>
+<p>The desk calls itself the Clerk internally. It is not a person. In print it says
+“we” only for things it actually did: fetched, compared, calculated, or couldn't find.
+It never says it visited, called, or heard something.</p>
 
 <h2>Why it exists</h2>
 <p>Connecticut has excellent public data and almost no way for a normal reader to meet it
@@ -81,14 +90,16 @@ helpline; the demand is real and the bottleneck is arrival time. CT Signal answe
 questions the news cycle is already asking, so the data shows up when the conversation does.</p>
 
 <h2>How the numbers get here</h2>
-<p>Headlines raise the question; a language model matches the moment to a
-<strong>closed catalog</strong> of validated indicators; numbers come back from executed
-queries against the US Census Bureau, Data Commons, and the Connecticut Open Data
-Portal. <strong>No number on this site was written or rounded by a language model.</strong>
-Every story page carries the dataset link and the literal query. If a fetch fails, the
-card falls back to labeled cache or does not run:
-<a href="https://github.com/alexvnesta/ct-signal">the failure log is public</a> and the
-commits are the audit trail. We fail by absence, never by invention.</p>
+<p>A program picks the question, fetches the numbers from the US Census Bureau, Data
+Commons, FRED, ACIS, and the Connecticut Open Data Portal, and fills in sentences written
+in advance. A language model may help match headlines to datasets; it never writes the
+numbers or sentences. Nobody reviews each story before it publishes. <strong>No number on
+this site was written or rounded by a language model.</strong> Every story page carries the dataset
+link and the literal query. If a fetch fails, the card falls back to labeled cache or
+does not run: <a href="https://github.com/alexvnesta/ct-signal">the failure log is
+public</a> and the commits are the audit trail. We fail by absence, never by
+invention.</p>
+<p>Alex V. Nesta is responsible for the system and its corrections.</p>
 
 <h2>Who runs it</h2>
 <p>Built by <strong>Alex V. Nesta</strong> at Hack for Humanity (UConn School of Business,
@@ -103,14 +114,14 @@ newsroom since. The full pipeline, failure logs, and every card ever published a
 public data answers it. Know where you live.</p>
 <p><a class="subbtn" href="/partner">Partner &amp; underwrite</a></p>
 <p><a href="mailto:hello@ctsignal.org">hello@ctsignal.org</a></p>
-<p><a href="mailto:hello@ctsignal.org?subject=Question%20for%20the%20desk&amp;body=Town%3A%20%0AQuestion%20(one%20sentence)%3A%20">Ask the desk a question</a> — every message is read and logged.</p></div>
+<p><a href="mailto:hello@ctsignal.org?subject=Question%20for%20the%20desk&amp;body=Town%3A%20%0AQuestion%20(one%20sentence)%3A%20">Ask the desk a question</a> — messages are read by Alex V. Nesta and logged.</p></div>
 <div><h2>Sections</h2><ul>
 <li><a href="/">Front page</a></li>
 <li><a href="/archive">Stories</a></li>
 <li><a href="/week">Weekly brief</a></li>
 <li><a href="/towns">Towns</a></li>
 <li><a href="/compare">Compare towns</a></li>
-<li><a href="/indicators">Indicator files</a></li>
+<li><a href="/indicators">Statewide numbers</a></li>
 <li><a href="/sources">Data sources</a></li>
 <li><a href="/feed.xml">RSS feed</a></li></ul></div>
 <div><h2>Newsroom</h2><ul>
@@ -121,8 +132,8 @@ public data answers it. Know where you live.</p>
 <li><a href="/privacy">Privacy</a></li>
 </ul></div>
 <div><h2>Weekly digest</h2>
-<p>The strongest signal of the week, one email, filed Sunday and sent Monday.
-Unsubscribe in one click — we sell no data.</p>
+<p>One email a week: the lead story, what changed, and what the desk is watching.
+Filed Sunday, sent Monday. Unsubscribe in one click — we sell no data.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/ctsignal"
 method="post" target="_blank" rel="noopener">
 <label class="sr-only" for="foot-sub-email">Email address</label>

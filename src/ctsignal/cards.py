@@ -104,7 +104,7 @@ def from_stackup(indicator: dict, proposal: dict, result: dict,
                 if ct:
                     top.append(ct)
             rows = top
-            title = f"{indicator['title']}, top 10 states"
+            title = f"{indicator['title']}, top 10 peers"
         spec = charts.rank_strip(
             rows, title=title, unit=indicator.get("unit", "")
         )
@@ -118,7 +118,7 @@ def from_stackup(indicator: dict, proposal: dict, result: dict,
         "headline": proposal.get("headline"),
         "question": question,
         "answer_text": answer,
-        "answer_values": result["ct"],
+        "answer_values": {**result["ct"], "n": result["n"]},
         "chart_kind": kind,
         "chart": spec,
         "chart2": (charts.state_map(result["rows"],

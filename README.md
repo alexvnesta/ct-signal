@@ -49,11 +49,15 @@ or bad WiFi. The CT grand-list card runs live with no key.
 
 **Status (2026-12-25):** live end-to-end. 22 indicators, 169 real Connecticut
 towns, 236 sitemap paths, 126 tests passing. The front page and story pages
-now follow the Upshot-style redesign: one lead, three supporting stories,
-town lookup, six numbers, and a latest list; serif story body, sans labels,
-one caveat box, and collapsed sources. The Hartford skyline backdrop is back
-behind the wordmark on the front page and story pages. Charts ship desktop and
-mobile SVGs,
+follow the Upshot-style redesign: one lead, three supporting stories, town
+lookup, six numbers, and a latest list; serif story body, sans labels, one
+caveat box, and collapsed sources. Stories now open with the finding and the
+neighbor comparison, then carry a “Why we asked this” box, a “What this means
+at home” worked example, “How we got here,” “What we’re watching next,” and
+“How we reported this.” The byline is “By the CT Signal desk, which is
+automated.” The desk calls itself the Clerk internally; it is not a person and
+never invents quotes. The Hartford skyline backdrop is back behind the wordmark
+on the front page and story pages. Charts ship desktop and mobile SVGs,
 captions name frequency, geography, and span, and Hartford assessments use the
 36.75% residential ratio. Lighthouse 100/100/100/100 on the front page and
 story; 98+ on the remaining surfaces. Every desk opens with an evergreen

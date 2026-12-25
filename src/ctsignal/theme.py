@@ -779,6 +779,31 @@ header.site:not(.compact)::before{content:"";position:absolute;left:1.2rem;
 .wireblock{display:none}
 .tscroll:has(table#tt){max-height:620px;overflow-y:auto}
 #tt thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.story p.byline{font:500 .82rem/1.4 var(--sans);color:var(--dim);margin:0 0 .35rem}
+.story p.byline a{color:var(--dim)}
+.story .card.why{border-top:1px solid var(--rule);padding-top:1rem;margin:1.8rem 0}
+.story .card.why p{font:400 .98rem/1.55 var(--sans);color:var(--dim);margin:.2rem 0}
+.story .card.why p.meta{font:500 .8rem/1.4 var(--sans);color:var(--faint)}
+.story .card.household{background:var(--bg2);border-left:3px solid var(--acc);
+  padding:1rem 1.2rem;margin:1.8rem 0}
+.story .card.household p{font:400 1.05rem/1.6 var(--serif);color:var(--ink);margin:0}
+.story .card.watch{border-left:3px solid var(--ink);padding-left:1rem;margin:1.8rem 0}
+.story .card.watch p{font:400 1rem/1.6 var(--serif);color:var(--ink);margin:0}
+.story .card.method{background:var(--bg2);padding:1rem 1.2rem;margin:1.8rem 0}
+.story .card.method p{font:400 .95rem/1.55 var(--sans);color:var(--dim);margin:.2rem 0}
+.story .card.method p.meta{font:500 .8rem/1.4 var(--sans);color:var(--faint)}
+.home-asking,.home-updated,.home-coming{max-width:var(--wrap);margin:0 auto;padding:0 1.2rem 2rem}
+.home-asking h2,.home-updated h2,.home-coming h2{font:700 1.25rem/1.2 var(--serif);margin:0 0 .5rem}
+.home-asking ul,.home-updated ul,.home-coming ul{list-style:none;margin:0;padding:0;
+  border-top:1px solid var(--rule)}
+.home-asking li,.home-updated li,.home-coming li{border-bottom:1px solid var(--rule);padding:.7rem 0;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;align-items:baseline}
+.home-asking a,.home-updated a,.home-coming a{font:700 1.02rem/1.35 var(--serif);color:var(--ink)}
+.home-asking a:hover,.home-updated a:hover,.home-coming a:hover{color:var(--acc)}
+.home-asking li span,.home-updated li span,.home-coming li span{font:500 .8rem/1.4 var(--sans);color:var(--dim)}
+.home-asking li span{max-width:420px}
+.desk-note{font:400 .95rem/1.55 var(--serif);color:var(--dim);max-width:680px;
+  border-top:1px solid var(--rule);padding-top:1rem;margin:1.5rem 0 0}
 @media(max-width:820px){
   .home-support{grid-template-columns:1fr;gap:1.6rem}
   .number-grid{grid-template-columns:1fr 1fr}
@@ -918,14 +943,14 @@ def footer() -> str:
 public data answers it. Know where you live.</p>
 <p><a class="subbtn" href="/partner">Partner &amp; underwrite</a></p>
 <p><a href="mailto:{email}">{email}</a></p>
-<p><a href="mailto:{email}?subject=Question%20for%20the%20desk&amp;body=Town%3A%20%0AQuestion%20(one%20sentence)%3A%20">Ask the desk a question</a> — every message is read and logged.</p></div>
+<p><a href="mailto:{email}?subject=Question%20for%20the%20desk&amp;body=Town%3A%20%0AQuestion%20(one%20sentence)%3A%20">Ask the desk a question</a> — messages are read by Alex V. Nesta and logged.</p></div>
 <div><h2>Sections</h2><ul>
 <li><a href="/">Front page</a></li>
 <li><a href="/archive">Stories</a></li>
 <li><a href="/week">Weekly brief</a></li>
 <li><a href="/towns">Towns</a></li>
 <li><a href="/compare">Compare towns</a></li>
-<li><a href="/indicators">Indicator files</a></li>
+<li><a href="/indicators">Statewide numbers</a></li>
 <li><a href="/sources">Data sources</a></li>
 <li><a href="/feed.xml">RSS feed</a></li></ul></div>
 <div><h2>Newsroom</h2><ul>
@@ -936,8 +961,8 @@ public data answers it. Know where you live.</p>
 <li><a href="/privacy">Privacy</a></li>
 </ul></div>
 <div><h2>Weekly digest</h2>
-<p>The strongest signal of the week, one email, filed Sunday and sent Monday.
-Unsubscribe in one click — we sell no data.</p>
+<p>One email a week: the lead story, what changed, and what the desk is watching.
+Filed Sunday, sent Monday. Unsubscribe in one click — we sell no data.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/ctsignal"
 method="post" target="_blank" rel="noopener">
 <label class="sr-only" for="foot-sub-email">Email address</label>
