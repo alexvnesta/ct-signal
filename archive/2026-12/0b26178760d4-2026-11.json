@@ -646,7 +646,7 @@
       "right": 64
     },
     "title": {
-      "text": "Unemployment rate vs. other states (percent)"
+      "text": "Unemployment rate, Connecticut vs. U.S."
     },
     "width": "container"
   },
@@ -669,7 +669,7 @@
   "indicator": "unemployment",
   "query": "FRED fredgraph.csv 50 states + DC (<ST>UR, 2026-11); agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics (seasonally adjusted)",
   "question": "Is Connecticut's job market doing better or worse than the rest of the country?",
-  "revalidated_at": "2026-12-25T01:08:38+00:00",
+  "revalidated_at": "2026-12-25T04:50:19+00:00",
   "stream": "stackup",
   "topic": "economy"
 }
