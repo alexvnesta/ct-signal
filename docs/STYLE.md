@@ -28,3 +28,26 @@ Lead with the state, not the pipeline ("Know where you live"). Active voice;
 a license to add synonyms for style — if the plain word is right, repeat it.
 Distinctive rough edges stay: "a one-person newsroom with a heartbeat" is a
 human aside, not polish.
+
+
+## Page design (2026-12-25)
+
+The 2026-12-25 redesign follows explanatory data journalism (NYT Upshot,
+USAFacts) rather than a receipt dashboard.
+
+- **Masthead.** Compact bar on every page. Topic nav is `Economy`, `Housing`,
+  `Taxes`, `Towns`, `Data`. The dateline appears only on non-compact pages.
+- **Front page.** One lead, three supporting stories from different topics,
+  a town lookup band, six numbers, then the latest list. No wire block and no
+  tailpiece. The lead keeps the peer rank in its headline; the chart must
+  match the headline's claim.
+- **Story page.** Serif body at a narrow measure, sans labels. The sequence is
+  chart, `What changed`, `Why it matters`, one `What this doesn't tell you`
+  caveat box, vote, keep reading, and a single collapsed
+  `Sources, data and downloads` section.
+- **Charts.** Every chart ships a desktop 580px SVG and a mobile 300px
+  `-m.svg`; captions name frequency, geography, and the actual date span.
+  Hartford residential assessments use 36.75%, not the statewide 70% default.
+- **Accessibility.** Links in text are underlined, footer targets are at least
+  24px, and pages must not overflow at 320px. Lighthouse mobile bar is
+  100/100/100/100 on the front page and story.

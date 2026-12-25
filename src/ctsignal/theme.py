@@ -642,6 +642,166 @@ font:inherit;font-size:.87rem;font-weight:700;cursor:pointer;min-height:44px}
 .week-board td{padding:.6rem .8rem;border-bottom:1px solid var(--rule);
   font-size:.92rem;font-variant-numeric:tabular-nums}
 .week-board td.num{font-weight:700;color:var(--ink)}
+
+/* ---------------------------------------------------------------- v2 ---
+   The Upshot of Connecticut: one lead, one idea per chart, serif story
+   text, sans labels, no broadsheet ornament. These overrides replace the
+   old nameplate/grid while keeping every existing page class working. */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;
+  font-display:swap;src:url("/assets/fonts/newsreader-400-latin.woff2")
+  format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,
+  U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,
+  U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#fffdf9;--bg2:#f7f4ed;--panel:#fffdf9;--panel2:#f2eee5;
+  --line:#d9d3c6;--rule:#e7e2d8;--ink:#141414;--dim:#4b4b4b;--faint:#6b6b6b;
+  --acc:#a84a00;--acc2:#d9772b;--blue:#1f4f9c;--ok:#1a6e41;--warn:#8a6d1f;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --wrap:1120px;--col:700px}
+html,body{background:var(--bg)}
+body{font:16px/1.55 var(--sans);color:var(--ink)}
+header.site{background:var(--bg);border-bottom:1px solid var(--rule)}
+.compactbar{max-width:var(--wrap);padding:1rem 1.2rem;border-bottom:0;
+  justify-content:space-between;gap:.6rem 1.2rem}
+.compactbar .brand{font:700 clamp(1.35rem,2.2vw,1.65rem)/1.05 var(--serif);
+  letter-spacing:.01em;padding:0}
+.compactbar nav{display:flex;flex-wrap:wrap;justify-content:flex-end;
+  gap:.1rem .15rem}
+.compactbar nav a{color:var(--dim);font:600 .84rem/1 var(--sans);
+  padding:.55rem .7rem;min-height:44px;display:inline-flex;align-items:center;
+  text-transform:none;letter-spacing:0;border-bottom:2px solid transparent}
+.compactbar nav a:hover{color:var(--ink)}
+.compactbar nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--acc)}
+.dateline{max-width:var(--wrap);margin:0 auto;padding:0 1.2rem 1rem;
+  text-align:left;border:0;color:var(--faint);font:500 .78rem/1.3 var(--sans);
+  letter-spacing:.01em;text-transform:none}
+.latest{padding:2.2rem 0 0}
+.frontbar{max-width:var(--wrap);margin:0 auto;padding:0 1.2rem 1.2rem;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;
+  border-bottom:1px solid var(--rule);margin-bottom:1.8rem}
+.frontdek{font:400 1rem/1.5 var(--sans);color:var(--dim);max-width:720px;margin:0}
+.frontlinks{font:600 .82rem/1.4 var(--sans);white-space:nowrap;margin:0}
+.frontlinks a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.home-lead{max-width:var(--wrap);margin:0 auto;padding:0 1.2rem 2.4rem}
+.lead{max-width:860px;margin:0 auto;background:none;border:0;padding:0}
+.lead .kicker{font:700 .72rem/1.2 var(--sans);text-transform:uppercase;
+  letter-spacing:.12em;color:var(--acc);display:block;margin-bottom:.55rem}
+.lead h2.lead-h{font:700 clamp(2.35rem,4.5vw,3.2rem)/1.06 var(--serif);
+  letter-spacing:-.02em;margin:.2rem 0 1rem;max-width:820px}
+.lead-h a{color:var(--ink);text-decoration:none}
+.lead-h a:hover{color:var(--acc)}
+.lead-dek{font:400 1.12rem/1.5 var(--sans);color:var(--dim);max-width:680px;margin:0 0 .7rem}
+.lead-lede{font:400 1.12rem/1.6 var(--serif);color:var(--ink);max-width:680px;margin:0}
+.lead .vizwrap{margin:1.6rem 0 1rem}
+.lead .meta{font:500 .78rem/1.4 var(--sans);color:var(--dim)}
+.home-support{max-width:var(--wrap);margin:0 auto;padding:1.6rem 1.2rem 2.4rem;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;
+  border-top:1px solid var(--rule)}
+.support-card{background:none;border:0;padding:0;margin:0}
+.support-card .kicker{font:700 .7rem/1.2 var(--sans);text-transform:uppercase;
+  letter-spacing:.11em;color:var(--acc);display:block;margin-bottom:.45rem}
+.support-card h3{font:700 1.35rem/1.25 var(--serif);letter-spacing:-.01em;margin:.2rem 0 .5rem}
+.support-card h3 a{color:var(--ink);text-decoration:none}
+.support-card h3 a:hover{color:var(--acc)}
+.support-card p{font:400 .92rem/1.5 var(--sans);color:var(--dim);margin:0}
+.home-band{max-width:var(--wrap);margin:0 auto;padding:0 1.2rem 2.4rem}
+.home-band .townbox{background:var(--bg2);border:1px solid var(--rule);
+  border-radius:6px;padding:1.2rem 1.3rem}
+.home-numbers{max-width:var(--wrap);margin:0 auto;padding:0 1.2rem 2.4rem}
+.home-numbers h2,.home-latest h2{font:700 1.5rem/1.2 var(--serif);margin:0 0 .3rem}
+.home-numbers .sechelp,.home-latest .sechelp{font:400 .92rem/1.5 var(--sans);
+  color:var(--dim);margin:0 0 1rem;text-align:left}
+.number-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule)}
+.number{background:var(--bg);padding:1rem 1.1rem;display:block;color:var(--ink);
+  text-decoration:none!important;min-height:0}
+.number:hover{background:var(--bg2)}
+.number-label{font:700 .7rem/1.2 var(--sans);text-transform:uppercase;
+  letter-spacing:.09em;color:var(--dim);display:block}
+.number-value{font:700 1.85rem/1.1 var(--serif);display:block;margin:.35rem 0 .2rem;
+  font-variant-numeric:tabular-nums}
+.number-note{font:500 .78rem/1.3 var(--sans);color:var(--dim);display:block}
+.home-latest{max-width:var(--wrap);margin:0 auto;padding:0 1.2rem 3rem}
+.latest-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.latest-list li{border-bottom:1px solid var(--rule);padding:.85rem 0;
+  display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.latest-list a{font:700 1.08rem/1.3 var(--serif);color:var(--ink)}
+.latest-list a:hover{color:var(--acc)}
+.latest-list .when{font:500 .75rem/1.3 var(--sans);color:var(--faint);white-space:nowrap}
+.story{max-width:var(--col);padding:2.2rem 1.2rem 4rem}
+.story .breadcrumb{font:600 .78rem/1.3 var(--sans);margin-bottom:1.4rem}
+.story .kicker{font:700 .72rem/1.2 var(--sans);text-transform:uppercase;
+  letter-spacing:.12em;color:var(--acc);margin-bottom:.6rem}
+.storyh1{font:700 clamp(2.1rem,4.6vw,3.35rem)/1.07 var(--serif);
+  letter-spacing:-.02em;margin:.2rem 0 .8rem}
+.story p.storyq{font:400 1.12rem/1.5 var(--sans);color:var(--dim);margin:0 0 .7rem}
+.story p.storymeta{font:500 .78rem/1.4 var(--sans);color:var(--dim);margin:0 0 1.6rem}
+.storymeta>span{white-space:normal}
+.story p.storylede{font:400 1.22rem/1.62 var(--serif);color:var(--ink);margin:1.2rem 0 1.6rem}
+.story p{font:400 1.08rem/1.65 var(--serif);color:var(--ink)}
+.story .card{background:none;border:0;padding:0;margin:1.6rem 0}
+.story .card .label,.card .label{font:700 .72rem/1.2 var(--sans);
+  text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin:0 0 .5rem}
+.story .vizwrap{margin:1.4rem 0 1rem}
+.story .meta{font:500 .8rem/1.45 var(--sans);color:var(--dim)}
+.story .answerbox{font:400 1.1rem/1.6 var(--serif);background:none;border:0;padding:0}
+.story .provenance,.story .databox,.story .embed{border-top:1px solid var(--rule);
+  padding-top:1rem;margin-top:1.2rem}
+.story .provenance code{font:500 .78rem/1.4 var(--mono);overflow-wrap:anywhere}
+.story .card.context h2.label{margin-top:1.4rem}
+.story .card.context h2.label:first-child{margin-top:0}
+.story .vote{border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:1rem}
+.story .related,.story .siblings{border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:1rem}
+.card{background:none;border:0;padding:0;margin:1.4rem 0}
+.vizwrap{background:none;border:0;padding:0}
+.tile{background:none;border:0;padding:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.tile .tname{font:700 .72rem/1.2 var(--sans);text-transform:uppercase;
+  letter-spacing:.09em;color:var(--dim)}
+.tile .val{font:700 1.7rem/1.1 var(--serif);margin:.3rem 0}
+.tile .chip{font:500 .76rem/1.3 var(--sans);color:var(--dim);display:block}
+.footgrid{max-width:var(--wrap);border-top:1px solid var(--rule);
+  padding:2rem 1.2rem;gap:2rem}
+.footgrid h2{font:700 .95rem/1.2 var(--serif);margin:0 0 .6rem}
+.footgrid p,.footgrid li,.footgrid a{font:400 .82rem/1.5 var(--sans);color:var(--dim)}
+.footgrid ul{list-style:none;padding:0;margin:0}
+.footgrid li{margin:.25rem 0}
+.footgrid li a{display:inline-flex;align-items:center;min-height:24px;padding:.1rem 0}
+.kicker a{text-decoration:underline;text-underline-offset:2px}
+.site footer{border-top:0}
+.tailpiece{display:none}
+.wireblock{display:none}
+.tscroll:has(table#tt){max-height:620px;overflow-y:auto}
+#tt thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+@media(max-width:820px){
+  .home-support{grid-template-columns:1fr;gap:1.6rem}
+  .number-grid{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .frontbar{flex-direction:column;align-items:flex-start;gap:.6rem}
+  .frontlinks{white-space:normal}
+  .compactbar{flex-wrap:wrap;justify-content:center;padding:.7rem 1rem}
+  .compactbar nav{justify-content:center}
+  .compactbar nav a{padding:.45rem .5rem;font-size:.78rem}
+  .dateline{text-align:center;padding:0 1rem .8rem}
+  .lead-h{font-size:2.1rem}
+}
+@media(max-width:720px){
+  .vizwrap .viz{min-height:min(var(--viz-h,0px),240px)!important;
+    max-height:240px!important;overflow:visible!important}
+}
+@media(max-width:360px){
+  .compactbar nav a{font-size:.72rem;padding:.4rem .3rem}
+}
+@media(max-width:520px){
+  .number-grid{grid-template-columns:1fr 1fr}
+  .number-value{font-size:1.45rem}
+  .footgrid{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .footgrid>div:first-child,.footgrid>div:last-child{grid-column:1/-1}
+  .tiles{grid-template-columns:1fr}
+  .home-lead,.home-support,.home-band,.home-numbers,.home-latest{padding-left:1rem;padding-right:1rem}
+  .story{padding-left:1rem;padding-right:1rem}
+  .latest-list li{flex-direction:column;gap:.2rem}
+}
 """
 
 # ------------------------------------------------------------- components ---
@@ -656,27 +816,28 @@ _BRAND = f'<a class="brand" href="/">CT{_BOLT}Signal</a>'
 _RSS_BOLT = _BOLT_SVG
 
 _NAV_ITEMS = (
-    ("/", "The board"),
-    ("/archive", "Stories"),
+    ("/topic/economy", "Economy"),
+    ("/topic/housing", "Housing"),
+    ("/topic/local-finance", "Taxes"),
     ("/towns", "Towns"),
-    ("/indicators", "Indicators"),
-    ("/about", "About"),
+    ("/indicators", "Data"),
 )
 
 
 def _active_nav_href(path: str) -> str:
     p = (path or "").strip()
-    if p in ("", "/"):
-        return "/"
-    if p.startswith(("/archive", "/story", "/topic", "/week")):
-        return "/archive"
+    for prefix, href in (("/topic/economy", "/topic/economy"),
+                         ("/topic/housing", "/topic/housing"),
+                         ("/topic/local-finance", "/topic/local-finance"),
+                         ("/topic/equity", "/topic/economy"),
+                         ("/topic/justice", "/topic/economy"),
+                         ("/topic/weather", "/topic/economy")):
+        if p.startswith(prefix):
+            return href
     if p.startswith(("/town", "/compare")):
         return "/towns"
     if p.startswith("/indicator"):
         return "/indicators"
-    if p.startswith(("/about", "/masthead", "/corrections", "/privacy",
-                     "/sources", "/partner")):
-        return "/about"
     return ""
 
 
@@ -702,28 +863,15 @@ def dateline(now: dt.datetime | None = None) -> str:
 
 
 def header(*, compact: bool = False, active_path: str = "") -> str:
-    # The nameplate carries the house drawing itself: the light skyline sits
-    # behind the wordmark like a printer's ornament, at quarter strength.
-    # (The full-strength copy stays as the page's tailpiece at the bottom.)
-    # On inner pages the content is the front page, so the masthead
-    # reduces to one compact bar.
+    """One compact masthead on every page: wordmark, topic nav, edition line.
+    The Upshot is a desk, not a broadsheet; the story is the front page."""
     nav = _nav_html(active_path)
-    if compact:
-        return (
-            '<a class="skip" href="#main">Skip to content</a>'
-            '<header class="site" id="top">'
-            f'<div class="compactbar">{_BRAND}'
-            f'<nav aria-label="Primary">{nav}</nav></div></header>'
-        )
+    line = "" if compact else f'<div class="dateline">{dateline()}</div>'
     return (
         '<a class="skip" href="#main">Skip to content</a>'
         '<header class="site" id="top">'
-        '<div class="wrap nameplate">'
-        '<img class="plate-art" src="/assets/skyline-light-900.webp" '
-        'width="900" height="336" alt="" aria-hidden="true">'
-        + _BRAND + '</div>'
-        f'<div class="dateline">{dateline()}</div>'
-        f'<nav class="sitebar" aria-label="Primary">{nav}</nav></header>'
+        f'<div class="compactbar">{_BRAND}'
+        f'<nav aria-label="Primary">{nav}</nav></div>{line}</header>'
     )
 
 
@@ -764,7 +912,7 @@ public data answers it. Know where you live.</p>
 <p><a href="mailto:{email}">{email}</a></p>
 <p><a href="mailto:{email}?subject=Question%20for%20the%20desk&amp;body=Town%3A%20%0AQuestion%20(one%20sentence)%3A%20">Ask the desk a question</a> — every message is read and logged.</p></div>
 <div><h2>Sections</h2><ul>
-<li><a href="/">The board</a></li>
+<li><a href="/">Front page</a></li>
 <li><a href="/archive">Stories</a></li>
 <li><a href="/week">Weekly brief</a></li>
 <li><a href="/towns">Towns</a></li>
@@ -1139,9 +1287,16 @@ def viz(spec_json: str, el_id: str, *, label: str,
                f'Show all {n} peers</label>'
                f'<label class="peersum-c" for="{el_id}-pp">'
                f'Hide full peer chart</label>')
-    ssr = (f'<img class="viz-ssr" src="{_ESC(preview_src)}" alt="" '
-           f'decoding="async" loading="eager">'
-           if preview_src else "")
+    if preview_src and ".svg" in preview_src:
+        mobile = preview_src.replace(".svg", "-m.svg")
+        ssr = (f'<picture><source media="(max-width:720px)" '
+               f'srcset="{_ESC(mobile)}"><img class="viz-ssr" '
+               f'src="{_ESC(preview_src)}" alt="" decoding="async" '
+               f'loading="eager"></picture>')
+    else:
+        ssr = (f'<img class="viz-ssr" src="{_ESC(preview_src)}" alt="" '
+               f'decoding="async" loading="eager">'
+               if preview_src else "")
     return (f'<figure class="vizwrap">{ctl}<div class="viz" id="{el_id}" role="img" '
             f'tabindex="0" aria-label="{_ESC(label)}"{reserve}>{ssr}</div>'
             f'{summary or ""}{cap}</figure>'

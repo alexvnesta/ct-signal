@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import pathlib
+import sys
 
 EXPORT_WIDTH = 680          # px; 2x scale below, so the file lands ~1360 wide
 BG = "#0e141b"              # site background: PNGs must read on Reddit white
@@ -63,45 +64,62 @@ def _export_spec(spec: dict) -> dict:
     return copy
 
 
-def _paper_svg_spec(spec: dict) -> dict:
+def _paper_svg_spec(spec: dict, width: int = 580) -> dict:
     """Static paper-palette spec for instant zero-JS first paint.
     Uses a fixed viewport width so vl-convert produces a clean viewBox SVG
     that scales fluidly before Vega-Embed hydrates interactivity."""
     copy = json.loads(json.dumps(spec))
-    copy["width"] = 580
+    copy["width"] = width
     copy["background"] = "transparent"
     copy.pop("autosize", None)
+    if width < 580:
+        copy["padding"] = {"right": 28}
     return copy
 
 
 def export_svg(card: dict, assets_dir: pathlib.Path) -> pathlib.Path | None:
-    """Write assets/chart-<id>.svg (paper palette) for zero-flash SSR chart
-    paint on mobile and desktop before Vega-Embed loads."""
+    """Write assets/chart-<id>.svg (580px) and -m.svg (360px) for instant
+    zero-JS first paint. The mobile render keeps labels at 12px on phones."""
     spec = card.get("chart")
     if not spec:
         return None
-    payload = json.dumps(_paper_svg_spec(spec), sort_keys=True)
-    digest = hashlib.sha1(payload.encode()).hexdigest()
-    out = assets_dir / f"chart-{card['id']}.svg"
-    stamp = assets_dir / f"chart-{card['id']}.svg.ver"
-    if out.exists() and stamp.exists():
-        try:
-            if stamp.read_text().strip() == digest:
-                return out
-        except OSError:
-            pass
     try:
         import vl_convert
-        svg = vl_convert.vegalite_to_svg(payload)
-        if not svg:
-            return None
-    except Exception:
+    except Exception as exc:
+        print(f"share: vl_convert unavailable for {card.get('id')}: {exc}",
+              file=sys.stderr)
         return None
-    tmp = out.with_name(out.name + ".tmp")
-    tmp.write_text(svg, encoding="utf-8")
-    os.replace(tmp, out)
-    stamp.write_text(digest)
-    return out
+
+    def _render(width: int, suffix: str) -> pathlib.Path | None:
+        payload = json.dumps(_paper_svg_spec(spec, width), sort_keys=True)
+        digest = hashlib.sha1(payload.encode()).hexdigest()
+        out = assets_dir / f"chart-{card['id']}{suffix}.svg"
+        stamp = assets_dir / f"chart-{card['id']}{suffix}.svg.ver"
+        if out.exists() and stamp.exists():
+            try:
+                if stamp.read_text().strip() == digest:
+                    return out
+            except OSError:
+                pass
+        try:
+            svg = vl_convert.vegalite_to_svg(payload)
+            if not svg:
+                print(f"share: empty SVG for {card.get('id')}{suffix}",
+                      file=sys.stderr)
+                return None
+        except Exception as exc:
+            print(f"share: SVG render failed for {card.get('id')}{suffix}: {exc}",
+                  file=sys.stderr)
+            return None
+        tmp = out.with_name(out.name + ".tmp")
+        tmp.write_text(svg, encoding="utf-8")
+        os.replace(tmp, out)
+        stamp.write_text(digest)
+        return out
+
+    desktop = _render(580, "")
+    _render(300, "-m")
+    return desktop
 
 
 def export(card: dict, assets_dir: pathlib.Path) -> pathlib.Path | None:
@@ -132,8 +150,11 @@ def export(card: dict, assets_dir: pathlib.Path) -> pathlib.Path | None:
             except TypeError:
                 continue
         if not png:
+            print(f"share: empty PNG for {card.get('id')}", file=sys.stderr)
             return None
-    except Exception:
+    except Exception as exc:
+        print(f"share: PNG render failed for {card.get('id')}: {exc}",
+              file=sys.stderr)
         return None
     tmp = out.with_name(out.name + ".tmp")
     tmp.write_bytes(png)

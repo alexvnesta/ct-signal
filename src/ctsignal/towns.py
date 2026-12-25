@@ -38,6 +38,18 @@ SCHEMA = 2   # bump when parsing/cleaning rules change; older
 STORY_FOR = {"income": "916a9da3173f", "poverty": "797faed5a836",
              "rent": "0125297ea839", "value": "517fafa716bc"}
 
+# Hartford is the one Connecticut municipality that does not assess
+# residential property at the 70% statutory ratio. Its tax office publishes
+# 36.75% for residential property; using 70% nearly doubles the estimate.
+ASSESS_RATIO = 0.70
+HARTFORD_ASSESS_RATIO = 0.3675
+
+
+def assess_ratio_for(town: str) -> float:
+    """Residential assessment ratio for a town, per CGS §12-64 and Hartford's
+    published exception. Every tax estimate should call this, not 0.70."""
+    return HARTFORD_ASSESS_RATIO if str(town).strip().lower() == "hartford" else ASSESS_RATIO
+
 
 def _clean(raw: str, kind: str, field: str = "") -> float | int | None:
     try:
@@ -899,6 +911,7 @@ def compare_data(data: dict, cards: list[dict] | None = None) -> dict:
             "poverty": t.get("poverty"), "poverty_r": t.get("poverty_rank"),
             "rent": t.get("rent"), "rent_r": t.get("rent_rank"),
             "value": t.get("value"), "value_r": t.get("value_rank"),
+            "assess_ratio": assess_ratio_for(t["name"]),
         }
     meta: dict = {
         "vintage": data.get("vintage", ""),
@@ -1039,8 +1052,8 @@ _COMPARE_JS = r"""<script>
     syncUrl();
     var chosen = currentSlugs();
     var pr = currentPrice();
-    var ratio = M.assess_ratio || 0.70;
-    var stateTax = M.state_mill ? Math.round(pr * ratio * M.state_mill / 1000) : null;
+    var stateRatio = M.assess_ratio || 0.70;
+    var stateTax = M.state_mill ? Math.round(pr * stateRatio * M.state_mill / 1000) : null;
 
     var headCells = chosen.map(function(s){
       return '<th><span class="ct-name">'+T[s].n+'</span><a href="/town/'+s+'">Full town file \u2192</a></th>';
@@ -1048,12 +1061,12 @@ _COMPARE_JS = r"""<script>
     var rows = [
       {
         label: "Est. annual tax on a "+usd(pr)+" home",
-        sub: "70% statutory assessment \u00d7 "+(M.mill_fy||"FY2027")+" mill rate",
+        sub: "Town assessment ratio \u00d7 "+(M.mill_fy||"FY2027")+" mill rate",
         hi: true,
         bench: stateTax ? usd(stateTax)+"/yr ("+usd(stateTax/12)+"/mo)" : "\u2014",
         cell: function(t){
           if (t.mill == null) return '<span class="cm-val">\u2014</span>';
-          var yr = Math.round(pr * ratio * t.mill / 1000);
+          var yr = Math.round(pr * (t.assess_ratio || stateRatio) * t.mill / 1000);
           var diff = stateTax ? (yr - stateTax) : null;
           var ds = diff === null ? "" : (diff >= 0 ? "+"+usd(diff)+" vs. CT" : "-"+usd(Math.abs(diff))+" vs. CT");
           return '<span class="cm-val">'+usd(yr)+'/yr</span><span class="cm-rk">'+usd(yr/12)+'/mo'+(ds ? ' \u00b7 '+ds : '')+'</span>';
@@ -1152,11 +1165,11 @@ _COMPARE_JS = r"""<script>
     copyText(url, this, "\u2713 Link copied");
   });
   document.getElementById("cmp-copy-sum").addEventListener("click", function(){
-    var chosen = currentSlugs(), pr = currentPrice(), ratio = M.assess_ratio || 0.70;
+    var chosen = currentSlugs(), pr = currentPrice(), stateRatio = M.assess_ratio || 0.70;
     var lines = ["Connecticut town comparison ("+chosen.map(function(s){return T[s].n;}).join(" vs. ")+"):"];
     chosen.forEach(function(s){
       var t = T[s];
-      var tax = t.mill!=null ? usd(Math.round(pr * ratio * t.mill / 1000))+"/yr on "+usd(pr)+" home" : "mill rate n/a";
+      var tax = t.mill!=null ? usd(Math.round(pr * (t.assess_ratio || stateRatio) * t.mill / 1000))+"/yr on "+usd(pr)+" home" : "mill rate n/a";
       var sale = t.sale!=null ? ", 2024 median home sale "+usd(t.sale) : "";
       var sch = t.school!=null ? ", school spending "+usd(t.school)+"/pupil" : "";
       lines.push("- "+t.n+": "+(t.mill!=null?t.mill.toFixed(2)+" mills":"n/a")+" ("+tax+")"+sale+sch+".");

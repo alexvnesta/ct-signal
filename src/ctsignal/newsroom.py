@@ -93,6 +93,21 @@ def _display_prose(text: str) -> str:
                   lambda m: _data_date(m.group(0)), str(text))
 
 
+_TOPIC_LABELS = {"local-finance": "Taxes", "equity": "Equity",
+                 "justice": "Justice", "weather": "Weather",
+                 "housing": "Housing", "economy": "Economy"}
+_DESK_LABELS = {"stackup": "Economy desk", "local": "Towns desk",
+                "national": "National desk", "ct": "Connecticut desk"}
+
+
+def topic_label(topic: str) -> str:
+    return _TOPIC_LABELS.get(str(topic), str(topic).replace("-", " ").title())
+
+
+def desk_label(stream: str) -> str:
+    return _DESK_LABELS.get(str(stream), str(stream).replace("-", " ").title() + " desk")
+
+
 def _finding(card: dict) -> str:
     """The headline is the finding, not the standing question. Derived from
     the answer so every page is reproducible from its own card JSON; the
@@ -126,6 +141,18 @@ def _finding(card: dict) -> str:
     return raw or str(card.get("question") or "").strip()
 
 
+def _peer_label(n) -> str:
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return f"{n} peers"
+    if n == 51:
+        return "51 states and D.C."
+    if n == 52:
+        return "52 states, D.C. and Puerto Rico"
+    return f"{n} peers"
+
+
 def _story_lede(card: dict) -> str:
     """Continuation lede that avoids repeating the H1 finding word-for-word.
     Derived strictly from answer_text without inventing numbers or claims."""
@@ -137,7 +164,8 @@ def _story_lede(card: dict) -> str:
         tail = full[len(finding) + 2:].strip()
         if tail.startswith("the "):
             if "peer" in tail:
-                return "That ranks " + tail[4:]
+                out = "That ranks " + tail[4:]
+                return re.sub(r"of (\d+) peers", lambda m: f"of {_peer_label(m.group(1))}", out)
             return "That is " + tail
         return "That is " + tail
     if " — " in full:
@@ -147,7 +175,8 @@ def _story_lede(card: dict) -> str:
     if ", adding " in full:
         tail = full.split(", adding ", 1)[1].strip()
         if tail:
-            return f"Across the towns measured, that added {tail}"
+            subject = finding.split(" led ", 1)[0] if " led " in finding else "That"
+            return f"{subject} added {tail}"
     return full
 
 
@@ -180,7 +209,7 @@ def _spec_json(obj) -> str:
 
 def _trigger_html(card: dict) -> str:
     prefix, title = theme.trigger_parts(card)
-    return (f'<div class="card"><h2 class="label">Source</h2>'
+    return (f'<div class="card"><h2 class="label">In the news</h2>'
             f'<div style="font-size:1.05rem;line-height:1.35">{prefix}{title}</div></div>')
 
 
@@ -265,6 +294,29 @@ def _place_line(card: dict) -> str:
             f'the middle.</p>')
 
 
+def _chart_span(card: dict) -> tuple[str, str]:
+    """First and last date in a chart's own data, across layers. Captions
+    should describe the picture the reader sees, not a remembered series."""
+    chart = card.get("chart") or {}
+    dates: list[str] = []
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            data = obj.get("data")
+            if isinstance(data, dict) and isinstance(data.get("values"), list):
+                for row in data["values"]:
+                    if isinstance(row, dict) and isinstance(row.get("date"), str):
+                        dates.append(row["date"])
+            for value in obj.values():
+                walk(value)
+        elif isinstance(obj, list):
+            for value in obj:
+                walk(value)
+
+    walk(chart)
+    return (min(dates), max(dates)) if dates else ("", "")
+
+
 def chart_intro(card: dict, *, on_home: bool = False) -> tuple[str, str]:
     """(caption, aria-label) for a card's primary chart — the honest artwork
     line, shared by the story page and the home hero so the lead's picture
@@ -289,11 +341,18 @@ def chart_intro(card: dict, *, on_home: bool = False) -> tuple[str, str]:
                      f'“{_display_prose(card["question"])}”. '
                      f'{_display_prose(card["answer_text"])}')
             return desc, label
-        cadence = ("Quarterly" if card.get("series_freq") == "quarterly"
-                   else "Monthly")
-        desc = (f"{cadence} US series since the early 2000s; the newest "
-                f"observation is at the right edge. {src_tail}")
-        label = (f'US trend chart for “{_display_prose(card["question"])}”. '
+        freq = card.get("series_freq")
+        cadence = ("Weekly" if freq == "weekly" else
+                   "Quarterly" if freq == "quarterly" else "Monthly")
+        first, last = _chart_span(card)
+        subject = ("Connecticut"
+                   if "connecticut" in (str((card.get("chart") or {}).get("title"))
+                                        + str(card.get("answer_text"))).lower()
+                   else "US")
+        span = (f", {first[:4]}–{last[:4]}" if first and last else "")
+        desc = (f"{cadence} {subject} series{span}; the newest observation "
+                f"is at the right edge. {src_tail}")
+        label = (f'{subject} trend chart for “{_display_prose(card["question"])}”. '
                  f'{_display_prose(card["answer_text"])}')
         return desc, label
     if card.get("stream") == "local":
@@ -312,8 +371,10 @@ def chart_intro(card: dict, *, on_home: bool = False) -> tuple[str, str]:
                  f'“{_display_prose(card["question"])}”. '
                  f'{_display_prose(card["answer_text"])}')
     elif kind == "trend":
+        first, last = _chart_span(card)
+        span = f", {first[:4]}–{last[:4]}" if first and last else ""
         desc = ("Monthly series, Connecticut (orange) against the United "
-                f"States average. {src_tail}")
+                f"States average{span}. {src_tail}")
         label = (f'Time-trend chart for '
                  f'“{_display_prose(card["question"])}”. '
                  f'{_display_prose(card["answer_text"])}')
@@ -937,6 +998,36 @@ def _lowest_mill_rates_html(card: dict) -> str:
     )
 
 
+def _caveat_html(card: dict) -> str:
+    """One honest limit, in plain language. The Upshot habit: say what the
+    number does not establish before the reader has to guess."""
+    stream = str(card.get("stream") or "")
+    indicator = str(card.get("indicator") or "")
+    if stream == "national":
+        text = ("This is a national or regional series, not a Connecticut "
+                "measurement. It is here for context; the state number is "
+                "the one to use for Connecticut.")
+    elif stream == "stackup":
+        text = ("A peer rank compares states on one measure. It does not "
+                "explain why the gap exists, and a one-place move can be "
+                "within the source's margin of error.")
+    elif indicator == "mill_rates":
+        text = ("Mill rates are levied on assessed value, not market value. "
+                "The estimate here uses each town's residential assessment "
+                "ratio and excludes exemptions, special districts, and "
+                "phase-ins.")
+    elif stream == "local":
+        text = ("Town tables are annual snapshots. A single project, "
+                "revaluation, or small-number estimate can move one year; "
+                "the rank is not a forecast.")
+    else:
+        text = ("This is one measure from one dataset. It does not establish "
+                "cause, and small differences can fall within the source's "
+                "margin of error.")
+    return (f'<div class="card caveat"><h2 class="label">What this doesn’t '
+            f'tell you</h2><p>{_ESC(text)}</p></div>')
+
+
 def story_html(card: dict, siblings: list[dict] | None = None) -> str:
     q = _ESC(card["question"])
     a = _ESC(_story_lede(card))
@@ -992,8 +1083,7 @@ def story_html(card: dict, siblings: list[dict] | None = None) -> str:
         '}else{fb(t);}};})();</script>'
     )
     kicker = (f'<a class="klink" href="/topic/{_ESC(card["topic"])}">'
-              f'{_ESC(card["topic"])}</a> · {_ESC(card["stream"])} desk'
-              f'{cache_badge}')
+              f'{_ESC(topic_label(card["topic"]))}</a>{cache_badge}')
     og = _story_og(card)
     # The finding owns the H1; the standing question becomes the deck. The
     # 1200×630 social cover is kept out of the reading column so the page
@@ -1017,20 +1107,24 @@ def story_html(card: dict, siblings: list[dict] | None = None) -> str:
 </header>
 <p class="storylede">{a}</p>
 {_place_line(card)}
-<div class="card"><h2 class="label">The data</h2>{chart}{chart2}
-{_data_table_html(card)}{action_bar}</div>
+<div class="card"><h2 class="label">The data</h2>{chart}{chart2}</div>
 {_lowest_mill_rates_html(card)}
 {_context_html(card)}
+{_caveat_html(card)}
 {_vote_widget(card)}
-{_trigger_html(card)}
 {_siblings_html(card, siblings)}
 {_related_html(card, siblings)}
+<details class="sources"><summary>Sources, data and downloads</summary>
+{_trigger_html(card)}
 {_provenance_html(card)}
 {_freshness_html(card)}
+{_data_table_html(card)}
+{action_bar}
 <details class="embed"><summary>Embed this story</summary>
 <p class="meta">Free to embed with attribution — the embed stays updated as
 the underlying data refreshes.</p>
 <textarea id="embed-snippet" name="embed-snippet" aria-label="Embed code for this story" readonly rows="2" onclick="this.select()">&lt;iframe src="{_ESC(config.SITE_URL)}/story/{card["id"]}/embed" width="100%" height="540" style="border:0;border-radius:10px" loading="lazy" title="{_ESC(card["question"])}"&gt;&lt;/iframe&gt;</textarea>
+</details>
 </details>
 <p class="meta">Found an error? Corrections are public, annotated, and diffable —
 see <a href="/corrections">the corrections policy</a>.</p>
@@ -1893,12 +1987,13 @@ def _town_kpis_html(town: str, pieces: dict, rec: dict | None,
             f'{row["rate"]:.2f}',
             f'{_tw._ord(row["rank"])}-highest of {n}',
         ))
-        if av.get("state") and rec and rec.get("value") and av.get("assess_ratio"):
-            est = rec["value"] * av["assess_ratio"] * row["rate"] / 1000
+        if av.get("state") and rec and rec.get("value"):
+            ratio = _tw.assess_ratio_for(town)
+            est = rec["value"] * ratio * row["rate"] / 1000
             cards.append((
                 "Est. median home tax",
                 f"${est:,.0f}/yr",
-                f'70% of ${rec["value"]:,.0f}',
+                f'{ratio * 100:.2f}% of ${rec["value"]:,.0f}',
             ))
     if rec:
         n_acs = (snap or {}).get("n") or 169
@@ -1951,8 +2046,9 @@ def _town_share_bar_html(town: str, slug: str, pieces: dict,
         n = av.get("n") or len(card.get("towns") or [])
         from . import towns as _tw
         tax_bit = ""
-        if rec and rec.get("value") and av.get("assess_ratio"):
-            est = rec["value"] * av["assess_ratio"] * row["rate"] / 1000
+        if rec and rec.get("value"):
+            ratio = _tw.assess_ratio_for(town)
+            est = rec["value"] * ratio * row["rate"] / 1000
             tax_bit = f" (est. ${est:,.0f}/yr on a ${rec['value']:,.0f} home)"
         lines.append(
             f"- FY{fy} mill rate: {row['rate']:.2f} mills "
@@ -2200,11 +2296,12 @@ def town_html(town: str, pieces: dict) -> str:
         # mill rates are levied on ASSESSMENT, not market value; the card's
         # assess_ratio (from ODP's ten-mill land share) converts ACS value
         # into an honest estimate, labeled as one.
-        if av.get("state") and rec and rec.get("value") and av.get("assess_ratio"):
-            est = rec["value"] * av["assess_ratio"] * row["rate"] / 1000
+        if av.get("state") and rec and rec.get("value"):
+            ratio = _towns.assess_ratio_for(town)
+            est = rec["value"] * ratio * row["rate"] / 1000
             rows.append('<tr><td>Estimated tax on a median-value home'
-                        f' (assessment {av["assess_ratio"] * 100:.0f}% of market '
-                        f'per state law)</td>'
+                        f' (assessment {ratio * 100:.2f}% of market'
+                        f'{" — Hartford residential exception" if ratio < 0.5 else " per state law"})</td>'
                         f'<td>${est:,.0f} a year</td></tr>')
         default_home = int(
             (pieces.get("home_sales_price") or [{}])[0].get("value")
@@ -2213,7 +2310,7 @@ def town_html(town: str, pieces: dict) -> str:
         )
         calc_html = _tax_estimator_html(
             town, row["rate"], av.get("state"),
-            float(av.get("assess_ratio") or 0.70), default_home, fy,
+            _towns.assess_ratio_for(town), default_home, fy,
             mv_rate=row.get("mv_rate"),
         )
         hist_html = _mill_history_html(town, row.get("history"))

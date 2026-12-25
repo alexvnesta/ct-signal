@@ -4,3 +4,4 @@ requests==2.34.2
 PyYAML==6.0.3
 datacommons-client==2.1.6
 Pillow>=11,<12
+vl-convert-python==1.9.0

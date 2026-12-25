@@ -17,7 +17,7 @@ stackup:
       table: B25113
   - id: unemployment
     topic: economy
-    title: Unemployment rate vs. other states
+    title: Unemployment rate, Connecticut vs. U.S.
     dcid: UnemploymentRate_Person
     fred_states:
       suffix: UR

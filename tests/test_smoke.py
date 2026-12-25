@@ -119,7 +119,7 @@ class TestRender(unittest.TestCase):
         html = theme.header(compact=True)
         self.assertIn("compactbar", html)
         self.assertNotIn("nameplate", html)
-        self.assertIn('href="/archive">Stories</a>', html)
+        self.assertIn('href="/topic/economy">Economy</a>', html)
 
     def test_site_schema_names_public_policies(self):
         graph = theme.site_json_ld()["@graph"]

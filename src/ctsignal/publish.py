@@ -47,7 +47,7 @@ def ago(iso: str, now: dt.datetime) -> str:
 
 def _trigger_line(card: dict) -> str:
     prefix, title = theme.trigger_parts(card)
-    return (f'<span class="trig"><span class="srclabel">Source:</span> '
+    return (f'<span class="trig"><span class="srclabel">In the news:</span> '
             f'{prefix}{title}</span>')
 
 
@@ -64,7 +64,7 @@ def _front_town_box() -> str:
     snap = _tw.snapshot()
     if not snap or not snap.get("towns"):
         return ""
-    opts = "".join(
+    opts = '<option value="" selected>Choose a town…</option>' + "".join(
         f'<option value="{_ESC(t["slug"])}">{_ESC(t["name"])}</option>'
         for t in sorted(snap["towns"], key=lambda r: r["name"])
     )
@@ -81,202 +81,174 @@ property tax estimator, 2024 home sales, school spending, and Census figures.</p
 
 
 def home_html(cards: list[dict], board: dict) -> str:
-    # Freshness is measured against the publish moment, never against the
-    # lead's own stamp (an unreplaced lead must not claim 'just now' later).
+    """The Upshot front page: one lead, three supporting stories, a town
+    door, six numbers, and a short latest list. No wire, no duplicate
+    cards, no US-only macro context."""
     now = dt.datetime.now(dt.timezone.utc)
     if cards:
         now = max(now, _parse(cards[0]["generated_at"]))
+    if not cards:
+        return theme.page(
+            title="CT Signal — Connecticut’s data desk",
+            desc="Connecticut’s data desk.",
+            path="/",
+            body='<section class="latest"><div class="frontbar"><p class="frontdek">No stories published yet.</p></div><h2 class="vh">The desk is quiet.</h2></section>',
+            og_title="CT Signal — Connecticut’s data desk",
+            json_ld=theme.site_json_ld())
 
-    # Broadsheet front: lead story with its chart as the artwork, a column
-    # of second stories, a dated rail of the rest. The grid is populated
-    # top-down from the feed, so the layout can never disagree with it.
-    lead = ""
-    sec2 = ""
-    rail = ""
-    # The lead is the paper's opinion. A national headline alone does not
-    # get to form one about Connecticut: the Connecticut stream must be in
-    # on the trigger, or several independent CT newsrooms must be.
     def _ct_trigger(x):
         h = x.get("headline") or {}
         return (x.get("stream") == "ct" or h.get("stream") == "ct"
                 or int(h.get("ct_hits") or 0) >= 2)
-    # Prioritize Connecticut-specific stories (local town tables, CT stackups,
-    # and CT-geo/CT-triggered series) for the lead and middle column so national
-    # macro context never crowds out Connecticut on its own front page.
+
     def _is_ct_card(x):
-        if x.get("stream") in ("local", "stackup"):
+        if x.get("stream") in ("local", "stackup", "ct"):
             return True
-        if x.get("indicator") in ("weather_anomaly", "ct_unemployment", "northeast_electricity"):
+        if x.get("indicator") in ("weather_anomaly", "ct_unemployment",
+                                  "northeast_electricity"):
             return True
+        if x.get("stream") == "national":
+            return False
         return _ct_trigger(x)
 
-    if cards and not _ct_trigger(cards[0]):
-        _i = next((i for i, x in enumerate(cards)
-                   if _ct_trigger(x)
-                   and (now - _parse(x["generated_at"])).total_seconds()
-                   <= LEAD_CT_WINDOW_H * 3600), None)
-        if _i:
-            cards = [cards[_i]] + cards[:_i] + cards[_i + 1:]
-    if cards:
-        from . import newsroom
-        c = cards[0]
-        lead_head = ("Today\u2019s lead" if _ct_trigger(c)
-                     else "From the data desk")
-        heroviz = ""
-        if c.get("chart"):
-            vdesc, vlabel = newsroom.chart_intro(c, on_home=True)
-            heroviz = theme.viz(
-                newsroom._spec_json(c["chart"]), "heroviz",
-                label=vlabel, caption=vdesc,
-                preview_src=newsroom._chart_svg_src(c))
-        # A story published today can legitimately rest on an older print
-        # (FBI crime is annual) — the kicker says which, so "today" never
-        # quietly borrows freshness the dataset does not have.
-        _m = re.search(r"\d{4}", str((c.get("answer_values") or {})
-                                     .get("date", "")))
-        _vint = (f" · {_m.group()} annual · latest"
-                 if _m and int(_m.group()) < dt.datetime.now().year else "")
-        finding = newsroom._finding(c)
-        lede_txt = newsroom._story_lede(c)
-        lead = f"""<div class="lead-col">
-<h2 class="lead-head">{lead_head}</h2>
-<article class="lead">
-<span class="kicker">{_ESC(c["topic"])} · {_ESC(c["stream"])} desk{_vint}</span>
-<h2><a href="/story/{c["id"]}">{_ESC(finding)}</a></h2>
-<p class="lead-q">{_ESC(c["question"])}</p>
-<p class="lede">{_ESC(lede_txt)}</p>
-{heroviz}
-<div class="meta">{_trigger_line(c)}<span class="when">
-{ago(c["generated_at"], now)}</span>
-<a class="more" href="/story/{c["id"]}">Read the full story — with the chart
-and the exact query \u2192</a></div></article>
-{_front_town_box()}</div>"""
-
-        # One jobs release must not become five of nine visible cards:
-        # max two cards per triggering headline, max three per topic.
-        # Keep the front page unmistakably Connecticut-first: whenever we hold
-        # enough Connecticut/regional cards to fill the front page, keep US-only
-        # FRED macro series in /archive and /indicators rather than diluting
-        # the Connecticut board.
-        def _trig(x):
-            return (x.get("headline") or {}).get("url") or x["id"]
-        trig = {_trig(cards[0]): 1}
-        topic = {cards[0]["topic"]: 1}
-        ct_rest = [x for x in cards[1:] if _is_ct_card(x)]
-        us_rest = [x for x in cards[1:] if not _is_ct_card(x)]
-        rest = ct_rest if len(ct_rest) >= 8 else ct_rest + us_rest
-        sel = []
-        for c in rest:
-            if len(sel) >= 8:
-                break
-            if trig.get(_trig(c), 0) >= 2 or topic.get(c["topic"], 0) >= 3:
+    ct = [c for c in cards if _is_ct_card(c)] or list(cards)
+    # The Upshot lead is an explanatory Connecticut story, not the daily
+    # weather refresh. Prefer local/stackup cards; fall back to other CT
+    # series; use weather only when it is the only CT story.
+    preferred = [c for c in ct
+                 if c.get("stream") in ("local", "stackup")
+                 and c.get("indicator") != "weather_anomaly"]
+    nonweather = [c for c in ct if c.get("indicator") != "weather_anomaly"]
+    lead = (preferred or nonweather or ct)[0]
+    support: list[dict] = []
+    seen = {lead["id"]}
+    for c in ct[1:]:
+        if c["id"] in seen:
+            continue
+        if c["topic"] == lead["topic"]:
+            continue
+        if any(s["topic"] == c["topic"] for s in support):
+            continue
+        support.append(c)
+        seen.add(c["id"])
+        if len(support) == 3:
+            break
+    if len(support) < 3:
+        for c in ct[1:]:
+            if c["id"] in seen:
                 continue
-            trig[_trig(c)] = trig.get(_trig(c), 0) + 1
-            topic[c["topic"]] = topic.get(c["topic"], 0) + 1
-            sel.append(c)
-        for c in sel[:3]:
-            fig = ""
-            tpath = newsroom._thumb_path(c)
-            if tpath:
-                v = hashlib.md5(tpath.read_bytes()).hexdigest()[:8]
-                fig = (f'<a class="item-fig" href="/story/{c["id"]}" tabindex="-1" '
-                       f'aria-hidden="true"><img class="item-thumb" '
-                       f'src="/assets/story-{c["id"]}-thumb.png?v={v}" '
-                       f'width="480" height="192" loading="lazy" '
-                       f'decoding="async" alt=""></a>')
-            demo = (' · <span class="badge">DEMO TRIGGER</span>'
-                    if _cards.is_demo_trigger(c) else "")
-            sec2 += f"""<div class="item">{fig}<div class="item-body">
-<span class="kicker">{_ESC(c["topic"])}{demo}</span>
-<h3><a href="/story/{c["id"]}">{_ESC(newsroom._finding(c))}</a></h3>
-<p class="item-q">{_ESC(c["question"])}</p>
-<div class="meta">{ago(c["generated_at"], now)}</div>
-</div></div>"""
+            support.append(c)
+            seen.add(c["id"])
+            if len(support) == 3:
+                break
+    lead_val = (lead.get("answer_values") or {}).get("value")
+    latest = [c for c in ct[1:] if c["id"] not in seen
+              and not (c.get("topic") == lead.get("topic")
+                       and (c.get("answer_values") or {}).get("value") == lead_val)][:5]
 
-        for c in sel[3:8]:
-            scope = ("US context" if c.get("stream") == "national"
-                     and c.get("indicator") not in ("weather_anomaly", "ct_unemployment", "northeast_electricity")
-                     else c["stream"])
-            rail += f"""<div class="item"><div class="item-body">
-<span class="kicker">{_ESC(c["topic"])} · {_ESC(scope)}{' · <span class="badge">DEMO TRIGGER</span>' if _cards.is_demo_trigger(c) else ""}</span>
-<h3><a href="/story/{c["id"]}">{_ESC(newsroom._finding(c))}</a></h3>
-<p class="item-q">{_ESC(c["question"])}</p>
-<div class="meta">{ago(c["generated_at"], now)}</div>
-</div></div>"""
+    from . import newsroom
+    c = lead
+    finding = _lead_headline(c)
+    lede_txt = newsroom._story_lede(c)
+    vdesc, vlabel = newsroom.chart_intro(c, on_home=True)
+    heroviz = ""
+    if c.get("chart"):
+        heroviz = theme.viz(
+            newsroom._spec_json(c["chart"]), "heroviz",
+            label=vlabel, caption=vdesc,
+            preview_src=newsroom._chart_svg_src(c))
+    data_date = str((c.get("answer_values") or {}).get("date") or "")
+    lead_html = f"""<article class="lead">
+<span class="kicker"><a href="/topic/{_ESC(c["topic"])}">{_ESC(newsroom.topic_label(c["topic"]))}</a>{(" · " + _ESC(newsroom._headline_date(data_date))) if data_date else ""}</span>
+<h2 class="lead-h"><a href="/story/{c["id"]}">{_ESC(finding)}</a></h2>
+<p class="lead-dek">{_ESC(c["question"])}</p>
+{heroviz}
+<p class="meta">{_trigger_line(c)} <span class="when">{ago(c["generated_at"], now)}</span></p>
+<p class="meta"><a href="/story/{c["id"]}">Read the story →</a></p>
+</article>"""
 
-    tiles = ""
-    for i, t in enumerate(board.get("tiles", [])):
-        pos = str(t.get("rank_label") or f'#{t["rank"]}')
-        label = (f'{t["title"]}: Connecticut at {_ESC(str(t["value"]))} — '
-                 f'{_ESC(pos)} of {t["n"]} peers')
-        tiles += f"""<div class="tile">
-<div class="tname">{_ESC(t["title"])}</div>
-<div class="val">{_ESC(str(t["value"]))}</div>
-{theme.viz(json.dumps(t["strip"], default=str), f"strip{i}", label=label)}
-<span class="chip">{_ESC(pos)} of {_ESC(str(t["n"]))} peers · data {_ESC(str(t["date"]))}</span>
-</div>"""
+    support_html = ""
+    for sc in support:
+        sc_finding = _lead_headline(sc)
+        sc_lede = newsroom._story_lede(sc)
+        if sc_lede.strip().lower().rstrip(".") == sc_finding.strip().lower().rstrip("."):
+            sc_lede = ""
+        elif sc_lede.startswith("That ranks "):
+            sc_lede = ""
+        elif sc_lede and any(tok in sc_finding for tok in re.findall(r"\$[\d.]+[BMK]?", sc_lede)):
+            sc_lede = ""
+        support_html += f"""<article class="support-card">
+<span class="kicker"><a href="/topic/{_ESC(sc["topic"])}">{_ESC(newsroom.topic_label(sc["topic"]))}</a></span>
+<h3><a href="/story/{sc["id"]}">{_ESC(sc_finding)}</a></h3>
+{f'<p>{_ESC(sc_lede)}</p>' if sc_lede else ''}
+</article>"""
 
-    # Trending only speaks when it has something to say: at least 3 votes
-    # overall, a per-card score of its own. Until then, silence — a lone
-    # badge on one card would advertise emptiness, not heat.
-    _trend = board.get("trend") or []
-    _votes = sum(t.get("votes", 0) for t in _trend)
-    chip = '<span class="badge trend">trending</span> ' if _votes >= 3 else ""
-    del chip  # trend badge stays available to story pages this cycle
+    tiles_html = ""
+    for t in board.get("tiles", [])[:6]:
+        tiles_html += f"""<a class="number" href="/indicator/{_ESC(str(t["id"]))}">
+<span class="number-label">{_ESC(t["title"])}</span>
+<span class="number-value">{_ESC(str(t["value"]))}</span>
+<span class="number-note">{_ESC(str(t.get("rank_label") or ""))} of {_ESC(_peer_label(t["n"]))} · {_ESC(newsroom._headline_date(str(t["date"])))}</span>
+</a>"""
 
-    # The wire block: yesterday-and-today's vetted civic/CT headlines from
-    # tracked newsrooms, filtered to keep signal over blotter/sports noise.
-    from . import questions as _q2
-    by_ind = {c.get("indicator"): c["id"] for c in cards if c.get("indicator")}
-    _cat = _q2.load_catalog()
-    _ind_kw = {i["id"]: i.get("keywords") or []
-               for sec in ("stackup", "local", "national")
-               for i in _cat.get(sec, [])}
-    wire_rows: list[tuple] = []
-    seen_titles: set[str] = set()
-    for e in _q2.recent_wire(hours=30, limit=30):
-        # Google News syndicates one story under five " - Outlet" titles;
-        # exact-hash dedup catches none of them. Collapse on the first
-        # clause with the publisher suffix stripped.
-        key = re.split(r"\s+-\s+", e["title"])[0]
-        key = re.sub(r"[^a-z0-9]+", " ", key.lower()).strip()[:60]
-        if key in seen_titles:
-            continue
-        seen_titles.add(key)
-        age = ("new to the desk" if e.get("undated") else
-               "just now" if e["age_h"] < 1 else
-               f"{int(e['age_h'])}h ago" if e["age_h"] < 48 else
-               f"{int(e['age_h'] // 24)}d ago")
-        ans = next((f' <a class="wireans" href="/story/{by_ind[i]}">'
-                    f'related data</a>' for i in e.get("hits", [])
-                    if i in by_ind
-                    and _q2._strong_enough(_q2._keyword_hits(
-                        e["title"], _ind_kw.get(i, [])))), "")
-        if not _q2.wire_worthy(e, has_data=bool(ans)):
-            continue
-        wire_rows.append((bool(ans), e.get("stream") == "ct", age, e["title"],
-                          f'<li><a href="{_ESC(e["url"])}" rel="noopener">'
-                          f'{_ESC(e["title"])}</a>'
-                          f'<span class="wiresrc">{_ESC(e["src"])} · {age}'
-                          f'</span>{ans}</li>'))
-    any_ans = any(r[0] for r in wire_rows)
-    # The wire block earns its place by connecting news to our numbers.
-    # An unmapped block is someone else's news ticker; suppressed whole.
-    wire_items = ""
-    if any_ans:
-        rows = sorted(wire_rows, key=lambda r: (not r[0], not r[1]))[:8]
-        # Keep an even count for the 2-column grid when we have 4+ items.
-        if len(rows) >= 4 and len(rows) % 2 == 1:
-            rows = rows[:-1]
-        wire_items = "".join(r[4] for r in rows)
-    wire_section = (f"""
-<section class="wireblock"><div class="wrap">
-<div class="sechead"><h2>On the wire</h2>
-<p class="sechelp">Connecticut civic headlines the desk is watching today.</p>
+    latest_html = ""
+    for lc in latest:
+        latest_html += f"""<li><a href="/story/{lc["id"]}">{_ESC(newsroom._finding(lc))}</a><span class="when">{ago(lc["generated_at"], now)}</span></li>"""
+
+    town_box = _front_town_box()
+    body = f"""<section class="latest" id="signals">
+<h1 class="vh">Today’s Connecticut data desk</h1>
+<div class="frontbar">
+<p class="frontdek">Connecticut’s data desk: what the numbers say about the state, with the receipts. Annual series show their latest year; live series run through {_ESC(_live_month(cards))}.</p>
+<p class="frontlinks"><a href="/archive">All stories →</a> · <a href="/week">Weekly brief →</a></p>
 </div>
-<ul class="wirelist">{wire_items}</ul>
-</div></section>""" if wire_items else "")
+</section>
+<div class="home-lead">{lead_html}</div>
+<div class="home-support">{support_html}</div>
+<div class="home-band">{town_box}</div>
+<section class="home-numbers"><h2>Connecticut in six numbers</h2>
+<p class="sechelp">Where the state stands among its peers. Each number links to the file behind it.</p>
+<div class="number-grid">{tiles_html}</div></section>
+<section class="home-latest"><h2>Latest from the desk</h2>
+<ul class="latest-list">{latest_html}</ul>
+<p class="meta"><a href="/archive">All published stories →</a></p></section>"""
 
+    return theme.page(
+        title="CT Signal — Connecticut’s data desk",
+        desc="Connecticut’s data desk: explanatory stories and public data on housing, taxes, towns, and the economy.",
+        path="/", body=body,
+        og_title="CT Signal — Connecticut’s data desk",
+        json_ld=theme.site_json_ld())
+
+
+def _lead_headline(card: dict) -> str:
+    """The front-page headline keeps the peer rank: it is the finding.
+    Story H1s still use newsroom._finding (rank in the lede), so the two
+    surfaces can differ without inventing a number."""
+    from . import newsroom
+    raw = str(card.get("answer_text") or card.get("question") or "").strip()
+    raw = raw.split(" — ")[0]
+    raw = re.split(r"(?<=[.!?])\s+", raw)[0]
+    raw = re.sub(r" for a series that.*$", "", raw)
+    raw = re.sub(r"\b\d{4}-\d{2}(?:-\d{2})?\b",
+                 lambda m: newsroom._headline_date(m.group(0)), raw)
+    raw = re.sub(r"of (\d+) peers", lambda m: f"of {_peer_label(m.group(1))}", raw)
+    return raw.rstrip(" .")
+
+
+def _peer_label(n) -> str:
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return f"{n} peers"
+    if n == 51:
+        return "51 states and D.C."
+    if n == 52:
+        return "52 states, D.C. and Puerto Rico"
+    return f"{n} peers"
+
+
+def _live_month(cards: list[dict]) -> str:
     _live = max((m.group(0) for c in cards
                  for m in re.finditer(r"\d{4}-\d{2}",
                                       str((c.get("answer_values") or {})
@@ -284,52 +256,8 @@ and the exact query \u2192</a></div></article>
     _months = ("January", "February", "March", "April", "May", "June",
                "July", "August", "September", "October", "November",
                "December")
-    _live_txt = (f"{_months[int(_live[5:7]) - 1]} {_live[:4]}"
-                 if _live else "the latest release")
-    latest = f"""<section class="latest" id="signals"><div class="wrap">
-<h1 class="vh">Today\u2019s Connecticut data board</h1>
-<div class="frontbar">
-<p class="frontdek">Public data answers the questions Connecticut&rsquo;s news
-cycle is already asking. Annual series show their latest year; live series run
-through {_live_txt}.</p>
-<p class="frontlinks"><a href="/towns">Find your town &rarr;</a> &middot;
-<a href="/compare">Compare towns &rarr;</a> &middot;
-<a href="/week">Weekly brief &rarr;</a></p>
-</div>
-<div class="latest-grid">
-{lead}
-<div class="sec2"><h2 class="sec2-head">More from Connecticut data</h2>{sec2}</div>
-<aside class="rail"><h2 class="railhead">Latest from the desk</h2>{rail}<p class="allq"><a href="/archive">All published stories \u2192</a></p></aside>
-</div></div></section>"""
-
-    body = f"""{latest}
-{wire_section}
-<section><div class="wrap">
-<div class="sechead"><h2>The Connecticut board</h2>
-<p class="sechelp">Where we stand among our peers — refreshed with every data
-vintage.</p></div>
-<div class="tiles">{tiles}</div>
-<p class="legend">Peer sets are the 50 states and Washington DC (plus Puerto
-Rico where the source covers it); the count in each answer is that indicator's
-own source. Charts plot every peer; rank 1 is the highest value, and chips say
-“highest”, “lowest” or a plain-language superlative — never a bare number.
-Each tile prints the vintage of its own dataset; older vintages are the honest
-limit of annual surveys, not a lag in the pipeline.</p>
-</div></section>
-
-<div class="wrap"><img class="tailpiece" src="/assets/skyline-light.png"
-width="2340" height="875" loading="lazy" alt="Hartford skyline: the Soldiers
-and Sailors arch, the stone-arch bridge, the State Capitol with its gilded
-dome, City Place and the downtown towers"></div>"""
-
-    return theme.page(
-        title="CT Signal — Connecticut Mill Rates, 169 Towns & Public Data Desk",
-        desc="Connecticut's automated public data desk: FY2027 mill rates, "
-             "property tax estimator, 2024 home sales, housing permits, and "
-             "school spending across all 169 towns.",
-        path="/", body=body,
-        og_title="CT Signal — Connecticut's automated data desk",
-        json_ld=theme.site_json_ld())
+    return (f"{_months[int(_live[5:7]) - 1]} {_live[:4]}"
+            if _live else "the latest release")
 
 
 def publish(cards: list[dict], board: dict | None = None) -> None:

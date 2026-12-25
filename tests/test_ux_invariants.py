@@ -108,7 +108,7 @@ class TestEditorialAndLayoutUX(unittest.TestCase):
     def test_header_marks_active_section_and_includes_indicators(self):
         h = theme.header(compact=True, active_path="/town/hartford")
         self.assertIn('href="/towns" aria-current="page"', h)
-        self.assertIn('href="/indicators">Indicators</a>', h)
+        self.assertIn('href="/indicators">Data</a>', h)
         h_ind = theme.header(compact=True, active_path="/indicator/median_rent")
         self.assertIn('href="/indicators" aria-current="page"', h_ind)
 

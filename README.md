@@ -47,18 +47,23 @@ python -m http.server -d output      # local preview: http://localhost:8000
 `fixtures/` (labeled `cache` in the UI) so the demo survives a missing key
 or bad WiFi. The CT grand-list card runs live with no key.
 
-**Status (2026-12-02):** live end-to-end. 22 indicators, 169 real Connecticut
-towns, 236 sitemap paths, 126 tests passing, and Lighthouse 100/100/100/100 on
-the board, story, topic, archive, indicator and town surfaces. Every desk
-opens with an evergreen explainer; every town file carries a computed
-narrative, a FY2027 property/car tax calculator, six years of mill-rate
-history, and cross-links. `/towns` adds a mill-rate map, filter, and
-lowest/highest tables; `/compare` puts two or three towns side by side;
-`/week` archives the Monday brief. Every indicator file and the town table
-also serve raw CSV (`observations.csv`, `towns.csv`) for readers who want the
-numbers, not the formatting. Keys live in `.env` (git-ignored). The pulse
-workflow is scheduled every 15 minutes, though GitHub currently dispatches it
-roughly every 8 hours; the watchdog audits the live site daily.
+**Status (2026-12-25):** live end-to-end. 22 indicators, 169 real Connecticut
+towns, 236 sitemap paths, 126 tests passing. The front page and story pages
+now follow the Upshot-style redesign: one lead, three supporting stories,
+town lookup, six numbers, and a latest list; serif story body, sans labels,
+one caveat box, and collapsed sources. Charts ship desktop and mobile SVGs,
+captions name frequency, geography, and span, and Hartford assessments use the
+36.75% residential ratio. Lighthouse 100/100/100/100 on the front page and
+story; 98+ on the remaining surfaces. Every desk opens with an evergreen
+explainer; every town file carries a computed narrative, a FY2027 property/car
+tax calculator, six years of mill-rate history, and cross-links. `/towns` adds
+a mill-rate map, filter, and lowest/highest tables; `/compare` puts two or
+three towns side by side; `/week` archives the Monday brief. Every indicator
+file and the town table also serve raw CSV (`observations.csv`, `towns.csv`)
+for readers who want the numbers, not the formatting. Keys live in `.env`
+(git-ignored). The pulse workflow is scheduled every 15 minutes, though GitHub
+currently dispatches it roughly every 8 hours; the watchdog audits the live
+site daily.
 
 ## Layout
 
