@@ -95,8 +95,18 @@ def from_stackup(indicator: dict, proposal: dict, result: dict,
         )
         kind = "trend"
     else:
+        rows = sorted(result["rows"], key=lambda r: r["rank"])
+        title = indicator["title"]
+        if len(rows) > 10:
+            top = rows[:10]
+            if not any(r.get("highlight") for r in top):
+                ct = next((r for r in rows if r.get("highlight")), None)
+                if ct:
+                    top.append(ct)
+            rows = top
+            title = f"{indicator['title']}, top 10 states"
         spec = charts.rank_strip(
-            result["rows"], title=indicator["title"], unit=indicator.get("unit", "")
+            rows, title=title, unit=indicator.get("unit", "")
         )
         kind = "rank_strip"
     return {

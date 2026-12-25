@@ -242,7 +242,7 @@ def _peer_label(n) -> str:
     except (TypeError, ValueError):
         return f"{n} peers"
     if n == 51:
-        return "51 states and D.C."
+        return "51 states and D.C"
     if n == 52:
         return "52 states, D.C. and Puerto Rico"
     return f"{n} peers"

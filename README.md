@@ -51,7 +51,9 @@ or bad WiFi. The CT grand-list card runs live with no key.
 towns, 236 sitemap paths, 126 tests passing. The front page and story pages
 now follow the Upshot-style redesign: one lead, three supporting stories,
 town lookup, six numbers, and a latest list; serif story body, sans labels,
-one caveat box, and collapsed sources. Charts ship desktop and mobile SVGs,
+one caveat box, and collapsed sources. The Hartford skyline backdrop is back
+behind the wordmark on the front page and story pages. Charts ship desktop and
+mobile SVGs,
 captions name frequency, geography, and span, and Hartford assessments use the
 36.75% residential ratio. Lighthouse 100/100/100/100 on the front page and
 story; 98+ on the remaining surfaces. Every desk opens with an evergreen

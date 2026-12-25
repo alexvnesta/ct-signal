@@ -37,6 +37,8 @@ USAFacts) rather than a receipt dashboard.
 
 - **Masthead.** Compact bar on every page. Topic nav is `Economy`, `Housing`,
   `Taxes`, `Towns`, `Data`. The dateline appears only on non-compact pages.
+  The Hartford skyline drawing sits behind the wordmark on the front page and
+  story pages at low opacity; it is decorative and hidden from screen readers.
 - **Front page.** One lead, three supporting stories from different topics,
   a town lookup band, six numbers, then the latest list. No wire block and no
   tailpiece. The lead keeps the peer rank in its headline; the chart must

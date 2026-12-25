@@ -660,7 +660,13 @@ font:inherit;font-size:.87rem;font-weight:700;cursor:pointer;min-height:44px}
   --wrap:1120px;--col:700px}
 html,body{background:var(--bg)}
 body{font:16px/1.55 var(--sans);color:var(--ink)}
-header.site{background:var(--bg);border-bottom:1px solid var(--rule)}
+header.site{background:var(--bg);border-bottom:1px solid var(--rule);
+  position:relative;overflow:hidden}
+header.site:not(.compact)::before{content:"";position:absolute;left:1.2rem;
+  top:4px;width:min(300px,58vw);height:clamp(60px,5vw,74px);
+  background:url("/assets/hartford-skyline-light.svg") no-repeat left bottom/contain;
+  opacity:.24;pointer-events:none;z-index:0}
+.compactbar,.dateline{position:relative;z-index:1}
 .compactbar{max-width:var(--wrap);padding:1rem 1.2rem;border-bottom:0;
   justify-content:space-between;gap:.6rem 1.2rem}
 .compactbar .brand{font:700 clamp(1.35rem,2.2vw,1.65rem)/1.05 var(--serif);
@@ -793,6 +799,8 @@ header.site{background:var(--bg);border-bottom:1px solid var(--rule)}
   .compactbar nav a{font-size:.72rem;padding:.4rem .3rem}
 }
 @media(max-width:520px){
+  header.site:not(.compact)::before{left:50%;transform:translateX(-50%);
+    bottom:auto;top:0;width:min(240px,72vw);height:44px;opacity:.16}
   .number-grid{grid-template-columns:1fr 1fr}
   .number-value{font-size:1.45rem}
   .footgrid{grid-template-columns:1fr 1fr;gap:1.2rem}
@@ -869,7 +877,7 @@ def header(*, compact: bool = False, active_path: str = "") -> str:
     line = "" if compact else f'<div class="dateline">{dateline()}</div>'
     return (
         '<a class="skip" href="#main">Skip to content</a>'
-        '<header class="site" id="top">'
+        f'<header class="site{" compact" if compact else ""}" id="top">'
         f'<div class="compactbar">{_BRAND}'
         f'<nav aria-label="Primary">{nav}</nav></div>{line}</header>'
     )

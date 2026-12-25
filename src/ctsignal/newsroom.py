@@ -147,7 +147,7 @@ def _peer_label(n) -> str:
     except (TypeError, ValueError):
         return f"{n} peers"
     if n == 51:
-        return "51 states and D.C."
+        return "51 states and D.C"
     if n == 52:
         return "52 states, D.C. and Puerto Rico"
     return f"{n} peers"
@@ -165,7 +165,8 @@ def _story_lede(card: dict) -> str:
         if tail.startswith("the "):
             if "peer" in tail:
                 out = "That ranks " + tail[4:]
-                return re.sub(r"of (\d+) peers", lambda m: f"of {_peer_label(m.group(1))}", out)
+                out = re.sub(r"of (\d+) peers", lambda m: f"of {_peer_label(m.group(1))}", out)
+                return out.rstrip(".") + "."
             return "That is " + tail
         return "That is " + tail
     if " — " in full:
@@ -379,8 +380,19 @@ def chart_intro(card: dict, *, on_home: bool = False) -> tuple[str, str]:
                  f'“{_display_prose(card["question"])}”. '
                  f'{_display_prose(card["answer_text"])}')
     else:
-        desc = ("Every peer ranked; Connecticut highlighted in orange. "
-                f"{src_tail}")
+        m = re.search(r"of (\d+) peers", str(card.get("answer_text") or ""))
+        n = int(m.group(1)) if m else None
+        rows = len(((card.get("chart") or {}).get("data") or {}).get("values", []))
+        if n and rows and rows < n:
+            if rows <= 10:
+                desc = ("Top 10 states; Connecticut highlighted in orange. "
+                        f"{src_tail}")
+            else:
+                desc = ("Top 10 states, plus Connecticut; Connecticut "
+                        f"highlighted in orange. {src_tail}")
+        else:
+            desc = ("Every peer ranked; Connecticut highlighted in orange. "
+                    f"{src_tail}")
         label = (f'Peer ranking chart for '
                  f'“{_display_prose(card["question"])}”. '
                  f'{_display_prose(card["answer_text"])}')
@@ -1133,7 +1145,7 @@ see <a href="/corrections">the corrections policy</a>.</p>
         title=f"{finding} · CT Signal",
         desc=card["answer_text"][:200],
         path=f"/story/{card['id']}",
-        body=body, compact=True, og_type="article", og_title=finding,
+        body=body, compact=False, og_type="article", og_title=finding,
         og_desc=card["answer_text"][:200], published=card["generated_at"],
         image=og,
         json_ld=theme.graph_json_ld(
