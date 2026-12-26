@@ -1,0 +1,57 @@
+{
+  "issue": "2026-W49",
+  "subject": "CT Signal: The median Connecticut home is worth $423,900 (2025), the 18th-highest of 52 peers.",
+  "generated_at": "2026-11-30T22:26:24+00:00",
+  "reconstructed": true,
+  "tiles": [],
+  "stories": [
+    {
+      "id": "517fafa716bc",
+      "topic": "housing",
+      "stream": "stackup",
+      "question": "Are Connecticut homes expensive by national standards?",
+      "answer_text": "The median Connecticut home is worth $423,900 (2025), the 18th-highest of 52 peers.",
+      "date": "2025"
+    },
+    {
+      "id": "0125297ea839",
+      "topic": "housing",
+      "stream": "stackup",
+      "question": "How expensive is renting in Connecticut compared to the rest of America?",
+      "answer_text": "Connecticut's median gross rent was $1,679 in 2025, the 15th-highest of 52 peers.",
+      "date": "2025"
+    },
+    {
+      "id": "797faed5a836",
+      "topic": "equity",
+      "stream": "stackup",
+      "question": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
+      "answer_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers.",
+      "date": "2025"
+    },
+    {
+      "id": "90255dce8175",
+      "topic": "justice",
+      "stream": "stackup",
+      "question": "How does Connecticut\u2019s reported violent crime compare with the rest of the country?",
+      "answer_text": "Connecticut reports 147 violent crimes per 100k people (2023), the 3rd-lowest reported of 52 peers. Reported rates compare reporting, not safety.",
+      "date": "2023"
+    },
+    {
+      "id": "a3514b53fb39",
+      "topic": "local-finance",
+      "stream": "local",
+      "question": "Which Connecticut town has the highest property tax rate?",
+      "answer_text": "In fiscal year 2027, Hartford taxes real property at 69.95 mills, 2.6 times the 26.65-mill rate that property pays statewide across 169 towns.",
+      "date": "FY2027"
+    },
+    {
+      "id": "b37766e764aa",
+      "topic": "local-finance",
+      "stream": "local",
+      "question": "Which Connecticut towns grew their property tax base fastest?",
+      "answer_text": "Bridgeport added $4.85B of net taxable property in 2025 (+59.9%), the fastest growth of 169 towns.",
+      "date": "2025"
+    }
+  ]
+}

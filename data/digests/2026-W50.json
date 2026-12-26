@@ -1,0 +1,49 @@
+{
+  "issue": "2026-W50",
+  "subject": "CT Signal: Connecticut's median gross rent was $1,679 in 2025, the 15th-highest of 52 peers.",
+  "generated_at": "2026-12-11T03:56:31+00:00",
+  "reconstructed": true,
+  "tiles": [],
+  "stories": [
+    {
+      "id": "0125297ea839",
+      "topic": "housing",
+      "stream": "stackup",
+      "question": "How expensive is renting in Connecticut compared to the rest of America?",
+      "answer_text": "Connecticut's median gross rent was $1,679 in 2025, the 15th-highest of 52 peers.",
+      "date": "2025"
+    },
+    {
+      "id": "916a9da3173f",
+      "topic": "economy",
+      "stream": "stackup",
+      "question": "What do Connecticut households earn compared with the rest of the country?",
+      "answer_text": "Connecticut's median household income is $100,056 (2025), the 9th-highest of 52 peers.",
+      "date": "2025"
+    },
+    {
+      "id": "c77ecc1c1e06",
+      "topic": "economy",
+      "stream": "national",
+      "question": "What are Northeast households paying for electricity?",
+      "answer_text": "Northeast urban electricity averaged $0.267 per kWh in 2026-11 \u2014 highest since June 2026 for this BLS series.",
+      "date": "2026-11"
+    },
+    {
+      "id": "e7de2c32ffea",
+      "topic": "local-finance",
+      "stream": "local",
+      "question": "Which Connecticut towns saw the fastest growth in equalized property assessments?",
+      "answer_text": "Old Lyme led the 169 towns measured in equalized assessment growth in 2024 (+57.4%), adding $0.92B.",
+      "date": "2024"
+    },
+    {
+      "id": "5db571f537f4",
+      "topic": "housing",
+      "stream": "local",
+      "question": "Which Connecticut towns permitted the most new housing?",
+      "answer_text": "Stamford permitted 1,564 new housing units in 2025, leading 169 Connecticut towns (9,834 units permitted statewide).",
+      "date": "2025"
+    }
+  ]
+}

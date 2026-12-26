@@ -1,53 +1,53 @@
-rank,value,state
-1,35.34,Puerto Rico
-2,18.08,Louisiana
-3,18.05,Mississippi
-4,16.02,West Virginia
-5,15.93,Kentucky
-6,15.88,District of Columbia
-7,15.54,New Mexico
-8,15.03,Arkansas
-9,14.68,Alabama
-10,14.44,Oklahoma
-47,9.1,Connecticut
-11,13.78,New York
-12,13.27,South Carolina
-13,12.69,Texas
-14,12.63,Michigan
-15,12.6,Tennessee
-16,12.4,Ohio
-17,12.29,Georgia
-18,12.07,North Carolina
-19,11.9,Indiana
-20,11.79,Arizona
-21,11.79,South Dakota
-22,11.7,Oregon
-23,11.54,Missouri
-24,11.46,Illinois
-25,11.44,Nevada
-26,11.38,California
-27,11.23,Pennsylvania
-28,11.15,Florida
-29,11.06,Montana
-30,11.05,Iowa
-31,10.97,Alaska
-32,10.3,Washington
-33,10.26,Wisconsin
-34,10.19,Kansas
-35,10.17,Nebraska
-36,10.08,Wyoming
-37,9.91,Maine
-38,9.83,Massachusetts
-39,9.71,Idaho
-40,9.62,Maryland
-41,9.53,Rhode Island
-42,9.51,Delaware
-43,9.4,Virginia
-44,9.34,Hawaii
-45,9.22,Vermont
-46,9.18,Colorado
-48,9.02,Minnesota
-49,8.98,North Dakota
-50,8.71,New Jersey
-51,8.63,Utah
-52,6.16,New Hampshire
+rank,value,moe,state
+1,35.34,0.82,Puerto Rico
+2,18.08,0.84,Louisiana
+3,18.05,0.74,Mississippi
+4,16.02,0.83,West Virginia
+5,15.93,0.46,Kentucky
+6,15.88,1.9,District of Columbia
+7,15.54,0.77,New Mexico
+8,15.03,0.68,Arkansas
+9,14.68,0.6,Alabama
+10,14.44,0.48,Oklahoma
+47,9.1,0.6,Connecticut
+11,13.78,0.3,New York
+12,13.27,0.48,South Carolina
+13,12.69,0.27,Texas
+14,12.63,0.38,Michigan
+15,12.6,0.41,Tennessee
+16,12.4,0.3,Ohio
+17,12.29,0.42,Georgia
+18,12.07,0.35,North Carolina
+19,11.9,0.38,Indiana
+20,11.79,0.48,Arizona
+21,11.79,0.88,South Dakota
+22,11.7,0.58,Oregon
+23,11.54,0.36,Missouri
+24,11.46,0.31,Illinois
+25,11.44,0.61,Nevada
+26,11.38,0.17,California
+27,11.23,0.31,Pennsylvania
+28,11.15,0.29,Florida
+29,11.06,0.77,Montana
+30,11.05,0.49,Iowa
+31,10.97,1.16,Alaska
+32,10.3,0.37,Washington
+33,10.26,0.37,Wisconsin
+34,10.19,0.53,Kansas
+35,10.17,0.69,Nebraska
+36,10.08,1.21,Wyoming
+37,9.91,0.59,Maine
+38,9.83,0.4,Massachusetts
+39,9.71,0.7,Idaho
+40,9.62,0.4,Maryland
+41,9.53,1.05,Rhode Island
+42,9.51,1.1,Delaware
+43,9.4,0.36,Virginia
+44,9.34,0.74,Hawaii
+45,9.22,0.85,Vermont
+46,9.18,0.39,Colorado
+48,9.02,0.36,Minnesota
+49,8.98,0.92,North Dakota
+50,8.71,0.4,New Jersey
+51,8.63,0.55,Utah
+52,6.16,0.56,New Hampshire
