@@ -1,6 +1,7 @@
 {
   "ct_unemployment:Is Connecticut's job market loosening?:2026-09:b33f03fe8d": "2026-10-29T13:23:40+00:00",
   "ct_unemployment:Is Connecticut's job market loosening?:2026-10:35fab3bcbd": "2026-12-04T23:27:32+00:00",
+  "ct_unemployment:Is Connecticut's job market loosening?:2026-11:037aa4a799": "2026-12-26T11:28:25+00:00",
   "ct_unemployment:Is Connecticut's job market loosening?:2026-11:969f9e2d8a": "2026-12-22T16:12:48+00:00",
   "equalized_grand_list:Which Connecticut towns saw the fastest growth in equalized property assessments:2024:d78f13c863": "2026-12-11T03:56:04+00:00",
   "equalized_grand_list:Which Connecticut towns saw the fastest growth in equalized property assessments:2024:de9ab390cd": "2026-10-24T15:44:58+00:00",
@@ -16,6 +17,7 @@
   "hires_rate:Is America still hiring people into new jobs?:2026-08": "2026-10-05T14:54:08+00:00",
   "hires_rate:Is America still hiring people into new jobs?:2026-08:c66572c6fb": "2026-10-16T00:47:23+00:00",
   "hires_rate:Is America still hiring people into new jobs?:2026-09:8836c527c7": "2026-11-03T17:37:29+00:00",
+  "home_sales_price:Where do Connecticut single-family homes sell for the most?:2024:fed36f9dab": "2026-12-26T11:28:35+00:00",
   "household_income:What do Connecticut households earn compared with the rest of the country?:2024:1ea804b59d": "2026-10-05T20:37:30+00:00",
   "household_income:What do Connecticut households earn compared with the rest of the country?:2025:25c24e711a": "2026-11-24T16:29:03+00:00",
   "household_income:What do Connecticut households earn compared with the rest of the country?:2025:d3cae72a4d": "2026-12-09T07:10:53+00:00",
@@ -172,5 +174,6 @@
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-24:808ca197ce": "2026-12-25T14:46:00+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-24:c7b30e7f20": "2026-12-25T01:08:19+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-25:8e27f5d90f": "2026-12-26T00:37:41+00:00",
-  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-25:e9265ec4e3": "2026-12-26T04:17:10+00:00"
+  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-25:e9265ec4e3": "2026-12-26T04:17:10+00:00",
+  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-25:fb879c66db": "2026-12-26T11:28:40+00:00"
 }

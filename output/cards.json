@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 7.6\u00b0F warmer than normal over the 30 days ending 2026-12-25 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 7.7\u00b0F warmer than normal over the 30 days ending 2026-12-25 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
         "date": "2026-12-25",
-        "value": 7.6
+        "value": 7.7
       },
       "cache": false,
       "chart": {
@@ -188,6 +188,11 @@
               "date": "2026-12-24",
               "series": "Bradley Intl",
               "value": 23.0
+            },
+            {
+              "date": "2026-12-25",
+              "series": "Bradley Intl",
+              "value": 16.5
             },
             {
               "date": "2026-11-26",
@@ -404,15 +409,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-26T04:17:10+00:00",
+      "generated_at": "2026-12-26T11:28:40+00:00",
       "headline": {
-        "id": "dbe3645cf79c",
-        "published": "Thu, 24 Dec 2026 10:00:00 +0000",
-        "published_sort": 1798106400,
-        "source": "CT News Junkie",
+        "id": "37d783d7bd5d",
+        "published": "Fri, 25 Dec 2026 10:38:59 GMT",
+        "published_sort": 1798195139,
+        "source": "Google News (CT)",
         "stream": "ct",
-        "title": "All Of CT Under Flood Watch As Christmas Storm Could Bring Up To 6 Inches Of Rain",
-        "url": "https://ctnewsjunkie.com/2026/12/24/all-of-ct-under-flood-watch-as-christmas-storm-could-bring-six-inches-of-rain/"
+        "title": "How much rain fell in Connecticut during Christmas Eve storm? - WTNH.com",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPR3FYc1hyODRxTEdaX1BZeVkzczZaSjcyQngzMXVlWk13TnAwN1FQb0JzeUh3Q3BWb0pybVdoTGhqRnQ1T2hCc0lwTlM4a09qamQtTF9JRVY4S1VhWEotSjZkd2hQNGMxOWtEekZKN2tSTWhjSmJyZkFUTkRtS3U4emItMlVHR0d3dDU4aVBFUnBOQjVURHkycXhfeVRUQ2dw0gGmAUFVX3lxTE8xd3U0SzBiUm90VXdISV9lY3V3U3VMRjNxa0tBRlIxeHU0eF82Q1NDSVpQV0JuMkViZ2JlS2RVXzlocTFQRC00QUFiSlhYR1pNN0diQ1Z6Y2dzSnpLWTljLVBocXNFQS1kZ2x0V3prWE9lWThBZV9TeGR4U2xHd2dqYWsxUE9IeUJXb1BpUHh3UjJ2MXkyQ21TcjRDUDFvMmlmekhIaHc?oc=5"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -421,6 +426,3164 @@
       "series_freq": "daily",
       "stream": "national",
       "topic": "weather"
+    },
+    {
+      "answer_text": "Single-family homes in Greenwich sold for a median of $2,850,000 in 2024, the highest of 150 towns with 10 or more sales (statewide median: $426,000).",
+      "answer_values": {
+        "date": "2024",
+        "n": 150,
+        "state": 426000,
+        "top": {
+          "sales": 607,
+          "town": "Greenwich",
+          "value": 2850000
+        },
+        "total_sales": 29507
+      },
+      "cache": false,
+      "chart": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "autosize": {
+          "contains": "padding"
+        },
+        "background": "transparent",
+        "config": {
+          "axis": {
+            "domainColor": "#b8b2a6",
+            "gridColor": "#e4dfd3",
+            "labelColor": "#4c5a68",
+            "labelFontSize": 12,
+            "tickColor": "#b8b2a6",
+            "titleColor": "#4c5a68",
+            "titleFontSize": 12
+          },
+          "legend": {
+            "labelColor": "#4c5a68",
+            "labelFontSize": 12,
+            "symbolStrokeWidth": 0,
+            "titleColor": "#4c5a68",
+            "titleFontSize": 12
+          },
+          "title": {
+            "color": "#1c2733",
+            "fontSize": 14,
+            "subtitleColor": "#66717e",
+            "subtitleFontSize": 12
+          },
+          "view": {
+            "continuousHeight": 300,
+            "continuousWidth": 300,
+            "strokeWidth": 0
+          }
+        },
+        "data": {
+          "values": [
+            {
+              "highlight": true,
+              "rank": 1,
+              "state": "Greenwich",
+              "value": 2850000
+            },
+            {
+              "highlight": false,
+              "rank": 2,
+              "state": "New Canaan",
+              "value": 2400000
+            },
+            {
+              "highlight": false,
+              "rank": 3,
+              "state": "Darien",
+              "value": 2383455
+            },
+            {
+              "highlight": false,
+              "rank": 4,
+              "state": "Westport",
+              "value": 2000000
+            },
+            {
+              "highlight": false,
+              "rank": 5,
+              "state": "Roxbury",
+              "value": 1312500
+            },
+            {
+              "highlight": false,
+              "rank": 6,
+              "state": "Weston",
+              "value": 1299500
+            },
+            {
+              "highlight": false,
+              "rank": 7,
+              "state": "Wilton",
+              "value": 1274000
+            },
+            {
+              "highlight": false,
+              "rank": 8,
+              "state": "Ridgefield",
+              "value": 1025000
+            },
+            {
+              "highlight": false,
+              "rank": 9,
+              "state": "Fairfield",
+              "value": 940000
+            },
+            {
+              "highlight": false,
+              "rank": 10,
+              "state": "Redding",
+              "value": 915000
+            }
+          ]
+        },
+        "height": 250,
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#d9772b",
+                    "#b9b3a6"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "Town",
+                  "type": "nominal"
+                },
+                {
+                  "field": "value",
+                  "title": "Median single-family sale price, 2024 (top 10 towns)",
+                  "type": "quantitative"
+                },
+                {
+                  "field": "rank",
+                  "title": "Rank",
+                  "type": "quantitative"
+                }
+              ],
+              "x": {
+                "axis": {
+                  "format": "$,.0f",
+                  "grid": false
+                },
+                "field": "value",
+                "scale": {
+                  "domain": [
+                    0,
+                    3363000.0
+                  ],
+                  "nice": true
+                },
+                "title": "USD",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "Greenwich",
+                  "New Canaan",
+                  "Darien",
+                  "Westport",
+                  "Roxbury",
+                  "Weston",
+                  "Wilton",
+                  "Ridgefield",
+                  "Fairfield",
+                  "Redding"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "cornerRadiusEnd": 2,
+              "tooltip": false,
+              "type": "bar"
+            }
+          },
+          {
+            "encoding": {
+              "color": {
+                "field": "highlight",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    true,
+                    false
+                  ],
+                  "range": [
+                    "#1c2733",
+                    "#4c5a68"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "value",
+                "format": "$,.0f",
+                "type": "quantitative"
+              },
+              "x": {
+                "field": "value",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "state",
+                "sort": [
+                  "Greenwich",
+                  "New Canaan",
+                  "Darien",
+                  "Westport",
+                  "Roxbury",
+                  "Weston",
+                  "Wilton",
+                  "Ridgefield",
+                  "Fairfield",
+                  "Redding"
+                ],
+                "title": null,
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "align": "left",
+              "baseline": "middle",
+              "dx": 5,
+              "fontSize": 11,
+              "fontWeight": 600,
+              "type": "text"
+            }
+          }
+        ],
+        "title": {
+          "subtitle": "Greenwich highlighted",
+          "text": "Median single-family sale price, 2024 (top 10 towns)"
+        },
+        "width": "container"
+      },
+      "chart_kind": "rank_strip",
+      "citations": [
+        "https://data.ct.gov/d/5mzw-sjtu"
+      ],
+      "generated_at": "2026-12-26T11:28:35+00:00",
+      "headline": {
+        "id": "2a541eb8f955",
+        "published": "Sat, 26 Dec 2026 10:06:53 GMT",
+        "published_sort": 1798279613,
+        "source": "Google News (CT)",
+        "stream": "ct",
+        "title": "Real estate in CT: The latest transactions in every town - Hartford Courant",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNT0RsNFNIcWh4WE5ZeXFyWmQxSWo3alJjaFNNc1l3dy1UaF9nTUFYMURfdUU4QVdhdkRhcHNKdWlpZ0Z4UG9DU2o4U3VyY3FDNzNOME54LWV1WkNoQ3lKOF9idDllc0JxbENKaktHOERYUURldGwwd2lZdE5TZU9CMFdGOHFpZUxlWlpyTXdCbDFpMjhNOWt0dA?oc=5"
+      },
+      "id": "ea89b34f9217",
+      "indicator": "home_sales_price",
+      "query": "GET /resource/5mzw-sjtu.json $where=listyear='2024' AND residentialtype='Single Family' AND saleamount>=50000 (29,507 sales; 150 towns with >=10 sales)",
+      "question": "Where do Connecticut single-family homes sell for the most?",
+      "stream": "local",
+      "topic": "housing",
+      "towns": [
+        {
+          "rank": 1,
+          "sales": 607,
+          "town": "Greenwich",
+          "value": 2850000
+        },
+        {
+          "rank": 2,
+          "sales": 231,
+          "town": "New Canaan",
+          "value": 2400000
+        },
+        {
+          "rank": 3,
+          "sales": 271,
+          "town": "Darien",
+          "value": 2383455
+        },
+        {
+          "rank": 4,
+          "sales": 391,
+          "town": "Westport",
+          "value": 2000000
+        },
+        {
+          "rank": 5,
+          "sales": 54,
+          "town": "Roxbury",
+          "value": 1312500
+        },
+        {
+          "rank": 6,
+          "sales": 148,
+          "town": "Weston",
+          "value": 1299500
+        },
+        {
+          "rank": 7,
+          "sales": 242,
+          "town": "Wilton",
+          "value": 1274000
+        },
+        {
+          "rank": 8,
+          "sales": 277,
+          "town": "Ridgefield",
+          "value": 1025000
+        },
+        {
+          "rank": 9,
+          "sales": 669,
+          "town": "Fairfield",
+          "value": 940000
+        },
+        {
+          "rank": 10,
+          "sales": 133,
+          "town": "Redding",
+          "value": 915000
+        },
+        {
+          "rank": 11,
+          "sales": 105,
+          "town": "Easton",
+          "value": 900000
+        },
+        {
+          "rank": 12,
+          "sales": 774,
+          "town": "Stamford",
+          "value": 899000
+        },
+        {
+          "rank": 13,
+          "sales": 24,
+          "town": "Cornwall",
+          "value": 788500
+        },
+        {
+          "rank": 14,
+          "sales": 69,
+          "town": "Washington",
+          "value": 770000
+        },
+        {
+          "rank": 15,
+          "sales": 568,
+          "town": "Norwalk",
+          "value": 750000
+        },
+        {
+          "rank": 16,
+          "sales": 62,
+          "town": "Salisbury",
+          "value": 722500
+        },
+        {
+          "rank": 17,
+          "sales": 234,
+          "town": "Madison",
+          "value": 713750
+        },
+        {
+          "rank": 18,
+          "sales": 157,
+          "town": "Old Saybrook",
+          "value": 699000
+        },
+        {
+          "rank": 19,
+          "sales": 37,
+          "town": "Lyme",
+          "value": 690000
+        },
+        {
+          "rank": 20,
+          "sales": 101,
+          "town": "Essex",
+          "value": 671000
+        },
+        {
+          "rank": 21,
+          "sales": 112,
+          "town": "Woodbridge",
+          "value": 665000
+        },
+        {
+          "rank": 22,
+          "sales": 56,
+          "town": "Sherman",
+          "value": 652500
+        },
+        {
+          "rank": 23,
+          "sales": 201,
+          "town": "Brookfield",
+          "value": 650000
+        },
+        {
+          "rank": 24,
+          "sales": 372,
+          "town": "Trumbull",
+          "value": 635000
+        },
+        {
+          "rank": 25,
+          "sales": 14,
+          "town": "Canaan",
+          "value": 627500
+        },
+        {
+          "rank": 26,
+          "sales": 346,
+          "town": "Newtown",
+          "value": 627000
+        },
+        {
+          "rank": 27,
+          "sales": 37,
+          "town": "Morris",
+          "value": 625000
+        },
+        {
+          "rank": 28,
+          "sales": 201,
+          "town": "Avon",
+          "value": 620000
+        },
+        {
+          "rank": 29,
+          "sales": 38,
+          "town": "Bridgewater",
+          "value": 616700
+        },
+        {
+          "rank": 30,
+          "sales": 356,
+          "town": "Glastonbury",
+          "value": 615000
+        },
+        {
+          "rank": 31,
+          "sales": 91,
+          "town": "Woodbury",
+          "value": 610000
+        },
+        {
+          "rank": 32,
+          "sales": 318,
+          "town": "Guilford",
+          "value": 608500
+        },
+        {
+          "rank": 33,
+          "sales": 49,
+          "town": "Goshen",
+          "value": 605000
+        },
+        {
+          "rank": 34,
+          "sales": 26,
+          "town": "Warren",
+          "value": 593950
+        },
+        {
+          "rank": 35,
+          "sales": 183,
+          "town": "Southbury",
+          "value": 590000
+        },
+        {
+          "rank": 36,
+          "sales": 80,
+          "town": "Westbrook",
+          "value": 585000
+        },
+        {
+          "rank": 37,
+          "sales": 134,
+          "town": "Orange",
+          "value": 574950
+        },
+        {
+          "rank": 38,
+          "sales": 110,
+          "town": "Burlington",
+          "value": 557500
+        },
+        {
+          "rank": 39,
+          "sales": 344,
+          "town": "Shelton",
+          "value": 546500
+        },
+        {
+          "rank": 40,
+          "sales": 264,
+          "town": "Cheshire",
+          "value": 543000
+        },
+        {
+          "rank": 41,
+          "sales": 180,
+          "town": "Bethel",
+          "value": 532500
+        },
+        {
+          "rank": 42,
+          "sales": 49,
+          "town": "Sharon",
+          "value": 530000
+        },
+        {
+          "rank": 43,
+          "sales": 49,
+          "town": "Chester",
+          "value": 525000
+        },
+        {
+          "rank": 44,
+          "sales": 249,
+          "town": "Farmington",
+          "value": 520000
+        },
+        {
+          "rank": 45,
+          "sales": 626,
+          "town": "West Hartford",
+          "value": 520000
+        },
+        {
+          "rank": 46,
+          "sales": 96,
+          "town": "Middlebury",
+          "value": 515000
+        },
+        {
+          "rank": 47,
+          "sales": 556,
+          "town": "Milford",
+          "value": 515000
+        },
+        {
+          "rank": 48,
+          "sales": 267,
+          "town": "Simsbury",
+          "value": 510000
+        },
+        {
+          "rank": 49,
+          "sales": 244,
+          "town": "Stonington",
+          "value": 500000
+        },
+        {
+          "rank": 50,
+          "sales": 231,
+          "town": "East Lyme",
+          "value": 487000
+        },
+        {
+          "rank": 51,
+          "sales": 70,
+          "town": "Killingworth",
+          "value": 486000
+        },
+        {
+          "rank": 52,
+          "sales": 66,
+          "town": "Bethany",
+          "value": 481450
+        },
+        {
+          "rank": 53,
+          "sales": 309,
+          "town": "New Milford",
+          "value": 480000
+        },
+        {
+          "rank": 54,
+          "sales": 99,
+          "town": "Canton",
+          "value": 475000
+        },
+        {
+          "rank": 55,
+          "sales": 483,
+          "town": "Danbury",
+          "value": 475000
+        },
+        {
+          "rank": 56,
+          "sales": 135,
+          "town": "Granby",
+          "value": 475000
+        },
+        {
+          "rank": 57,
+          "sales": 107,
+          "town": "Woodstock",
+          "value": 475000
+        },
+        {
+          "rank": 58,
+          "sales": 62,
+          "town": "Durham",
+          "value": 473500
+        },
+        {
+          "rank": 59,
+          "sales": 36,
+          "town": "Kent",
+          "value": 467500
+        },
+        {
+          "rank": 60,
+          "sales": 236,
+          "town": "South Windsor",
+          "value": 460000
+        },
+        {
+          "rank": 61,
+          "sales": 141,
+          "town": "Cromwell",
+          "value": 455000
+        },
+        {
+          "rank": 62,
+          "sales": 109,
+          "town": "Litchfield",
+          "value": 453000
+        },
+        {
+          "rank": 63,
+          "sales": 68,
+          "town": "Marlborough",
+          "value": 450500
+        },
+        {
+          "rank": 64,
+          "sales": 184,
+          "town": "Suffield",
+          "value": 450500
+        },
+        {
+          "rank": 65,
+          "sales": 492,
+          "town": "Stratford",
+          "value": 449000
+        },
+        {
+          "rank": 66,
+          "sales": 52,
+          "town": "Salem",
+          "value": 446650
+        },
+        {
+          "rank": 67,
+          "sales": 55,
+          "town": "Harwinton",
+          "value": 445000
+        },
+        {
+          "rank": 68,
+          "sales": 211,
+          "town": "North Haven",
+          "value": 445000
+        },
+        {
+          "rank": 69,
+          "sales": 77,
+          "town": "North Stonington",
+          "value": 442900
+        },
+        {
+          "rank": 70,
+          "sales": 106,
+          "town": "Haddam",
+          "value": 441500
+        },
+        {
+          "rank": 71,
+          "sales": 52,
+          "town": "Deep River",
+          "value": 437000
+        },
+        {
+          "rank": 72,
+          "sales": 51,
+          "town": "Bethlehem",
+          "value": 435000
+        },
+        {
+          "rank": 73,
+          "sales": 113,
+          "town": "Hebron",
+          "value": 435000
+        },
+        {
+          "rank": 74,
+          "sales": 104,
+          "town": "Somers",
+          "value": 434000
+        },
+        {
+          "rank": 75,
+          "sales": 173,
+          "town": "Clinton",
+          "value": 430000
+        },
+        {
+          "rank": 76,
+          "sales": 106,
+          "town": "Rocky Hill",
+          "value": 425000
+        },
+        {
+          "rank": 77,
+          "sales": 53,
+          "town": "Barkhamsted",
+          "value": 420000
+        },
+        {
+          "rank": 78,
+          "sales": 71,
+          "town": "Columbia",
+          "value": 420000
+        },
+        {
+          "rank": 79,
+          "sales": 51,
+          "town": "East Granby",
+          "value": 420000
+        },
+        {
+          "rank": 80,
+          "sales": 173,
+          "town": "East Hampton",
+          "value": 420000
+        },
+        {
+          "rank": 81,
+          "sales": 169,
+          "town": "Ellington",
+          "value": 420000
+        },
+        {
+          "rank": 82,
+          "sales": 91,
+          "town": "New Hartford",
+          "value": 420000
+        },
+        {
+          "rank": 83,
+          "sales": 86,
+          "town": "Portland",
+          "value": 417500
+        },
+        {
+          "rank": 84,
+          "sales": 204,
+          "town": "Berlin",
+          "value": 415000
+        },
+        {
+          "rank": 85,
+          "sales": 275,
+          "town": "Wethersfield",
+          "value": 415000
+        },
+        {
+          "rank": 86,
+          "sales": 203,
+          "town": "Colchester",
+          "value": 405000
+        },
+        {
+          "rank": 87,
+          "sales": 34,
+          "town": "Andover",
+          "value": 402500
+        },
+        {
+          "rank": 88,
+          "sales": 478,
+          "town": "Southington",
+          "value": 401750
+        },
+        {
+          "rank": 89,
+          "sales": 17,
+          "town": "Eastford",
+          "value": 400000
+        },
+        {
+          "rank": 90,
+          "sales": 10,
+          "town": "Thompson",
+          "value": 397500
+        },
+        {
+          "rank": 91,
+          "sales": 239,
+          "town": "Waterford",
+          "value": 395000
+        },
+        {
+          "rank": 92,
+          "sales": 152,
+          "town": "East Haddam",
+          "value": 394812
+        },
+        {
+          "rank": 93,
+          "sales": 239,
+          "town": "Ledyard",
+          "value": 390000
+        },
+        {
+          "rank": 94,
+          "sales": 48,
+          "town": "Middlefield",
+          "value": 385000
+        },
+        {
+          "rank": 95,
+          "sales": 64,
+          "town": "Preston",
+          "value": 385000
+        },
+        {
+          "rank": 96,
+          "sales": 534,
+          "town": "Bridgeport",
+          "value": 383750
+        },
+        {
+          "rank": 97,
+          "sales": 113,
+          "town": "Ansonia",
+          "value": 380000
+        },
+        {
+          "rank": 98,
+          "sales": 348,
+          "town": "Groton",
+          "value": 375938
+        },
+        {
+          "rank": 99,
+          "sales": 66,
+          "town": "Canterbury",
+          "value": 374000
+        },
+        {
+          "rank": 100,
+          "sales": 21,
+          "town": "Hartland",
+          "value": 371000
+        },
+        {
+          "rank": 101,
+          "sales": 64,
+          "town": "Bolton",
+          "value": 370000
+        },
+        {
+          "rank": 102,
+          "sales": 24,
+          "town": "Bozrah",
+          "value": 370000
+        },
+        {
+          "rank": 103,
+          "sales": 278,
+          "town": "Newington",
+          "value": 360000
+        },
+        {
+          "rank": 104,
+          "sales": 234,
+          "town": "Watertown",
+          "value": 360000
+        },
+        {
+          "rank": 105,
+          "sales": 204,
+          "town": "Wolcott",
+          "value": 360000
+        },
+        {
+          "rank": 106,
+          "sales": 72,
+          "town": "Derby",
+          "value": 357500
+        },
+        {
+          "rank": 107,
+          "sales": 222,
+          "town": "Killingly",
+          "value": 357500
+        },
+        {
+          "rank": 108,
+          "sales": 556,
+          "town": "Hamden",
+          "value": 355000
+        },
+        {
+          "rank": 109,
+          "sales": 356,
+          "town": "Middletown",
+          "value": 353500
+        },
+        {
+          "rank": 110,
+          "sales": 57,
+          "town": "Ashford",
+          "value": 350000
+        },
+        {
+          "rank": 111,
+          "sales": 56,
+          "town": "Beacon Falls",
+          "value": 350000
+        },
+        {
+          "rank": 112,
+          "sales": 31,
+          "town": "Colebrook",
+          "value": 350000
+        },
+        {
+          "rank": 113,
+          "sales": 287,
+          "town": "Windsor",
+          "value": 350000
+        },
+        {
+          "rank": 114,
+          "sales": 32,
+          "town": "Hampton",
+          "value": 345000
+        },
+        {
+          "rank": 115,
+          "sales": 309,
+          "town": "Naugatuck",
+          "value": 345000
+        },
+        {
+          "rank": 116,
+          "sales": 285,
+          "town": "East Haven",
+          "value": 341000
+        },
+        {
+          "rank": 117,
+          "sales": 97,
+          "town": "Lebanon",
+          "value": 341000
+        },
+        {
+          "rank": 118,
+          "sales": 136,
+          "town": "Griswold",
+          "value": 340000
+        },
+        {
+          "rank": 119,
+          "sales": 192,
+          "town": "Bloomfield",
+          "value": 336000
+        },
+        {
+          "rank": 120,
+          "sales": 196,
+          "town": "Plainfield",
+          "value": 333500
+        },
+        {
+          "rank": 121,
+          "sales": 68,
+          "town": "Thomaston",
+          "value": 331000
+        },
+        {
+          "rank": 122,
+          "sales": 609,
+          "town": "Bristol",
+          "value": 330000
+        },
+        {
+          "rank": 123,
+          "sales": 109,
+          "town": "East Windsor",
+          "value": 330000
+        },
+        {
+          "rank": 124,
+          "sales": 178,
+          "town": "Plainville",
+          "value": 330000
+        },
+        {
+          "rank": 125,
+          "sales": 280,
+          "town": "Montville",
+          "value": 329500
+        },
+        {
+          "rank": 126,
+          "sales": 384,
+          "town": "New Haven",
+          "value": 329450
+        },
+        {
+          "rank": 127,
+          "sales": 21,
+          "town": "Scotland",
+          "value": 325000
+        },
+        {
+          "rank": 128,
+          "sales": 246,
+          "town": "Vernon",
+          "value": 325000
+        },
+        {
+          "rank": 129,
+          "sales": 68,
+          "town": "Lisbon",
+          "value": 323750
+        },
+        {
+          "rank": 130,
+          "sales": 26,
+          "town": "Franklin",
+          "value": 321750
+        },
+        {
+          "rank": 131,
+          "sales": 507,
+          "town": "Manchester",
+          "value": 321000
+        },
+        {
+          "rank": 132,
+          "sales": 29,
+          "town": "Chaplin",
+          "value": 317500
+        },
+        {
+          "rank": 133,
+          "sales": 533,
+          "town": "Meriden",
+          "value": 317000
+        },
+        {
+          "rank": 134,
+          "sales": 507,
+          "town": "Enfield",
+          "value": 312500
+        },
+        {
+          "rank": 135,
+          "sales": 144,
+          "town": "New London",
+          "value": 310100
+        },
+        {
+          "rank": 136,
+          "sales": 127,
+          "town": "Stafford",
+          "value": 310000
+        },
+        {
+          "rank": 137,
+          "sales": 29,
+          "town": "Sprague",
+          "value": 307000
+        },
+        {
+          "rank": 138,
+          "sales": 151,
+          "town": "Plymouth",
+          "value": 301500
+        },
+        {
+          "rank": 139,
+          "sales": 39,
+          "town": "Sterling",
+          "value": 300000
+        },
+        {
+          "rank": 140,
+          "sales": 160,
+          "town": "Windsor Locks",
+          "value": 300000
+        },
+        {
+          "rank": 141,
+          "sales": 12,
+          "town": "Union",
+          "value": 291250
+        },
+        {
+          "rank": 142,
+          "sales": 392,
+          "town": "Torrington",
+          "value": 290000
+        },
+        {
+          "rank": 143,
+          "sales": 133,
+          "town": "Winchester",
+          "value": 290000
+        },
+        {
+          "rank": 144,
+          "sales": 477,
+          "town": "East Hartford",
+          "value": 285000
+        },
+        {
+          "rank": 145,
+          "sales": 416,
+          "town": "New Britain",
+          "value": 285000
+        },
+        {
+          "rank": 146,
+          "sales": 38,
+          "town": "North Canaan",
+          "value": 283750
+        },
+        {
+          "rank": 147,
+          "sales": 747,
+          "town": "Waterbury",
+          "value": 280000
+        },
+        {
+          "rank": 148,
+          "sales": 459,
+          "town": "Norwich",
+          "value": 275000
+        },
+        {
+          "rank": 149,
+          "sales": 180,
+          "town": "Windham",
+          "value": 262500
+        },
+        {
+          "rank": 150,
+          "sales": 277,
+          "town": "Hartford",
+          "value": 260000
+        }
+      ]
+    },
+    {
+      "answer_text": "5.1% of Connecticut's workforce was unemployed in 2026-11 \u2014 unchanged from October 2026 for a series that has run monthly since 1976.",
+      "answer_values": {
+        "date": "2026-11",
+        "value": 5.1
+      },
+      "cache": false,
+      "chart": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "autosize": {
+          "contains": "padding"
+        },
+        "background": "transparent",
+        "config": {
+          "axis": {
+            "domainColor": "#b8b2a6",
+            "gridColor": "#e4dfd3",
+            "labelColor": "#4c5a68",
+            "labelFontSize": 12,
+            "tickColor": "#b8b2a6",
+            "titleColor": "#4c5a68",
+            "titleFontSize": 12
+          },
+          "legend": {
+            "labelColor": "#4c5a68",
+            "labelFontSize": 12,
+            "symbolStrokeWidth": 0,
+            "titleColor": "#4c5a68",
+            "titleFontSize": 12
+          },
+          "title": {
+            "color": "#1c2733",
+            "fontSize": 14,
+            "subtitleColor": "#66717e",
+            "subtitleFontSize": 12
+          },
+          "view": {
+            "continuousHeight": 300,
+            "continuousWidth": 300,
+            "strokeWidth": 0
+          }
+        },
+        "height": 200,
+        "layer": [
+          {
+            "data": {
+              "values": [
+                {
+                  "date": "1996-11",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "1996-12",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "1997-01",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "1997-02",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "1997-03",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "1997-04",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "1997-05",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "1997-06",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "1997-07",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "1997-08",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "1997-09",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "1997-10",
+                  "series": "Connecticut",
+                  "value": 4.2
+                },
+                {
+                  "date": "1997-11",
+                  "series": "Connecticut",
+                  "value": 4.1
+                },
+                {
+                  "date": "1997-12",
+                  "series": "Connecticut",
+                  "value": 4.0
+                },
+                {
+                  "date": "1998-01",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "1998-02",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "1998-03",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "1998-04",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "1998-05",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "1998-06",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "1998-07",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "1998-08",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "1998-09",
+                  "series": "Connecticut",
+                  "value": 3.0
+                },
+                {
+                  "date": "1998-10",
+                  "series": "Connecticut",
+                  "value": 2.9
+                },
+                {
+                  "date": "1998-11",
+                  "series": "Connecticut",
+                  "value": 2.8
+                },
+                {
+                  "date": "1998-12",
+                  "series": "Connecticut",
+                  "value": 2.7
+                },
+                {
+                  "date": "1999-01",
+                  "series": "Connecticut",
+                  "value": 2.7
+                },
+                {
+                  "date": "1999-02",
+                  "series": "Connecticut",
+                  "value": 2.6
+                },
+                {
+                  "date": "1999-03",
+                  "series": "Connecticut",
+                  "value": 2.6
+                },
+                {
+                  "date": "1999-04",
+                  "series": "Connecticut",
+                  "value": 2.6
+                },
+                {
+                  "date": "1999-05",
+                  "series": "Connecticut",
+                  "value": 2.5
+                },
+                {
+                  "date": "1999-06",
+                  "series": "Connecticut",
+                  "value": 2.5
+                },
+                {
+                  "date": "1999-07",
+                  "series": "Connecticut",
+                  "value": 2.5
+                },
+                {
+                  "date": "1999-08",
+                  "series": "Connecticut",
+                  "value": 2.4
+                },
+                {
+                  "date": "1999-09",
+                  "series": "Connecticut",
+                  "value": 2.4
+                },
+                {
+                  "date": "1999-10",
+                  "series": "Connecticut",
+                  "value": 2.4
+                },
+                {
+                  "date": "1999-11",
+                  "series": "Connecticut",
+                  "value": 2.4
+                },
+                {
+                  "date": "1999-12",
+                  "series": "Connecticut",
+                  "value": 2.4
+                },
+                {
+                  "date": "2000-01",
+                  "series": "Connecticut",
+                  "value": 2.3
+                },
+                {
+                  "date": "2000-02",
+                  "series": "Connecticut",
+                  "value": 2.3
+                },
+                {
+                  "date": "2000-03",
+                  "series": "Connecticut",
+                  "value": 2.2
+                },
+                {
+                  "date": "2000-04",
+                  "series": "Connecticut",
+                  "value": 2.2
+                },
+                {
+                  "date": "2000-05",
+                  "series": "Connecticut",
+                  "value": 2.1
+                },
+                {
+                  "date": "2000-06",
+                  "series": "Connecticut",
+                  "value": 2.1
+                },
+                {
+                  "date": "2000-07",
+                  "series": "Connecticut",
+                  "value": 2.1
+                },
+                {
+                  "date": "2000-08",
+                  "series": "Connecticut",
+                  "value": 2.1
+                },
+                {
+                  "date": "2000-09",
+                  "series": "Connecticut",
+                  "value": 2.1
+                },
+                {
+                  "date": "2000-10",
+                  "series": "Connecticut",
+                  "value": 2.1
+                },
+                {
+                  "date": "2000-11",
+                  "series": "Connecticut",
+                  "value": 2.1
+                },
+                {
+                  "date": "2000-12",
+                  "series": "Connecticut",
+                  "value": 2.2
+                },
+                {
+                  "date": "2001-01",
+                  "series": "Connecticut",
+                  "value": 2.3
+                },
+                {
+                  "date": "2001-02",
+                  "series": "Connecticut",
+                  "value": 2.4
+                },
+                {
+                  "date": "2001-03",
+                  "series": "Connecticut",
+                  "value": 2.6
+                },
+                {
+                  "date": "2001-04",
+                  "series": "Connecticut",
+                  "value": 2.7
+                },
+                {
+                  "date": "2001-05",
+                  "series": "Connecticut",
+                  "value": 2.8
+                },
+                {
+                  "date": "2001-06",
+                  "series": "Connecticut",
+                  "value": 2.9
+                },
+                {
+                  "date": "2001-07",
+                  "series": "Connecticut",
+                  "value": 3.0
+                },
+                {
+                  "date": "2001-08",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2001-09",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2001-10",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2001-11",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "2001-12",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2002-01",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2002-02",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2002-03",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2002-04",
+                  "series": "Connecticut",
+                  "value": 4.0
+                },
+                {
+                  "date": "2002-05",
+                  "series": "Connecticut",
+                  "value": 4.1
+                },
+                {
+                  "date": "2002-06",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2002-07",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2002-08",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2002-09",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2002-10",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2002-11",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2002-12",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2003-01",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2003-02",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2003-03",
+                  "series": "Connecticut",
+                  "value": 5.4
+                },
+                {
+                  "date": "2003-04",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2003-05",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2003-06",
+                  "series": "Connecticut",
+                  "value": 5.6
+                },
+                {
+                  "date": "2003-07",
+                  "series": "Connecticut",
+                  "value": 5.6
+                },
+                {
+                  "date": "2003-08",
+                  "series": "Connecticut",
+                  "value": 5.6
+                },
+                {
+                  "date": "2003-09",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2003-10",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2003-11",
+                  "series": "Connecticut",
+                  "value": 5.4
+                },
+                {
+                  "date": "2003-12",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2004-01",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2004-02",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "2004-03",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "2004-04",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2004-05",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2004-06",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2004-07",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2004-08",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2004-09",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2004-10",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2004-11",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2004-12",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2005-01",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2005-02",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2005-03",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2005-04",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2005-05",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2005-06",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2005-07",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2005-08",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2005-09",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2005-10",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2005-11",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2005-12",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2006-01",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2006-02",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2006-03",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-04",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-05",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-06",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-07",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-08",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-09",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-10",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-11",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2006-12",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2007-01",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2007-02",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2007-03",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2007-04",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2007-05",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2007-06",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2007-07",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2007-08",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2007-09",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2007-10",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2007-11",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2007-12",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2008-01",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2008-02",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2008-03",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2008-04",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2008-05",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2008-06",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2008-07",
+                  "series": "Connecticut",
+                  "value": 5.7
+                },
+                {
+                  "date": "2008-08",
+                  "series": "Connecticut",
+                  "value": 5.8
+                },
+                {
+                  "date": "2008-09",
+                  "series": "Connecticut",
+                  "value": 6.0
+                },
+                {
+                  "date": "2008-10",
+                  "series": "Connecticut",
+                  "value": 6.2
+                },
+                {
+                  "date": "2008-11",
+                  "series": "Connecticut",
+                  "value": 6.5
+                },
+                {
+                  "date": "2008-12",
+                  "series": "Connecticut",
+                  "value": 6.8
+                },
+                {
+                  "date": "2009-01",
+                  "series": "Connecticut",
+                  "value": 7.1
+                },
+                {
+                  "date": "2009-02",
+                  "series": "Connecticut",
+                  "value": 7.4
+                },
+                {
+                  "date": "2009-03",
+                  "series": "Connecticut",
+                  "value": 7.7
+                },
+                {
+                  "date": "2009-04",
+                  "series": "Connecticut",
+                  "value": 7.9
+                },
+                {
+                  "date": "2009-05",
+                  "series": "Connecticut",
+                  "value": 8.1
+                },
+                {
+                  "date": "2009-06",
+                  "series": "Connecticut",
+                  "value": 8.2
+                },
+                {
+                  "date": "2009-07",
+                  "series": "Connecticut",
+                  "value": 8.4
+                },
+                {
+                  "date": "2009-08",
+                  "series": "Connecticut",
+                  "value": 8.5
+                },
+                {
+                  "date": "2009-09",
+                  "series": "Connecticut",
+                  "value": 8.7
+                },
+                {
+                  "date": "2009-10",
+                  "series": "Connecticut",
+                  "value": 8.9
+                },
+                {
+                  "date": "2009-11",
+                  "series": "Connecticut",
+                  "value": 9.0
+                },
+                {
+                  "date": "2009-12",
+                  "series": "Connecticut",
+                  "value": 9.2
+                },
+                {
+                  "date": "2010-01",
+                  "series": "Connecticut",
+                  "value": 9.4
+                },
+                {
+                  "date": "2010-02",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-03",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-04",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-05",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-06",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-07",
+                  "series": "Connecticut",
+                  "value": 9.4
+                },
+                {
+                  "date": "2010-08",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-09",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-10",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2010-11",
+                  "series": "Connecticut",
+                  "value": 9.6
+                },
+                {
+                  "date": "2010-12",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2011-01",
+                  "series": "Connecticut",
+                  "value": 9.5
+                },
+                {
+                  "date": "2011-02",
+                  "series": "Connecticut",
+                  "value": 9.4
+                },
+                {
+                  "date": "2011-03",
+                  "series": "Connecticut",
+                  "value": 9.3
+                },
+                {
+                  "date": "2011-04",
+                  "series": "Connecticut",
+                  "value": 9.2
+                },
+                {
+                  "date": "2011-05",
+                  "series": "Connecticut",
+                  "value": 9.2
+                },
+                {
+                  "date": "2011-06",
+                  "series": "Connecticut",
+                  "value": 9.1
+                },
+                {
+                  "date": "2011-07",
+                  "series": "Connecticut",
+                  "value": 9.0
+                },
+                {
+                  "date": "2011-08",
+                  "series": "Connecticut",
+                  "value": 8.9
+                },
+                {
+                  "date": "2011-09",
+                  "series": "Connecticut",
+                  "value": 8.8
+                },
+                {
+                  "date": "2011-10",
+                  "series": "Connecticut",
+                  "value": 8.7
+                },
+                {
+                  "date": "2011-11",
+                  "series": "Connecticut",
+                  "value": 8.6
+                },
+                {
+                  "date": "2011-12",
+                  "series": "Connecticut",
+                  "value": 8.4
+                },
+                {
+                  "date": "2012-01",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2012-02",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2012-03",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2012-04",
+                  "series": "Connecticut",
+                  "value": 8.4
+                },
+                {
+                  "date": "2012-05",
+                  "series": "Connecticut",
+                  "value": 8.4
+                },
+                {
+                  "date": "2012-06",
+                  "series": "Connecticut",
+                  "value": 8.5
+                },
+                {
+                  "date": "2012-07",
+                  "series": "Connecticut",
+                  "value": 8.5
+                },
+                {
+                  "date": "2012-08",
+                  "series": "Connecticut",
+                  "value": 8.5
+                },
+                {
+                  "date": "2012-09",
+                  "series": "Connecticut",
+                  "value": 8.4
+                },
+                {
+                  "date": "2012-10",
+                  "series": "Connecticut",
+                  "value": 8.4
+                },
+                {
+                  "date": "2012-11",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2012-12",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2013-01",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2013-02",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2013-03",
+                  "series": "Connecticut",
+                  "value": 8.2
+                },
+                {
+                  "date": "2013-04",
+                  "series": "Connecticut",
+                  "value": 8.2
+                },
+                {
+                  "date": "2013-05",
+                  "series": "Connecticut",
+                  "value": 8.1
+                },
+                {
+                  "date": "2013-06",
+                  "series": "Connecticut",
+                  "value": 8.1
+                },
+                {
+                  "date": "2013-07",
+                  "series": "Connecticut",
+                  "value": 8.0
+                },
+                {
+                  "date": "2013-08",
+                  "series": "Connecticut",
+                  "value": 7.9
+                },
+                {
+                  "date": "2013-09",
+                  "series": "Connecticut",
+                  "value": 7.8
+                },
+                {
+                  "date": "2013-10",
+                  "series": "Connecticut",
+                  "value": 7.6
+                },
+                {
+                  "date": "2013-11",
+                  "series": "Connecticut",
+                  "value": 7.5
+                },
+                {
+                  "date": "2013-12",
+                  "series": "Connecticut",
+                  "value": 7.4
+                },
+                {
+                  "date": "2014-01",
+                  "series": "Connecticut",
+                  "value": 7.2
+                },
+                {
+                  "date": "2014-02",
+                  "series": "Connecticut",
+                  "value": 7.1
+                },
+                {
+                  "date": "2014-03",
+                  "series": "Connecticut",
+                  "value": 6.9
+                },
+                {
+                  "date": "2014-04",
+                  "series": "Connecticut",
+                  "value": 6.8
+                },
+                {
+                  "date": "2014-05",
+                  "series": "Connecticut",
+                  "value": 6.7
+                },
+                {
+                  "date": "2014-06",
+                  "series": "Connecticut",
+                  "value": 6.6
+                },
+                {
+                  "date": "2014-07",
+                  "series": "Connecticut",
+                  "value": 6.6
+                },
+                {
+                  "date": "2014-08",
+                  "series": "Connecticut",
+                  "value": 6.5
+                },
+                {
+                  "date": "2014-09",
+                  "series": "Connecticut",
+                  "value": 6.4
+                },
+                {
+                  "date": "2014-10",
+                  "series": "Connecticut",
+                  "value": 6.3
+                },
+                {
+                  "date": "2014-11",
+                  "series": "Connecticut",
+                  "value": 6.2
+                },
+                {
+                  "date": "2014-12",
+                  "series": "Connecticut",
+                  "value": 6.1
+                },
+                {
+                  "date": "2015-01",
+                  "series": "Connecticut",
+                  "value": 6.0
+                },
+                {
+                  "date": "2015-02",
+                  "series": "Connecticut",
+                  "value": 5.9
+                },
+                {
+                  "date": "2015-03",
+                  "series": "Connecticut",
+                  "value": 5.8
+                },
+                {
+                  "date": "2015-04",
+                  "series": "Connecticut",
+                  "value": 5.7
+                },
+                {
+                  "date": "2015-05",
+                  "series": "Connecticut",
+                  "value": 5.7
+                },
+                {
+                  "date": "2015-06",
+                  "series": "Connecticut",
+                  "value": 5.6
+                },
+                {
+                  "date": "2015-07",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2015-08",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2015-09",
+                  "series": "Connecticut",
+                  "value": 5.5
+                },
+                {
+                  "date": "2015-10",
+                  "series": "Connecticut",
+                  "value": 5.4
+                },
+                {
+                  "date": "2015-11",
+                  "series": "Connecticut",
+                  "value": 5.4
+                },
+                {
+                  "date": "2015-12",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2016-01",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2016-02",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "2016-03",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2016-04",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2016-05",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2016-06",
+                  "series": "Connecticut",
+                  "value": 4.9
+                },
+                {
+                  "date": "2016-07",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2016-08",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2016-09",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2016-10",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2016-11",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2016-12",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2017-01",
+                  "series": "Connecticut",
+                  "value": 4.6
+                },
+                {
+                  "date": "2017-02",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2017-03",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2017-04",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2017-05",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2017-06",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2017-07",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2017-08",
+                  "series": "Connecticut",
+                  "value": 4.4
+                },
+                {
+                  "date": "2017-09",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2017-10",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2017-11",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2017-12",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2018-01",
+                  "series": "Connecticut",
+                  "value": 4.2
+                },
+                {
+                  "date": "2018-02",
+                  "series": "Connecticut",
+                  "value": 4.2
+                },
+                {
+                  "date": "2018-03",
+                  "series": "Connecticut",
+                  "value": 4.1
+                },
+                {
+                  "date": "2018-04",
+                  "series": "Connecticut",
+                  "value": 4.0
+                },
+                {
+                  "date": "2018-05",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2018-06",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2018-07",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2018-08",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2018-09",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2018-10",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2018-11",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2018-12",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2019-01",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2019-02",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2019-03",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2019-04",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2019-05",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2019-06",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2019-07",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2019-08",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2019-09",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2019-10",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2019-11",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2019-12",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2020-01",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2020-02",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2020-03",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2020-04",
+                  "series": "Connecticut",
+                  "value": 8.3
+                },
+                {
+                  "date": "2020-05",
+                  "series": "Connecticut",
+                  "value": 11.9
+                },
+                {
+                  "date": "2020-06",
+                  "series": "Connecticut",
+                  "value": 11.5
+                },
+                {
+                  "date": "2020-07",
+                  "series": "Connecticut",
+                  "value": 11.7
+                },
+                {
+                  "date": "2020-08",
+                  "series": "Connecticut",
+                  "value": 9.6
+                },
+                {
+                  "date": "2020-09",
+                  "series": "Connecticut",
+                  "value": 8.8
+                },
+                {
+                  "date": "2020-10",
+                  "series": "Connecticut",
+                  "value": 7.9
+                },
+                {
+                  "date": "2020-11",
+                  "series": "Connecticut",
+                  "value": 7.5
+                },
+                {
+                  "date": "2020-12",
+                  "series": "Connecticut",
+                  "value": 7.4
+                },
+                {
+                  "date": "2021-01",
+                  "series": "Connecticut",
+                  "value": 7.2
+                },
+                {
+                  "date": "2021-02",
+                  "series": "Connecticut",
+                  "value": 7.2
+                },
+                {
+                  "date": "2021-03",
+                  "series": "Connecticut",
+                  "value": 7.1
+                },
+                {
+                  "date": "2021-04",
+                  "series": "Connecticut",
+                  "value": 7.2
+                },
+                {
+                  "date": "2021-05",
+                  "series": "Connecticut",
+                  "value": 7.0
+                },
+                {
+                  "date": "2021-06",
+                  "series": "Connecticut",
+                  "value": 6.9
+                },
+                {
+                  "date": "2021-07",
+                  "series": "Connecticut",
+                  "value": 6.6
+                },
+                {
+                  "date": "2021-08",
+                  "series": "Connecticut",
+                  "value": 6.3
+                },
+                {
+                  "date": "2021-09",
+                  "series": "Connecticut",
+                  "value": 5.9
+                },
+                {
+                  "date": "2021-10",
+                  "series": "Connecticut",
+                  "value": 5.6
+                },
+                {
+                  "date": "2021-11",
+                  "series": "Connecticut",
+                  "value": 5.3
+                },
+                {
+                  "date": "2021-12",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2022-01",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2022-02",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2022-03",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2022-04",
+                  "series": "Connecticut",
+                  "value": 4.2
+                },
+                {
+                  "date": "2022-05",
+                  "series": "Connecticut",
+                  "value": 4.1
+                },
+                {
+                  "date": "2022-06",
+                  "series": "Connecticut",
+                  "value": 4.0
+                },
+                {
+                  "date": "2022-07",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2022-08",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2022-09",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2022-10",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2022-11",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2022-12",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2023-01",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "2023-02",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2023-03",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2023-04",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-05",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-06",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-07",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-08",
+                  "series": "Connecticut",
+                  "value": 3.1
+                },
+                {
+                  "date": "2023-09",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2023-10",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2023-11",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2023-12",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-01",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-02",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-03",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-04",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-05",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-06",
+                  "series": "Connecticut",
+                  "value": 3.2
+                },
+                {
+                  "date": "2024-07",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-08",
+                  "series": "Connecticut",
+                  "value": 3.3
+                },
+                {
+                  "date": "2024-09",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "2024-10",
+                  "series": "Connecticut",
+                  "value": 3.4
+                },
+                {
+                  "date": "2024-11",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2024-12",
+                  "series": "Connecticut",
+                  "value": 3.5
+                },
+                {
+                  "date": "2025-01",
+                  "series": "Connecticut",
+                  "value": 3.6
+                },
+                {
+                  "date": "2025-02",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2025-03",
+                  "series": "Connecticut",
+                  "value": 3.7
+                },
+                {
+                  "date": "2025-04",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2025-05",
+                  "series": "Connecticut",
+                  "value": 3.8
+                },
+                {
+                  "date": "2025-06",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2025-07",
+                  "series": "Connecticut",
+                  "value": 3.9
+                },
+                {
+                  "date": "2025-08",
+                  "series": "Connecticut",
+                  "value": 4.1
+                },
+                {
+                  "date": "2025-09",
+                  "series": "Connecticut",
+                  "value": 4.2
+                },
+                {
+                  "date": "2025-11",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2025-12",
+                  "series": "Connecticut",
+                  "value": 4.3
+                },
+                {
+                  "date": "2026-01",
+                  "series": "Connecticut",
+                  "value": 4.5
+                },
+                {
+                  "date": "2026-02",
+                  "series": "Connecticut",
+                  "value": 4.7
+                },
+                {
+                  "date": "2026-03",
+                  "series": "Connecticut",
+                  "value": 4.8
+                },
+                {
+                  "date": "2026-04",
+                  "series": "Connecticut",
+                  "value": 5.0
+                },
+                {
+                  "date": "2026-05",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-06",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "2026-07",
+                  "series": "Connecticut",
+                  "value": 5.2
+                },
+                {
+                  "date": "2026-08",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-09",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-10",
+                  "series": "Connecticut",
+                  "value": 5.1
+                },
+                {
+                  "date": "2026-11",
+                  "series": "Connecticut",
+                  "value": 5.1
+                }
+              ]
+            },
+            "encoding": {
+              "color": {
+                "field": "series",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Connecticut"
+                  ],
+                  "range": [
+                    "#d9772b"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "series",
+                  "type": "nominal"
+                },
+                {
+                  "field": "date",
+                  "format": "%Y-%m",
+                  "timeUnit": "utcyearmonth",
+                  "title": "Month",
+                  "type": "temporal"
+                },
+                {
+                  "field": "value",
+                  "format": ".1f",
+                  "type": "quantitative"
+                }
+              ],
+              "x": {
+                "axis": {
+                  "domainColor": "#c9c3b6",
+                  "format": "%Y",
+                  "grid": false,
+                  "tickCount": 6
+                },
+                "field": "date",
+                "timeUnit": "utcyearmonth",
+                "title": null,
+                "type": "temporal"
+              },
+              "y": {
+                "axis": {
+                  "format": ".1f"
+                },
+                "field": "value",
+                "title": null,
+                "type": "quantitative"
+              }
+            },
+            "mark": {
+              "point": true,
+              "type": "line"
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "date": "2026-11",
+                  "series": "Connecticut",
+                  "short": "CT",
+                  "value": 5.1
+                }
+              ]
+            },
+            "encoding": {
+              "color": {
+                "field": "series",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Connecticut"
+                  ],
+                  "range": [
+                    "#d9772b"
+                  ]
+                },
+                "type": "nominal"
+              },
+              "text": {
+                "field": "short",
+                "type": "nominal"
+              },
+              "x": {
+                "field": "date",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "value",
+                "type": "quantitative"
+              }
+            },
+            "mark": {
+              "align": "left",
+              "dx": 8,
+              "dy": -8,
+              "fontSize": 12,
+              "fontWeight": 700,
+              "type": "text"
+            }
+          }
+        ],
+        "padding": {
+          "right": 64
+        },
+        "title": {
+          "text": "Connecticut unemployment rate (monthly) (percent)"
+        },
+        "width": "container"
+      },
+      "chart2": null,
+      "chart_kind": "trend",
+      "citations": [
+        "https://fred.stlouisfed.org/series/CTUR"
+      ],
+      "generated_at": "2026-12-26T11:28:25+00:00",
+      "headline": {
+        "id": "6a6be86c2d9e",
+        "published": "Wed, 23 Dec 2026 10:00:00 +0000",
+        "published_sort": 1798020000,
+        "source": "CT News Junkie",
+        "stream": "ct",
+        "title": "Relaunch Of CT Unemployment Site Delayed After \u2018Critical\u2019 Concerns Arise During Test",
+        "url": "https://ctnewsjunkie.com/2026/12/23/relaunch-of-ct-unemployment-site-delayed-after-critical-concerns-arise-during-test/"
+      },
+      "id": "498e46c75cd7",
+      "indicator": "ct_unemployment",
+      "query": "FRED fredgraph.csv id=CTUR; agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics",
+      "question": "Is Connecticut's job market loosening?",
+      "series_freq": "monthly",
+      "stream": "national",
+      "topic": "economy"
     },
     {
       "answer_text": "Northeast urban electricity averaged $0.267 per kWh in 2026-11 \u2014 highest since June 2026 for this BLS series.",
@@ -9730,1990 +12893,6 @@
       "indicator": "unemployment_duration",
       "query": "FRED fredgraph.csv id=UEMPMED; agency of record: US Bureau of Labor Statistics, Current Population Survey",
       "question": "When Americans lose a job, how long are they out?",
-      "series_freq": "monthly",
-      "stream": "national",
-      "topic": "economy"
-    },
-    {
-      "answer_text": "5.1% of Connecticut's workforce was unemployed in 2026-11 \u2014 unchanged from October 2026 for a series that has run monthly since 1976.",
-      "answer_values": {
-        "date": "2026-11",
-        "value": 5.1
-      },
-      "cache": false,
-      "chart": {
-        "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-        "autosize": {
-          "contains": "padding"
-        },
-        "background": "transparent",
-        "config": {
-          "axis": {
-            "domainColor": "#b8b2a6",
-            "gridColor": "#e4dfd3",
-            "labelColor": "#4c5a68",
-            "labelFontSize": 12,
-            "tickColor": "#b8b2a6",
-            "titleColor": "#4c5a68",
-            "titleFontSize": 12
-          },
-          "legend": {
-            "labelColor": "#4c5a68",
-            "labelFontSize": 12,
-            "symbolStrokeWidth": 0,
-            "titleColor": "#4c5a68",
-            "titleFontSize": 12
-          },
-          "title": {
-            "color": "#1c2733",
-            "fontSize": 14,
-            "subtitleColor": "#66717e",
-            "subtitleFontSize": 12
-          },
-          "view": {
-            "continuousHeight": 300,
-            "continuousWidth": 300,
-            "strokeWidth": 0
-          }
-        },
-        "height": 200,
-        "layer": [
-          {
-            "data": {
-              "values": [
-                {
-                  "date": "1996-11",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "1996-12",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "1997-01",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "1997-02",
-                  "series": "Connecticut",
-                  "value": 5.2
-                },
-                {
-                  "date": "1997-03",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "1997-04",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "1997-05",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "1997-06",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "1997-07",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "1997-08",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "1997-09",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "1997-10",
-                  "series": "Connecticut",
-                  "value": 4.2
-                },
-                {
-                  "date": "1997-11",
-                  "series": "Connecticut",
-                  "value": 4.1
-                },
-                {
-                  "date": "1997-12",
-                  "series": "Connecticut",
-                  "value": 4.0
-                },
-                {
-                  "date": "1998-01",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "1998-02",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "1998-03",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "1998-04",
-                  "series": "Connecticut",
-                  "value": 3.4
-                },
-                {
-                  "date": "1998-05",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "1998-06",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "1998-07",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "1998-08",
-                  "series": "Connecticut",
-                  "value": 3.1
-                },
-                {
-                  "date": "1998-09",
-                  "series": "Connecticut",
-                  "value": 3.0
-                },
-                {
-                  "date": "1998-10",
-                  "series": "Connecticut",
-                  "value": 2.9
-                },
-                {
-                  "date": "1998-11",
-                  "series": "Connecticut",
-                  "value": 2.8
-                },
-                {
-                  "date": "1998-12",
-                  "series": "Connecticut",
-                  "value": 2.7
-                },
-                {
-                  "date": "1999-01",
-                  "series": "Connecticut",
-                  "value": 2.7
-                },
-                {
-                  "date": "1999-02",
-                  "series": "Connecticut",
-                  "value": 2.6
-                },
-                {
-                  "date": "1999-03",
-                  "series": "Connecticut",
-                  "value": 2.6
-                },
-                {
-                  "date": "1999-04",
-                  "series": "Connecticut",
-                  "value": 2.6
-                },
-                {
-                  "date": "1999-05",
-                  "series": "Connecticut",
-                  "value": 2.5
-                },
-                {
-                  "date": "1999-06",
-                  "series": "Connecticut",
-                  "value": 2.5
-                },
-                {
-                  "date": "1999-07",
-                  "series": "Connecticut",
-                  "value": 2.5
-                },
-                {
-                  "date": "1999-08",
-                  "series": "Connecticut",
-                  "value": 2.4
-                },
-                {
-                  "date": "1999-09",
-                  "series": "Connecticut",
-                  "value": 2.4
-                },
-                {
-                  "date": "1999-10",
-                  "series": "Connecticut",
-                  "value": 2.4
-                },
-                {
-                  "date": "1999-11",
-                  "series": "Connecticut",
-                  "value": 2.4
-                },
-                {
-                  "date": "1999-12",
-                  "series": "Connecticut",
-                  "value": 2.4
-                },
-                {
-                  "date": "2000-01",
-                  "series": "Connecticut",
-                  "value": 2.3
-                },
-                {
-                  "date": "2000-02",
-                  "series": "Connecticut",
-                  "value": 2.3
-                },
-                {
-                  "date": "2000-03",
-                  "series": "Connecticut",
-                  "value": 2.2
-                },
-                {
-                  "date": "2000-04",
-                  "series": "Connecticut",
-                  "value": 2.2
-                },
-                {
-                  "date": "2000-05",
-                  "series": "Connecticut",
-                  "value": 2.1
-                },
-                {
-                  "date": "2000-06",
-                  "series": "Connecticut",
-                  "value": 2.1
-                },
-                {
-                  "date": "2000-07",
-                  "series": "Connecticut",
-                  "value": 2.1
-                },
-                {
-                  "date": "2000-08",
-                  "series": "Connecticut",
-                  "value": 2.1
-                },
-                {
-                  "date": "2000-09",
-                  "series": "Connecticut",
-                  "value": 2.1
-                },
-                {
-                  "date": "2000-10",
-                  "series": "Connecticut",
-                  "value": 2.1
-                },
-                {
-                  "date": "2000-11",
-                  "series": "Connecticut",
-                  "value": 2.1
-                },
-                {
-                  "date": "2000-12",
-                  "series": "Connecticut",
-                  "value": 2.2
-                },
-                {
-                  "date": "2001-01",
-                  "series": "Connecticut",
-                  "value": 2.3
-                },
-                {
-                  "date": "2001-02",
-                  "series": "Connecticut",
-                  "value": 2.4
-                },
-                {
-                  "date": "2001-03",
-                  "series": "Connecticut",
-                  "value": 2.6
-                },
-                {
-                  "date": "2001-04",
-                  "series": "Connecticut",
-                  "value": 2.7
-                },
-                {
-                  "date": "2001-05",
-                  "series": "Connecticut",
-                  "value": 2.8
-                },
-                {
-                  "date": "2001-06",
-                  "series": "Connecticut",
-                  "value": 2.9
-                },
-                {
-                  "date": "2001-07",
-                  "series": "Connecticut",
-                  "value": 3.0
-                },
-                {
-                  "date": "2001-08",
-                  "series": "Connecticut",
-                  "value": 3.1
-                },
-                {
-                  "date": "2001-09",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2001-10",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "2001-11",
-                  "series": "Connecticut",
-                  "value": 3.4
-                },
-                {
-                  "date": "2001-12",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2002-01",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "2002-02",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2002-03",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2002-04",
-                  "series": "Connecticut",
-                  "value": 4.0
-                },
-                {
-                  "date": "2002-05",
-                  "series": "Connecticut",
-                  "value": 4.1
-                },
-                {
-                  "date": "2002-06",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2002-07",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2002-08",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2002-09",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "2002-10",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2002-11",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2002-12",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2003-01",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2003-02",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2003-03",
-                  "series": "Connecticut",
-                  "value": 5.4
-                },
-                {
-                  "date": "2003-04",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2003-05",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2003-06",
-                  "series": "Connecticut",
-                  "value": 5.6
-                },
-                {
-                  "date": "2003-07",
-                  "series": "Connecticut",
-                  "value": 5.6
-                },
-                {
-                  "date": "2003-08",
-                  "series": "Connecticut",
-                  "value": 5.6
-                },
-                {
-                  "date": "2003-09",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2003-10",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2003-11",
-                  "series": "Connecticut",
-                  "value": 5.4
-                },
-                {
-                  "date": "2003-12",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2004-01",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2004-02",
-                  "series": "Connecticut",
-                  "value": 5.2
-                },
-                {
-                  "date": "2004-03",
-                  "series": "Connecticut",
-                  "value": 5.2
-                },
-                {
-                  "date": "2004-04",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2004-05",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2004-06",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2004-07",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2004-08",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2004-09",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2004-10",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2004-11",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2004-12",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2005-01",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2005-02",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2005-03",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2005-04",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2005-05",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2005-06",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2005-07",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2005-08",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2005-09",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2005-10",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2005-11",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "2005-12",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "2006-01",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2006-02",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "2006-03",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-04",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-05",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-06",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-07",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-08",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-09",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-10",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-11",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2006-12",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2007-01",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2007-02",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2007-03",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2007-04",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2007-05",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2007-06",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2007-07",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "2007-08",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2007-09",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2007-10",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "2007-11",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2007-12",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2008-01",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2008-02",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2008-03",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2008-04",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2008-05",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2008-06",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2008-07",
-                  "series": "Connecticut",
-                  "value": 5.7
-                },
-                {
-                  "date": "2008-08",
-                  "series": "Connecticut",
-                  "value": 5.8
-                },
-                {
-                  "date": "2008-09",
-                  "series": "Connecticut",
-                  "value": 6.0
-                },
-                {
-                  "date": "2008-10",
-                  "series": "Connecticut",
-                  "value": 6.2
-                },
-                {
-                  "date": "2008-11",
-                  "series": "Connecticut",
-                  "value": 6.5
-                },
-                {
-                  "date": "2008-12",
-                  "series": "Connecticut",
-                  "value": 6.8
-                },
-                {
-                  "date": "2009-01",
-                  "series": "Connecticut",
-                  "value": 7.1
-                },
-                {
-                  "date": "2009-02",
-                  "series": "Connecticut",
-                  "value": 7.4
-                },
-                {
-                  "date": "2009-03",
-                  "series": "Connecticut",
-                  "value": 7.7
-                },
-                {
-                  "date": "2009-04",
-                  "series": "Connecticut",
-                  "value": 7.9
-                },
-                {
-                  "date": "2009-05",
-                  "series": "Connecticut",
-                  "value": 8.1
-                },
-                {
-                  "date": "2009-06",
-                  "series": "Connecticut",
-                  "value": 8.2
-                },
-                {
-                  "date": "2009-07",
-                  "series": "Connecticut",
-                  "value": 8.4
-                },
-                {
-                  "date": "2009-08",
-                  "series": "Connecticut",
-                  "value": 8.5
-                },
-                {
-                  "date": "2009-09",
-                  "series": "Connecticut",
-                  "value": 8.7
-                },
-                {
-                  "date": "2009-10",
-                  "series": "Connecticut",
-                  "value": 8.9
-                },
-                {
-                  "date": "2009-11",
-                  "series": "Connecticut",
-                  "value": 9.0
-                },
-                {
-                  "date": "2009-12",
-                  "series": "Connecticut",
-                  "value": 9.2
-                },
-                {
-                  "date": "2010-01",
-                  "series": "Connecticut",
-                  "value": 9.4
-                },
-                {
-                  "date": "2010-02",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-03",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-04",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-05",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-06",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-07",
-                  "series": "Connecticut",
-                  "value": 9.4
-                },
-                {
-                  "date": "2010-08",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-09",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-10",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2010-11",
-                  "series": "Connecticut",
-                  "value": 9.6
-                },
-                {
-                  "date": "2010-12",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2011-01",
-                  "series": "Connecticut",
-                  "value": 9.5
-                },
-                {
-                  "date": "2011-02",
-                  "series": "Connecticut",
-                  "value": 9.4
-                },
-                {
-                  "date": "2011-03",
-                  "series": "Connecticut",
-                  "value": 9.3
-                },
-                {
-                  "date": "2011-04",
-                  "series": "Connecticut",
-                  "value": 9.2
-                },
-                {
-                  "date": "2011-05",
-                  "series": "Connecticut",
-                  "value": 9.2
-                },
-                {
-                  "date": "2011-06",
-                  "series": "Connecticut",
-                  "value": 9.1
-                },
-                {
-                  "date": "2011-07",
-                  "series": "Connecticut",
-                  "value": 9.0
-                },
-                {
-                  "date": "2011-08",
-                  "series": "Connecticut",
-                  "value": 8.9
-                },
-                {
-                  "date": "2011-09",
-                  "series": "Connecticut",
-                  "value": 8.8
-                },
-                {
-                  "date": "2011-10",
-                  "series": "Connecticut",
-                  "value": 8.7
-                },
-                {
-                  "date": "2011-11",
-                  "series": "Connecticut",
-                  "value": 8.6
-                },
-                {
-                  "date": "2011-12",
-                  "series": "Connecticut",
-                  "value": 8.4
-                },
-                {
-                  "date": "2012-01",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2012-02",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2012-03",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2012-04",
-                  "series": "Connecticut",
-                  "value": 8.4
-                },
-                {
-                  "date": "2012-05",
-                  "series": "Connecticut",
-                  "value": 8.4
-                },
-                {
-                  "date": "2012-06",
-                  "series": "Connecticut",
-                  "value": 8.5
-                },
-                {
-                  "date": "2012-07",
-                  "series": "Connecticut",
-                  "value": 8.5
-                },
-                {
-                  "date": "2012-08",
-                  "series": "Connecticut",
-                  "value": 8.5
-                },
-                {
-                  "date": "2012-09",
-                  "series": "Connecticut",
-                  "value": 8.4
-                },
-                {
-                  "date": "2012-10",
-                  "series": "Connecticut",
-                  "value": 8.4
-                },
-                {
-                  "date": "2012-11",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2012-12",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2013-01",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2013-02",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2013-03",
-                  "series": "Connecticut",
-                  "value": 8.2
-                },
-                {
-                  "date": "2013-04",
-                  "series": "Connecticut",
-                  "value": 8.2
-                },
-                {
-                  "date": "2013-05",
-                  "series": "Connecticut",
-                  "value": 8.1
-                },
-                {
-                  "date": "2013-06",
-                  "series": "Connecticut",
-                  "value": 8.1
-                },
-                {
-                  "date": "2013-07",
-                  "series": "Connecticut",
-                  "value": 8.0
-                },
-                {
-                  "date": "2013-08",
-                  "series": "Connecticut",
-                  "value": 7.9
-                },
-                {
-                  "date": "2013-09",
-                  "series": "Connecticut",
-                  "value": 7.8
-                },
-                {
-                  "date": "2013-10",
-                  "series": "Connecticut",
-                  "value": 7.6
-                },
-                {
-                  "date": "2013-11",
-                  "series": "Connecticut",
-                  "value": 7.5
-                },
-                {
-                  "date": "2013-12",
-                  "series": "Connecticut",
-                  "value": 7.4
-                },
-                {
-                  "date": "2014-01",
-                  "series": "Connecticut",
-                  "value": 7.2
-                },
-                {
-                  "date": "2014-02",
-                  "series": "Connecticut",
-                  "value": 7.1
-                },
-                {
-                  "date": "2014-03",
-                  "series": "Connecticut",
-                  "value": 6.9
-                },
-                {
-                  "date": "2014-04",
-                  "series": "Connecticut",
-                  "value": 6.8
-                },
-                {
-                  "date": "2014-05",
-                  "series": "Connecticut",
-                  "value": 6.7
-                },
-                {
-                  "date": "2014-06",
-                  "series": "Connecticut",
-                  "value": 6.6
-                },
-                {
-                  "date": "2014-07",
-                  "series": "Connecticut",
-                  "value": 6.6
-                },
-                {
-                  "date": "2014-08",
-                  "series": "Connecticut",
-                  "value": 6.5
-                },
-                {
-                  "date": "2014-09",
-                  "series": "Connecticut",
-                  "value": 6.4
-                },
-                {
-                  "date": "2014-10",
-                  "series": "Connecticut",
-                  "value": 6.3
-                },
-                {
-                  "date": "2014-11",
-                  "series": "Connecticut",
-                  "value": 6.2
-                },
-                {
-                  "date": "2014-12",
-                  "series": "Connecticut",
-                  "value": 6.1
-                },
-                {
-                  "date": "2015-01",
-                  "series": "Connecticut",
-                  "value": 6.0
-                },
-                {
-                  "date": "2015-02",
-                  "series": "Connecticut",
-                  "value": 5.9
-                },
-                {
-                  "date": "2015-03",
-                  "series": "Connecticut",
-                  "value": 5.8
-                },
-                {
-                  "date": "2015-04",
-                  "series": "Connecticut",
-                  "value": 5.7
-                },
-                {
-                  "date": "2015-05",
-                  "series": "Connecticut",
-                  "value": 5.7
-                },
-                {
-                  "date": "2015-06",
-                  "series": "Connecticut",
-                  "value": 5.6
-                },
-                {
-                  "date": "2015-07",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2015-08",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2015-09",
-                  "series": "Connecticut",
-                  "value": 5.5
-                },
-                {
-                  "date": "2015-10",
-                  "series": "Connecticut",
-                  "value": 5.4
-                },
-                {
-                  "date": "2015-11",
-                  "series": "Connecticut",
-                  "value": 5.4
-                },
-                {
-                  "date": "2015-12",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2016-01",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2016-02",
-                  "series": "Connecticut",
-                  "value": 5.2
-                },
-                {
-                  "date": "2016-03",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2016-04",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2016-05",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2016-06",
-                  "series": "Connecticut",
-                  "value": 4.9
-                },
-                {
-                  "date": "2016-07",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2016-08",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "2016-09",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "2016-10",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2016-11",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2016-12",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2017-01",
-                  "series": "Connecticut",
-                  "value": 4.6
-                },
-                {
-                  "date": "2017-02",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "2017-03",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "2017-04",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "2017-05",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2017-06",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2017-07",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2017-08",
-                  "series": "Connecticut",
-                  "value": 4.4
-                },
-                {
-                  "date": "2017-09",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2017-10",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2017-11",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2017-12",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2018-01",
-                  "series": "Connecticut",
-                  "value": 4.2
-                },
-                {
-                  "date": "2018-02",
-                  "series": "Connecticut",
-                  "value": 4.2
-                },
-                {
-                  "date": "2018-03",
-                  "series": "Connecticut",
-                  "value": 4.1
-                },
-                {
-                  "date": "2018-04",
-                  "series": "Connecticut",
-                  "value": 4.0
-                },
-                {
-                  "date": "2018-05",
-                  "series": "Connecticut",
-                  "value": 3.9
-                },
-                {
-                  "date": "2018-06",
-                  "series": "Connecticut",
-                  "value": 3.9
-                },
-                {
-                  "date": "2018-07",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2018-08",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2018-09",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2018-10",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2018-11",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2018-12",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2019-01",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2019-02",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "2019-03",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2019-04",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2019-05",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2019-06",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2019-07",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2019-08",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "2019-09",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "2019-10",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "2019-11",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2019-12",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2020-01",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2020-02",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2020-03",
-                  "series": "Connecticut",
-                  "value": 3.9
-                },
-                {
-                  "date": "2020-04",
-                  "series": "Connecticut",
-                  "value": 8.3
-                },
-                {
-                  "date": "2020-05",
-                  "series": "Connecticut",
-                  "value": 11.9
-                },
-                {
-                  "date": "2020-06",
-                  "series": "Connecticut",
-                  "value": 11.5
-                },
-                {
-                  "date": "2020-07",
-                  "series": "Connecticut",
-                  "value": 11.7
-                },
-                {
-                  "date": "2020-08",
-                  "series": "Connecticut",
-                  "value": 9.6
-                },
-                {
-                  "date": "2020-09",
-                  "series": "Connecticut",
-                  "value": 8.8
-                },
-                {
-                  "date": "2020-10",
-                  "series": "Connecticut",
-                  "value": 7.9
-                },
-                {
-                  "date": "2020-11",
-                  "series": "Connecticut",
-                  "value": 7.5
-                },
-                {
-                  "date": "2020-12",
-                  "series": "Connecticut",
-                  "value": 7.4
-                },
-                {
-                  "date": "2021-01",
-                  "series": "Connecticut",
-                  "value": 7.2
-                },
-                {
-                  "date": "2021-02",
-                  "series": "Connecticut",
-                  "value": 7.2
-                },
-                {
-                  "date": "2021-03",
-                  "series": "Connecticut",
-                  "value": 7.1
-                },
-                {
-                  "date": "2021-04",
-                  "series": "Connecticut",
-                  "value": 7.2
-                },
-                {
-                  "date": "2021-05",
-                  "series": "Connecticut",
-                  "value": 7.0
-                },
-                {
-                  "date": "2021-06",
-                  "series": "Connecticut",
-                  "value": 6.9
-                },
-                {
-                  "date": "2021-07",
-                  "series": "Connecticut",
-                  "value": 6.6
-                },
-                {
-                  "date": "2021-08",
-                  "series": "Connecticut",
-                  "value": 6.3
-                },
-                {
-                  "date": "2021-09",
-                  "series": "Connecticut",
-                  "value": 5.9
-                },
-                {
-                  "date": "2021-10",
-                  "series": "Connecticut",
-                  "value": 5.6
-                },
-                {
-                  "date": "2021-11",
-                  "series": "Connecticut",
-                  "value": 5.3
-                },
-                {
-                  "date": "2021-12",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2022-01",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2022-02",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "2022-03",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2022-04",
-                  "series": "Connecticut",
-                  "value": 4.2
-                },
-                {
-                  "date": "2022-05",
-                  "series": "Connecticut",
-                  "value": 4.1
-                },
-                {
-                  "date": "2022-06",
-                  "series": "Connecticut",
-                  "value": 4.0
-                },
-                {
-                  "date": "2022-07",
-                  "series": "Connecticut",
-                  "value": 3.9
-                },
-                {
-                  "date": "2022-08",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2022-09",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2022-10",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2022-11",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "2022-12",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2023-01",
-                  "series": "Connecticut",
-                  "value": 3.4
-                },
-                {
-                  "date": "2023-02",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "2023-03",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2023-04",
-                  "series": "Connecticut",
-                  "value": 3.1
-                },
-                {
-                  "date": "2023-05",
-                  "series": "Connecticut",
-                  "value": 3.1
-                },
-                {
-                  "date": "2023-06",
-                  "series": "Connecticut",
-                  "value": 3.1
-                },
-                {
-                  "date": "2023-07",
-                  "series": "Connecticut",
-                  "value": 3.1
-                },
-                {
-                  "date": "2023-08",
-                  "series": "Connecticut",
-                  "value": 3.1
-                },
-                {
-                  "date": "2023-09",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2023-10",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2023-11",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "2023-12",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "2024-01",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "2024-02",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2024-03",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2024-04",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2024-05",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2024-06",
-                  "series": "Connecticut",
-                  "value": 3.2
-                },
-                {
-                  "date": "2024-07",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "2024-08",
-                  "series": "Connecticut",
-                  "value": 3.3
-                },
-                {
-                  "date": "2024-09",
-                  "series": "Connecticut",
-                  "value": 3.4
-                },
-                {
-                  "date": "2024-10",
-                  "series": "Connecticut",
-                  "value": 3.4
-                },
-                {
-                  "date": "2024-11",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2024-12",
-                  "series": "Connecticut",
-                  "value": 3.5
-                },
-                {
-                  "date": "2025-01",
-                  "series": "Connecticut",
-                  "value": 3.6
-                },
-                {
-                  "date": "2025-02",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2025-03",
-                  "series": "Connecticut",
-                  "value": 3.7
-                },
-                {
-                  "date": "2025-04",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2025-05",
-                  "series": "Connecticut",
-                  "value": 3.8
-                },
-                {
-                  "date": "2025-06",
-                  "series": "Connecticut",
-                  "value": 3.9
-                },
-                {
-                  "date": "2025-07",
-                  "series": "Connecticut",
-                  "value": 3.9
-                },
-                {
-                  "date": "2025-08",
-                  "series": "Connecticut",
-                  "value": 4.1
-                },
-                {
-                  "date": "2025-09",
-                  "series": "Connecticut",
-                  "value": 4.2
-                },
-                {
-                  "date": "2025-11",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2025-12",
-                  "series": "Connecticut",
-                  "value": 4.3
-                },
-                {
-                  "date": "2026-01",
-                  "series": "Connecticut",
-                  "value": 4.5
-                },
-                {
-                  "date": "2026-02",
-                  "series": "Connecticut",
-                  "value": 4.7
-                },
-                {
-                  "date": "2026-03",
-                  "series": "Connecticut",
-                  "value": 4.8
-                },
-                {
-                  "date": "2026-04",
-                  "series": "Connecticut",
-                  "value": 5.0
-                },
-                {
-                  "date": "2026-05",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2026-06",
-                  "series": "Connecticut",
-                  "value": 5.2
-                },
-                {
-                  "date": "2026-07",
-                  "series": "Connecticut",
-                  "value": 5.2
-                },
-                {
-                  "date": "2026-08",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2026-09",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2026-10",
-                  "series": "Connecticut",
-                  "value": 5.1
-                },
-                {
-                  "date": "2026-11",
-                  "series": "Connecticut",
-                  "value": 5.1
-                }
-              ]
-            },
-            "encoding": {
-              "color": {
-                "field": "series",
-                "legend": null,
-                "scale": {
-                  "domain": [
-                    "Connecticut"
-                  ],
-                  "range": [
-                    "#d9772b"
-                  ]
-                },
-                "type": "nominal"
-              },
-              "tooltip": [
-                {
-                  "field": "series",
-                  "type": "nominal"
-                },
-                {
-                  "field": "date",
-                  "format": "%Y-%m",
-                  "title": "Month",
-                  "type": "temporal"
-                },
-                {
-                  "field": "value",
-                  "format": ".1f",
-                  "type": "quantitative"
-                }
-              ],
-              "x": {
-                "axis": {
-                  "domainColor": "#c9c3b6",
-                  "format": "%Y",
-                  "grid": false,
-                  "tickCount": 6
-                },
-                "field": "date",
-                "title": null,
-                "type": "temporal"
-              },
-              "y": {
-                "axis": {
-                  "format": ".1f"
-                },
-                "field": "value",
-                "title": null,
-                "type": "quantitative"
-              }
-            },
-            "mark": {
-              "point": true,
-              "type": "line"
-            }
-          },
-          {
-            "data": {
-              "values": [
-                {
-                  "date": "2026-11",
-                  "series": "Connecticut",
-                  "short": "CT",
-                  "value": 5.1
-                }
-              ]
-            },
-            "encoding": {
-              "color": {
-                "field": "series",
-                "legend": null,
-                "scale": {
-                  "domain": [
-                    "Connecticut"
-                  ],
-                  "range": [
-                    "#d9772b"
-                  ]
-                },
-                "type": "nominal"
-              },
-              "text": {
-                "field": "short",
-                "type": "nominal"
-              },
-              "x": {
-                "field": "date",
-                "type": "temporal"
-              },
-              "y": {
-                "field": "value",
-                "type": "quantitative"
-              }
-            },
-            "mark": {
-              "align": "left",
-              "dx": 8,
-              "dy": -8,
-              "fontSize": 12,
-              "fontWeight": 700,
-              "type": "text"
-            }
-          }
-        ],
-        "padding": {
-          "right": 64
-        },
-        "title": {
-          "text": "Connecticut unemployment rate (monthly) (percent)"
-        },
-        "width": "container"
-      },
-      "chart2": null,
-      "chart_kind": "trend",
-      "citations": [
-        "https://fred.stlouisfed.org/series/CTUR"
-      ],
-      "generated_at": "2026-12-22T16:12:48+00:00",
-      "headline": {
-        "id": "79950499b192",
-        "published": "Tue, 22 Dec 2026 14:28:44 GMT",
-        "published_sort": 1797949724,
-        "source": "Google News (CT)",
-        "stream": "ct",
-        "title": "Connecticut unemployment system still down after Tuesday reopening target - CT Insider",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMy1QQllXX3BLYmw3R0xuX1lWZkZGdlA0MDdyRXdXTDUyaHY0OTZaOXpnMWo1cThaUWJzQ19Lb3pZSmRTMl9mUVdDYW5nd2IxSHZCUDVZVGhsX1Q0bTNIbkh0WnBKdHU3Qk1lRGZFQUJ6bU4weVN0SFJXaXF3RzJhU2l1dEtLbExRSGtReVI2MlF4eEQ3cXZXSUJR?oc=5"
-      },
-      "id": "498e46c75cd7",
-      "indicator": "ct_unemployment",
-      "query": "FRED fredgraph.csv id=CTUR; agency of record: US Bureau of Labor Statistics, Local Area Unemployment Statistics",
-      "question": "Is Connecticut's job market loosening?",
       "series_freq": "monthly",
       "stream": "national",
       "topic": "economy"
@@ -25647,1171 +26826,6 @@
       ]
     },
     {
-      "answer_text": "Single-family homes in Greenwich sold for a median of $2,850,000 in 2024, the highest of 150 towns with 10 or more sales (statewide median: $426,000).",
-      "answer_values": {
-        "date": "2024",
-        "n": 150,
-        "state": 426000,
-        "top": {
-          "sales": 607,
-          "town": "Greenwich",
-          "value": 2850000
-        },
-        "total_sales": 29507
-      },
-      "cache": false,
-      "chart": {
-        "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-        "autosize": {
-          "contains": "padding"
-        },
-        "background": "transparent",
-        "config": {
-          "axis": {
-            "domainColor": "#b8b2a6",
-            "gridColor": "#e4dfd3",
-            "labelColor": "#4c5a68",
-            "labelFontSize": 12,
-            "tickColor": "#b8b2a6",
-            "titleColor": "#4c5a68",
-            "titleFontSize": 12
-          },
-          "legend": {
-            "labelColor": "#4c5a68",
-            "labelFontSize": 12,
-            "symbolStrokeWidth": 0,
-            "titleColor": "#4c5a68",
-            "titleFontSize": 12
-          },
-          "title": {
-            "color": "#1c2733",
-            "fontSize": 14,
-            "subtitleColor": "#66717e",
-            "subtitleFontSize": 12
-          },
-          "view": {
-            "continuousHeight": 300,
-            "continuousWidth": 300,
-            "strokeWidth": 0
-          }
-        },
-        "data": {
-          "values": [
-            {
-              "highlight": true,
-              "rank": 1,
-              "state": "Greenwich",
-              "value": 2850000
-            },
-            {
-              "highlight": false,
-              "rank": 2,
-              "state": "New Canaan",
-              "value": 2400000
-            },
-            {
-              "highlight": false,
-              "rank": 3,
-              "state": "Darien",
-              "value": 2383455
-            },
-            {
-              "highlight": false,
-              "rank": 4,
-              "state": "Westport",
-              "value": 2000000
-            },
-            {
-              "highlight": false,
-              "rank": 5,
-              "state": "Roxbury",
-              "value": 1312500
-            },
-            {
-              "highlight": false,
-              "rank": 6,
-              "state": "Weston",
-              "value": 1299500
-            },
-            {
-              "highlight": false,
-              "rank": 7,
-              "state": "Wilton",
-              "value": 1274000
-            },
-            {
-              "highlight": false,
-              "rank": 8,
-              "state": "Ridgefield",
-              "value": 1025000
-            },
-            {
-              "highlight": false,
-              "rank": 9,
-              "state": "Fairfield",
-              "value": 940000
-            },
-            {
-              "highlight": false,
-              "rank": 10,
-              "state": "Redding",
-              "value": 915000
-            }
-          ]
-        },
-        "height": 250,
-        "layer": [
-          {
-            "encoding": {
-              "color": {
-                "field": "highlight",
-                "legend": null,
-                "scale": {
-                  "domain": [
-                    true,
-                    false
-                  ],
-                  "range": [
-                    "#d9772b",
-                    "#b9b3a6"
-                  ]
-                },
-                "type": "nominal"
-              },
-              "tooltip": [
-                {
-                  "field": "state",
-                  "title": "Town",
-                  "type": "nominal"
-                },
-                {
-                  "field": "value",
-                  "title": "Median single-family sale price, 2024 (top 10 towns)",
-                  "type": "quantitative"
-                },
-                {
-                  "field": "rank",
-                  "title": "Rank",
-                  "type": "quantitative"
-                }
-              ],
-              "x": {
-                "axis": {
-                  "format": "$,.0f",
-                  "grid": false
-                },
-                "field": "value",
-                "scale": {
-                  "domain": [
-                    0,
-                    3363000.0
-                  ],
-                  "nice": true
-                },
-                "title": "USD",
-                "type": "quantitative"
-              },
-              "y": {
-                "field": "state",
-                "sort": [
-                  "Greenwich",
-                  "New Canaan",
-                  "Darien",
-                  "Westport",
-                  "Roxbury",
-                  "Weston",
-                  "Wilton",
-                  "Ridgefield",
-                  "Fairfield",
-                  "Redding"
-                ],
-                "title": null,
-                "type": "nominal"
-              }
-            },
-            "mark": {
-              "cornerRadiusEnd": 2,
-              "tooltip": false,
-              "type": "bar"
-            }
-          },
-          {
-            "encoding": {
-              "color": {
-                "field": "highlight",
-                "legend": null,
-                "scale": {
-                  "domain": [
-                    true,
-                    false
-                  ],
-                  "range": [
-                    "#1c2733",
-                    "#4c5a68"
-                  ]
-                },
-                "type": "nominal"
-              },
-              "text": {
-                "field": "value",
-                "format": "$,.0f",
-                "type": "quantitative"
-              },
-              "x": {
-                "field": "value",
-                "type": "quantitative"
-              },
-              "y": {
-                "field": "state",
-                "sort": [
-                  "Greenwich",
-                  "New Canaan",
-                  "Darien",
-                  "Westport",
-                  "Roxbury",
-                  "Weston",
-                  "Wilton",
-                  "Ridgefield",
-                  "Fairfield",
-                  "Redding"
-                ],
-                "title": null,
-                "type": "nominal"
-              }
-            },
-            "mark": {
-              "align": "left",
-              "baseline": "middle",
-              "dx": 5,
-              "fontSize": 11,
-              "fontWeight": 600,
-              "type": "text"
-            }
-          }
-        ],
-        "title": {
-          "subtitle": "Greenwich highlighted",
-          "text": "Median single-family sale price, 2024 (top 10 towns)"
-        },
-        "width": "container"
-      },
-      "chart_kind": "rank_strip",
-      "citations": [
-        "https://data.ct.gov/d/5mzw-sjtu"
-      ],
-      "generated_at": "2026-11-27T19:33:53+00:00",
-      "headline": null,
-      "id": "ea89b34f9217",
-      "indicator": "home_sales_price",
-      "origin": "data desk",
-      "query": "GET /resource/5mzw-sjtu.json $where=listyear='2024' AND residentialtype='Single Family' AND saleamount>=50000 (29,507 sales; 150 towns with >=10 sales)",
-      "question": "Where do Connecticut single-family homes sell for the most?",
-      "stream": "local",
-      "topic": "housing",
-      "towns": [
-        {
-          "rank": 1,
-          "sales": 607,
-          "town": "Greenwich",
-          "value": 2850000
-        },
-        {
-          "rank": 2,
-          "sales": 231,
-          "town": "New Canaan",
-          "value": 2400000
-        },
-        {
-          "rank": 3,
-          "sales": 271,
-          "town": "Darien",
-          "value": 2383455
-        },
-        {
-          "rank": 4,
-          "sales": 391,
-          "town": "Westport",
-          "value": 2000000
-        },
-        {
-          "rank": 5,
-          "sales": 54,
-          "town": "Roxbury",
-          "value": 1312500
-        },
-        {
-          "rank": 6,
-          "sales": 148,
-          "town": "Weston",
-          "value": 1299500
-        },
-        {
-          "rank": 7,
-          "sales": 242,
-          "town": "Wilton",
-          "value": 1274000
-        },
-        {
-          "rank": 8,
-          "sales": 277,
-          "town": "Ridgefield",
-          "value": 1025000
-        },
-        {
-          "rank": 9,
-          "sales": 669,
-          "town": "Fairfield",
-          "value": 940000
-        },
-        {
-          "rank": 10,
-          "sales": 133,
-          "town": "Redding",
-          "value": 915000
-        },
-        {
-          "rank": 11,
-          "sales": 105,
-          "town": "Easton",
-          "value": 900000
-        },
-        {
-          "rank": 12,
-          "sales": 774,
-          "town": "Stamford",
-          "value": 899000
-        },
-        {
-          "rank": 13,
-          "sales": 24,
-          "town": "Cornwall",
-          "value": 788500
-        },
-        {
-          "rank": 14,
-          "sales": 69,
-          "town": "Washington",
-          "value": 770000
-        },
-        {
-          "rank": 15,
-          "sales": 568,
-          "town": "Norwalk",
-          "value": 750000
-        },
-        {
-          "rank": 16,
-          "sales": 62,
-          "town": "Salisbury",
-          "value": 722500
-        },
-        {
-          "rank": 17,
-          "sales": 234,
-          "town": "Madison",
-          "value": 713750
-        },
-        {
-          "rank": 18,
-          "sales": 157,
-          "town": "Old Saybrook",
-          "value": 699000
-        },
-        {
-          "rank": 19,
-          "sales": 37,
-          "town": "Lyme",
-          "value": 690000
-        },
-        {
-          "rank": 20,
-          "sales": 101,
-          "town": "Essex",
-          "value": 671000
-        },
-        {
-          "rank": 21,
-          "sales": 112,
-          "town": "Woodbridge",
-          "value": 665000
-        },
-        {
-          "rank": 22,
-          "sales": 56,
-          "town": "Sherman",
-          "value": 652500
-        },
-        {
-          "rank": 23,
-          "sales": 201,
-          "town": "Brookfield",
-          "value": 650000
-        },
-        {
-          "rank": 24,
-          "sales": 372,
-          "town": "Trumbull",
-          "value": 635000
-        },
-        {
-          "rank": 25,
-          "sales": 14,
-          "town": "Canaan",
-          "value": 627500
-        },
-        {
-          "rank": 26,
-          "sales": 346,
-          "town": "Newtown",
-          "value": 627000
-        },
-        {
-          "rank": 27,
-          "sales": 37,
-          "town": "Morris",
-          "value": 625000
-        },
-        {
-          "rank": 28,
-          "sales": 201,
-          "town": "Avon",
-          "value": 620000
-        },
-        {
-          "rank": 29,
-          "sales": 38,
-          "town": "Bridgewater",
-          "value": 616700
-        },
-        {
-          "rank": 30,
-          "sales": 356,
-          "town": "Glastonbury",
-          "value": 615000
-        },
-        {
-          "rank": 31,
-          "sales": 91,
-          "town": "Woodbury",
-          "value": 610000
-        },
-        {
-          "rank": 32,
-          "sales": 318,
-          "town": "Guilford",
-          "value": 608500
-        },
-        {
-          "rank": 33,
-          "sales": 49,
-          "town": "Goshen",
-          "value": 605000
-        },
-        {
-          "rank": 34,
-          "sales": 26,
-          "town": "Warren",
-          "value": 593950
-        },
-        {
-          "rank": 35,
-          "sales": 183,
-          "town": "Southbury",
-          "value": 590000
-        },
-        {
-          "rank": 36,
-          "sales": 80,
-          "town": "Westbrook",
-          "value": 585000
-        },
-        {
-          "rank": 37,
-          "sales": 134,
-          "town": "Orange",
-          "value": 574950
-        },
-        {
-          "rank": 38,
-          "sales": 110,
-          "town": "Burlington",
-          "value": 557500
-        },
-        {
-          "rank": 39,
-          "sales": 344,
-          "town": "Shelton",
-          "value": 546500
-        },
-        {
-          "rank": 40,
-          "sales": 264,
-          "town": "Cheshire",
-          "value": 543000
-        },
-        {
-          "rank": 41,
-          "sales": 180,
-          "town": "Bethel",
-          "value": 532500
-        },
-        {
-          "rank": 42,
-          "sales": 49,
-          "town": "Sharon",
-          "value": 530000
-        },
-        {
-          "rank": 43,
-          "sales": 49,
-          "town": "Chester",
-          "value": 525000
-        },
-        {
-          "rank": 44,
-          "sales": 249,
-          "town": "Farmington",
-          "value": 520000
-        },
-        {
-          "rank": 45,
-          "sales": 626,
-          "town": "West Hartford",
-          "value": 520000
-        },
-        {
-          "rank": 46,
-          "sales": 96,
-          "town": "Middlebury",
-          "value": 515000
-        },
-        {
-          "rank": 47,
-          "sales": 556,
-          "town": "Milford",
-          "value": 515000
-        },
-        {
-          "rank": 48,
-          "sales": 267,
-          "town": "Simsbury",
-          "value": 510000
-        },
-        {
-          "rank": 49,
-          "sales": 244,
-          "town": "Stonington",
-          "value": 500000
-        },
-        {
-          "rank": 50,
-          "sales": 231,
-          "town": "East Lyme",
-          "value": 487000
-        },
-        {
-          "rank": 51,
-          "sales": 70,
-          "town": "Killingworth",
-          "value": 486000
-        },
-        {
-          "rank": 52,
-          "sales": 66,
-          "town": "Bethany",
-          "value": 481450
-        },
-        {
-          "rank": 53,
-          "sales": 309,
-          "town": "New Milford",
-          "value": 480000
-        },
-        {
-          "rank": 54,
-          "sales": 99,
-          "town": "Canton",
-          "value": 475000
-        },
-        {
-          "rank": 55,
-          "sales": 483,
-          "town": "Danbury",
-          "value": 475000
-        },
-        {
-          "rank": 56,
-          "sales": 135,
-          "town": "Granby",
-          "value": 475000
-        },
-        {
-          "rank": 57,
-          "sales": 107,
-          "town": "Woodstock",
-          "value": 475000
-        },
-        {
-          "rank": 58,
-          "sales": 62,
-          "town": "Durham",
-          "value": 473500
-        },
-        {
-          "rank": 59,
-          "sales": 36,
-          "town": "Kent",
-          "value": 467500
-        },
-        {
-          "rank": 60,
-          "sales": 236,
-          "town": "South Windsor",
-          "value": 460000
-        },
-        {
-          "rank": 61,
-          "sales": 141,
-          "town": "Cromwell",
-          "value": 455000
-        },
-        {
-          "rank": 62,
-          "sales": 109,
-          "town": "Litchfield",
-          "value": 453000
-        },
-        {
-          "rank": 63,
-          "sales": 68,
-          "town": "Marlborough",
-          "value": 450500
-        },
-        {
-          "rank": 64,
-          "sales": 184,
-          "town": "Suffield",
-          "value": 450500
-        },
-        {
-          "rank": 65,
-          "sales": 492,
-          "town": "Stratford",
-          "value": 449000
-        },
-        {
-          "rank": 66,
-          "sales": 52,
-          "town": "Salem",
-          "value": 446650
-        },
-        {
-          "rank": 67,
-          "sales": 55,
-          "town": "Harwinton",
-          "value": 445000
-        },
-        {
-          "rank": 68,
-          "sales": 211,
-          "town": "North Haven",
-          "value": 445000
-        },
-        {
-          "rank": 69,
-          "sales": 77,
-          "town": "North Stonington",
-          "value": 442900
-        },
-        {
-          "rank": 70,
-          "sales": 106,
-          "town": "Haddam",
-          "value": 441500
-        },
-        {
-          "rank": 71,
-          "sales": 52,
-          "town": "Deep River",
-          "value": 437000
-        },
-        {
-          "rank": 72,
-          "sales": 51,
-          "town": "Bethlehem",
-          "value": 435000
-        },
-        {
-          "rank": 73,
-          "sales": 113,
-          "town": "Hebron",
-          "value": 435000
-        },
-        {
-          "rank": 74,
-          "sales": 104,
-          "town": "Somers",
-          "value": 434000
-        },
-        {
-          "rank": 75,
-          "sales": 173,
-          "town": "Clinton",
-          "value": 430000
-        },
-        {
-          "rank": 76,
-          "sales": 106,
-          "town": "Rocky Hill",
-          "value": 425000
-        },
-        {
-          "rank": 77,
-          "sales": 53,
-          "town": "Barkhamsted",
-          "value": 420000
-        },
-        {
-          "rank": 78,
-          "sales": 71,
-          "town": "Columbia",
-          "value": 420000
-        },
-        {
-          "rank": 79,
-          "sales": 51,
-          "town": "East Granby",
-          "value": 420000
-        },
-        {
-          "rank": 80,
-          "sales": 173,
-          "town": "East Hampton",
-          "value": 420000
-        },
-        {
-          "rank": 81,
-          "sales": 169,
-          "town": "Ellington",
-          "value": 420000
-        },
-        {
-          "rank": 82,
-          "sales": 91,
-          "town": "New Hartford",
-          "value": 420000
-        },
-        {
-          "rank": 83,
-          "sales": 86,
-          "town": "Portland",
-          "value": 417500
-        },
-        {
-          "rank": 84,
-          "sales": 204,
-          "town": "Berlin",
-          "value": 415000
-        },
-        {
-          "rank": 85,
-          "sales": 275,
-          "town": "Wethersfield",
-          "value": 415000
-        },
-        {
-          "rank": 86,
-          "sales": 203,
-          "town": "Colchester",
-          "value": 405000
-        },
-        {
-          "rank": 87,
-          "sales": 34,
-          "town": "Andover",
-          "value": 402500
-        },
-        {
-          "rank": 88,
-          "sales": 478,
-          "town": "Southington",
-          "value": 401750
-        },
-        {
-          "rank": 89,
-          "sales": 17,
-          "town": "Eastford",
-          "value": 400000
-        },
-        {
-          "rank": 90,
-          "sales": 10,
-          "town": "Thompson",
-          "value": 397500
-        },
-        {
-          "rank": 91,
-          "sales": 239,
-          "town": "Waterford",
-          "value": 395000
-        },
-        {
-          "rank": 92,
-          "sales": 152,
-          "town": "East Haddam",
-          "value": 394812
-        },
-        {
-          "rank": 93,
-          "sales": 239,
-          "town": "Ledyard",
-          "value": 390000
-        },
-        {
-          "rank": 94,
-          "sales": 48,
-          "town": "Middlefield",
-          "value": 385000
-        },
-        {
-          "rank": 95,
-          "sales": 64,
-          "town": "Preston",
-          "value": 385000
-        },
-        {
-          "rank": 96,
-          "sales": 534,
-          "town": "Bridgeport",
-          "value": 383750
-        },
-        {
-          "rank": 97,
-          "sales": 113,
-          "town": "Ansonia",
-          "value": 380000
-        },
-        {
-          "rank": 98,
-          "sales": 348,
-          "town": "Groton",
-          "value": 375938
-        },
-        {
-          "rank": 99,
-          "sales": 66,
-          "town": "Canterbury",
-          "value": 374000
-        },
-        {
-          "rank": 100,
-          "sales": 21,
-          "town": "Hartland",
-          "value": 371000
-        },
-        {
-          "rank": 101,
-          "sales": 64,
-          "town": "Bolton",
-          "value": 370000
-        },
-        {
-          "rank": 102,
-          "sales": 24,
-          "town": "Bozrah",
-          "value": 370000
-        },
-        {
-          "rank": 103,
-          "sales": 278,
-          "town": "Newington",
-          "value": 360000
-        },
-        {
-          "rank": 104,
-          "sales": 234,
-          "town": "Watertown",
-          "value": 360000
-        },
-        {
-          "rank": 105,
-          "sales": 204,
-          "town": "Wolcott",
-          "value": 360000
-        },
-        {
-          "rank": 106,
-          "sales": 72,
-          "town": "Derby",
-          "value": 357500
-        },
-        {
-          "rank": 107,
-          "sales": 222,
-          "town": "Killingly",
-          "value": 357500
-        },
-        {
-          "rank": 108,
-          "sales": 556,
-          "town": "Hamden",
-          "value": 355000
-        },
-        {
-          "rank": 109,
-          "sales": 356,
-          "town": "Middletown",
-          "value": 353500
-        },
-        {
-          "rank": 110,
-          "sales": 57,
-          "town": "Ashford",
-          "value": 350000
-        },
-        {
-          "rank": 111,
-          "sales": 56,
-          "town": "Beacon Falls",
-          "value": 350000
-        },
-        {
-          "rank": 112,
-          "sales": 31,
-          "town": "Colebrook",
-          "value": 350000
-        },
-        {
-          "rank": 113,
-          "sales": 287,
-          "town": "Windsor",
-          "value": 350000
-        },
-        {
-          "rank": 114,
-          "sales": 32,
-          "town": "Hampton",
-          "value": 345000
-        },
-        {
-          "rank": 115,
-          "sales": 309,
-          "town": "Naugatuck",
-          "value": 345000
-        },
-        {
-          "rank": 116,
-          "sales": 285,
-          "town": "East Haven",
-          "value": 341000
-        },
-        {
-          "rank": 117,
-          "sales": 97,
-          "town": "Lebanon",
-          "value": 341000
-        },
-        {
-          "rank": 118,
-          "sales": 136,
-          "town": "Griswold",
-          "value": 340000
-        },
-        {
-          "rank": 119,
-          "sales": 192,
-          "town": "Bloomfield",
-          "value": 336000
-        },
-        {
-          "rank": 120,
-          "sales": 196,
-          "town": "Plainfield",
-          "value": 333500
-        },
-        {
-          "rank": 121,
-          "sales": 68,
-          "town": "Thomaston",
-          "value": 331000
-        },
-        {
-          "rank": 122,
-          "sales": 609,
-          "town": "Bristol",
-          "value": 330000
-        },
-        {
-          "rank": 123,
-          "sales": 109,
-          "town": "East Windsor",
-          "value": 330000
-        },
-        {
-          "rank": 124,
-          "sales": 178,
-          "town": "Plainville",
-          "value": 330000
-        },
-        {
-          "rank": 125,
-          "sales": 280,
-          "town": "Montville",
-          "value": 329500
-        },
-        {
-          "rank": 126,
-          "sales": 384,
-          "town": "New Haven",
-          "value": 329450
-        },
-        {
-          "rank": 127,
-          "sales": 21,
-          "town": "Scotland",
-          "value": 325000
-        },
-        {
-          "rank": 128,
-          "sales": 246,
-          "town": "Vernon",
-          "value": 325000
-        },
-        {
-          "rank": 129,
-          "sales": 68,
-          "town": "Lisbon",
-          "value": 323750
-        },
-        {
-          "rank": 130,
-          "sales": 26,
-          "town": "Franklin",
-          "value": 321750
-        },
-        {
-          "rank": 131,
-          "sales": 507,
-          "town": "Manchester",
-          "value": 321000
-        },
-        {
-          "rank": 132,
-          "sales": 29,
-          "town": "Chaplin",
-          "value": 317500
-        },
-        {
-          "rank": 133,
-          "sales": 533,
-          "town": "Meriden",
-          "value": 317000
-        },
-        {
-          "rank": 134,
-          "sales": 507,
-          "town": "Enfield",
-          "value": 312500
-        },
-        {
-          "rank": 135,
-          "sales": 144,
-          "town": "New London",
-          "value": 310100
-        },
-        {
-          "rank": 136,
-          "sales": 127,
-          "town": "Stafford",
-          "value": 310000
-        },
-        {
-          "rank": 137,
-          "sales": 29,
-          "town": "Sprague",
-          "value": 307000
-        },
-        {
-          "rank": 138,
-          "sales": 151,
-          "town": "Plymouth",
-          "value": 301500
-        },
-        {
-          "rank": 139,
-          "sales": 39,
-          "town": "Sterling",
-          "value": 300000
-        },
-        {
-          "rank": 140,
-          "sales": 160,
-          "town": "Windsor Locks",
-          "value": 300000
-        },
-        {
-          "rank": 141,
-          "sales": 12,
-          "town": "Union",
-          "value": 291250
-        },
-        {
-          "rank": 142,
-          "sales": 392,
-          "town": "Torrington",
-          "value": 290000
-        },
-        {
-          "rank": 143,
-          "sales": 133,
-          "town": "Winchester",
-          "value": 290000
-        },
-        {
-          "rank": 144,
-          "sales": 477,
-          "town": "East Hartford",
-          "value": 285000
-        },
-        {
-          "rank": 145,
-          "sales": 416,
-          "town": "New Britain",
-          "value": 285000
-        },
-        {
-          "rank": 146,
-          "sales": 38,
-          "town": "North Canaan",
-          "value": 283750
-        },
-        {
-          "rank": 147,
-          "sales": 747,
-          "town": "Waterbury",
-          "value": 280000
-        },
-        {
-          "rank": 148,
-          "sales": 459,
-          "town": "Norwich",
-          "value": 275000
-        },
-        {
-          "rank": 149,
-          "sales": 180,
-          "town": "Windham",
-          "value": 262500
-        },
-        {
-          "rank": 150,
-          "sales": 277,
-          "town": "Hartford",
-          "value": 260000
-        }
-      ]
-    },
-    {
       "answer_text": "Connecticut reports 147 violent crimes per 100k people (2023), the 3rd-lowest reported of 52 peers. Reported rates compare reporting, not safety.",
       "answer_values": {
         "date": "2023",
@@ -34738,5 +34752,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-26T04:17:10+00:00"
+  "generated_at": "2026-12-26T11:28:40+00:00"
 }
