@@ -13,8 +13,9 @@ stackup:
 
     census1yr:
       vintages: [2025, 2024]
-      value: B25113_001E
-      table: B25113
+      value: B25064_001E
+      margin: B25064_001M
+      table: B25064
   - id: unemployment
     topic: economy
     title: Unemployment rate, Connecticut vs. U.S.
@@ -47,6 +48,7 @@ stackup:
     census1yr:
       vintages: [2025, 2024]
       value: B25077_001E
+      margin: B25077_001M
       table: B25077
   - id: household_income
     topic: economy
@@ -63,6 +65,7 @@ stackup:
     census1yr:
       vintages: [2025, 2024]
       value: B19013_001E
+      margin: B19013_001M
       table: B19013
   - id: poverty
     topic: equity
@@ -82,6 +85,8 @@ stackup:
       vintages: [2025, 2024]
       num: B17020_002E
       den: B17020_001E
+      num_margin: B17020_002M
+      den_margin: B17020_001M
       per: 100
       table: B17020
   - id: violent_crime
@@ -327,7 +332,7 @@ national:
 
   - id: northeast_electricity
     topic: economy
-    title: Northeast urban electricity price (per kWh)
+    title: Northeast urban electricity price
     agency: "US Bureau of Labor Statistics, Average Price Data"
     geo: Northeast Urban
     fred: {series: APU010072610}

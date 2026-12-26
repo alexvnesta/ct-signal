@@ -112,11 +112,12 @@ def observations(item: dict,
         return None
     latest = rows[-1]
     agency = item.get("agency", "US Bureau of Labor Statistics")
+    precision = int(item.get("precision") or 2)
     return {
-        "value": round(latest["value"], 3),
+        "value": round(latest["value"], precision),
         "date": latest["date"],
         "rows": [{"date": r["date"], "series": item.get("geo", "United States"),
-                  "value": round(r["value"], 2)} for r in rows[-keep:]],
+                  "value": round(r["value"], precision)} for r in rows[-keep:]],
         "extreme": extreme_phrase(rows, item.get("extreme", "min"),
                                 weekly=weekly),
         "citation": f"https://fred.stlouisfed.org/series/{sid}",

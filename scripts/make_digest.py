@@ -46,8 +46,10 @@ def main() -> None:
     # actually changed. The previous issue's meta records its lead; exclude
     # the current issue so re-running this week does not alternate leads.
     prev_lead = None
-    digest_dir = ROOT / "output" / "digest"
-    if digest_dir.exists():
+    for digest_dir in (ROOT / "data" / "digests",
+                       ROOT / "output" / "digest"):
+        if not digest_dir.exists():
+            continue
         prev_issues = sorted(p for p in digest_dir.glob("*.json")
                              if p.stem != issue)
         if prev_issues:
@@ -56,6 +58,7 @@ def main() -> None:
                 prev_lead = (prev_meta.get("stories") or [{}])[0].get("id")
             except (OSError, ValueError):
                 prev_lead = None
+            break
     candidates = [c for c in cards if c["id"] != prev_lead] or cards
 
     def _fresh(c):
@@ -170,6 +173,12 @@ You get this because you subscribed to the board digest — no trackers in this 
         ],
     }
     (out_dir / f"{issue}.json").write_text(json.dumps(meta, indent=2))
+    # Durable copy: output/digest is gitignored, so the weekly archive and
+    # the Monday send need a tracked sidecar that survives a fresh runner.
+    digests_dir = ROOT / "data" / "digests"
+    digests_dir.mkdir(parents=True, exist_ok=True)
+    (digests_dir / f"{issue}.json").write_text(json.dumps(meta, indent=2))
+    (digests_dir / f"{issue}.html").write_text(doc)
     # sidecars the send workflow reads: subject line and the newest-issue pointer
     (out_dir / "subject.txt").write_text(subject)
     (out_dir / "latest.txt").write_text(f"{issue}.html")

@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from ctsignal import cards, config, publish, questions, theme  # noqa: E402
+from ctsignal import cards, config, publish, questions, releases, theme  # noqa: E402
 from ctsignal.sources import socrata  # noqa: E402
 import make_story_covers  # noqa: E402
 import select_bsky_posts  # noqa: E402
@@ -282,6 +282,25 @@ class TestEditorialCleanups(unittest.TestCase):
             "stream": "national",
             "title": "U.S. inflation report highlights strain of rising food, energy and housing costs",
         }))
+
+    def test_release_calendar_is_sourced_and_not_stale(self):
+        today = dt.date.today()
+        for indicator, entry in releases.all_releases().items():
+            self.assertTrue(entry.get("source"),
+                            f"{indicator} has no release source")
+            raw = str(entry.get("next") or "")
+            if not raw:
+                continue
+            if len(raw) == 10:
+                when = dt.date.fromisoformat(raw)
+            elif len(raw) == 7:
+                when = dt.date.fromisoformat(raw + "-01")
+            else:
+                when = dt.date(int(raw), 12, 31)
+            self.assertGreaterEqual(
+                when, today,
+                f"{indicator} release date {raw} is in the past; update "
+                "data/release_calendar.yaml")
 
     def test_unemployment_lead_is_computed_from_rows(self):
         data = json.loads((ROOT / "output" / "cards.json").read_text())["cards"]

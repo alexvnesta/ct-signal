@@ -6,7 +6,7 @@ import json
 import re
 import time
 
-from . import cards, charts, config, feeds, questions, util
+from . import anomaly, cadence, cards, charts, config, feeds, questions, util
 from .sources import acis, census1yr, datacommons, fred, socrata
 
 
@@ -161,8 +161,11 @@ def _answer_local(proposal: dict, item: dict | None, demo: bool) -> dict | None:
     answerer = item.get("answerer", "town_metric_growth")
     if answerer == "mill_rates":
         # Fiscal years advance every July; a hardcoded year would quietly
-        # freeze the card on last year's tax rate.
-        cfg = {**cfg, "fiscal_year": max(dt.date.today().year, cfg["fiscal_year"])}
+        # freeze the card on last year's tax rate. In July 2027 the current
+        # fiscal year is FY2028, not 2027.
+        today = dt.date.today()
+        fiscal_year = today.year + 1 if today.month >= 7 else today.year
+        cfg = {**cfg, "fiscal_year": max(fiscal_year, cfg["fiscal_year"])}
         result = socrata.mill_rates(cfg)
         build = cards.from_mill_rates
     elif answerer == "housing_permits":
@@ -261,38 +264,9 @@ def balance_by_topic(new_cards: list[dict]) -> list[dict]:
 
 
 def _trend() -> list[dict]:
-    """Attention with a week-long memory: per day, votes count twice the
-    weight of views, downvotes subtract; a week of age halves the influence.
-    Deterministic from a committed file — the trend table ships as an
-    artifact like everything else here."""
-    import json as _json
-    import math
-    import datetime as _dtd
-    try:
-        data = _json.loads((config.ROOT / "data" / "interactions.json")
-                           .read_text())
-    except (OSError, ValueError):
-        return []
-    today = _dtd.date.today()
-    out = []
-    for cid, days in (data or {}).items():
-        if not isinstance(days, dict):
-            continue
-        score = votes = sees = 0
-        for dk, e in days.items():
-            try:
-                age = (today - _dtd.date.fromisoformat(dk)).days
-            except ValueError:
-                continue
-            u, dn, s = e.get("u", 0), e.get("d", 0), e.get("s", 0)
-            votes += u + dn
-            sees += s
-            score += (u * 2 - dn * 1.5 + min(s, 50) * 0.1) * math.exp(-age / 7)
-        if votes or sees:
-            out.append({"id": cid, "score": round(score, 2),
-                        "votes": votes, "sees": sees})
-    out.sort(key=lambda t: -t["score"])
-    return out
+    """Reader attention with a week-long memory, delegated to questions so
+    the desk's question ranking and the board's trend table agree."""
+    return questions.reader_attention()
 
 
 def _migrate_fixtures(cards_by_id: dict, by_id: dict,
@@ -378,43 +352,114 @@ def _value_changed(card: dict, new: dict) -> bool:
     old = card.get("answer_values") or {}
     cur = new.get("answer_values") or {}
     return (str(old.get("date") or "") != str(cur.get("date") or "")
-            or old.get("value") != cur.get("value"))
+            or old.get("value") != cur.get("value")
+            or old.get("moe") != cur.get("moe"))
 
 
-def _revalidate(cards_by_id: dict, by_id: dict) -> int:
-    """Re-fetch every live stackup card; replace it when upstream printed a
-    newer data date. Without this pass a fresh vintage only lands when a
-    matching headline happens to trigger the same indicator — quiet news days
-    would keep published numbers stale. Gated to one full pass every few
-    hours to stay polite to the upstream rate limits (96 cycles/day must not
-    mean 96 census probes). Local-stream cards (grand list rolls) are annual
-    and skipped; their answers name the roll year in the text itself.
+def _revision_kind(old: dict, new: dict) -> str | None:
+    """What changed: the estimate itself, or only a newly attached margin."""
+    o = old.get("answer_values") or {}
+    n = new.get("answer_values") or {}
+    if (str(o.get("date") or "") != str(n.get("date") or "")
+            or o.get("value") != n.get("value")):
+        return "value"
+    if o.get("moe") != n.get("moe"):
+        return "margin"
+    return None
 
-    Cards that readers are actually reading get probed first: attention
-    scores (the same trend the board publishes) order the loop, so if an
-    upstream rate limit truncates a pass it truncates the cards nobody
-    opened, not the ones people came back to.
-    """
+
+def _anomaly_gate(cid: str, old: dict, new: dict) -> bool:
+    """Publish ordinary changes; hold a single outlier until a second probe
+    returns the same kind of outlier. Returns True when it is safe to publish."""
+    flag = anomaly.detect(new, old)
+    if not flag:
+        anomaly.clear(cid)
+        return True
+    if anomaly.confirmed(cid, flag):
+        anomaly.clear(cid)
+        return True
+    anomaly.hold(cid, flag)
+    print(f"  hold [{new.get('indicator')}] {flag['kind']}: "
+          f"{flag['detail']} (second probe needed)")
+    return False
+
+
+def _job_for(ind: dict) -> str:
+    if ind.get("id") == "weather_anomaly":
+        return "weather"
+    if ind.get("census1yr"):
+        return "acs"
+    if (ind.get("socrata_id")
+            or ind.get("answerer") in ("mill_rates", "housing_permits",
+                                       "home_sales", "fiscal_metric",
+                                       "town_metric_growth")):
+        return "socrata"
+    return "fred"
+
+
+def _revalidate(cards_by_id: dict, by_id: dict, force: bool = False) -> int:
+    """Re-fetch due cards. Cron is best-effort, so each upstream job has its
+    own gate: FRED every 6 hours, Socrata/weather daily, ACS weekly. A
+    successful probe marks the job even when the value is unchanged, so a
+    quiet series is not hammered. Local town cards now refresh on the same
+    Socrata gate instead of being skipped forever."""
     stamp_path = config.ASKED_LOG_PATH.parent / "revalidation.json"
     stamp = _load_json(stamp_path, {})
     now = dt.datetime.now(dt.timezone.utc)
-    last = stamp.get("__last__")
-    if last and (now - dt.datetime.fromisoformat(last)).total_seconds() < 3 * 3600:
+    due_jobs = {job for job in ("fred", "socrata", "acs", "weather")
+                if force or cadence.due(job, now)}
+    if not due_jobs:
         return 0
     touched = 0
+    probed_jobs: set[str] = set()
     order = {t["id"]: t["score"] for t in _trend()}
     for cid, card in sorted(list(cards_by_id.items()),
                             key=lambda kv: -order.get(kv[0], 0)):
         ind = by_id.get(card.get("indicator"))
-        if not ind or card.get("stream") not in ("stackup", "national"):
+        if not ind:
+            continue
+        job = _job_for(ind)
+        if job not in due_jobs:
+            continue
+        if card.get("stream") == "local":
+            proposal = {"headline": card.get("headline"),
+                        "question_override": card["question"],
+                        "indicator_id": ind["id"]}
+            try:
+                new = _answer_local(proposal, ind, demo=False)
+            except Exception as exc:
+                print(f"  local revalidate failed [{ind['id']}]: {exc}")
+                continue
+            if not new or new["id"] != cid:
+                continue
+            probed_jobs.add(job)
+            new["generated_at"] = card["generated_at"]
+            changed = _value_changed(card, new)
+            if changed:
+                new["revalidated_at"] = now.isoformat(timespec="seconds")
+                new["revision_kind"] = _revision_kind(card, new)
+            elif card.get("revalidated_at"):
+                new["revalidated_at"] = card["revalidated_at"]
+                if card.get("revision_kind"):
+                    new["revision_kind"] = card["revision_kind"]
+            if card.get("origin") == "data desk":
+                new["origin"] = "data desk"
+            if changed and not _anomaly_gate(cid, card, new):
+                probed_jobs.discard(job)
+                continue
+            cards_by_id[cid] = new
+            touched += 1
+            print(f"  ~ revalidated [local/{card['topic']}] "
+                  f"{ind['id']}: {card.get('answer_values', {}).get('date')} -> "
+                  f"{new.get('answer_values', {}).get('date')}")
+            continue
+        if card.get("stream") not in ("stackup", "national"):
             continue
         if ind.get("answerer") == "acis_weather":
-            # ACIS has no fred (or Data Commons) series behind it: refresh it
-            # by its own answerer or the filing freezes. The headline (if any)
-            # is preserved — a trigger is not invented by a refresh.
             res = acis.observations()
             if not res:
                 continue
+            probed_jobs.add(job)
             res["extreme"] = ("warmer than normal" if res["value"] >= 0
                               else "cooler than normal")
             new_date = res.get("date")
@@ -428,12 +473,19 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
             if new["id"] != cid:
                 continue
             new["generated_at"] = card["generated_at"]
-            if _value_changed(card, new):
+            changed = _value_changed(card, new)
+            if changed:
                 new["revalidated_at"] = now.isoformat(timespec="seconds")
+                new["revision_kind"] = _revision_kind(card, new)
             elif card.get("revalidated_at"):
                 new["revalidated_at"] = card["revalidated_at"]
+                if card.get("revision_kind"):
+                    new["revision_kind"] = card["revision_kind"]
             if card.get("origin") == "data desk":
                 new["origin"] = "data desk"
+            if changed and not _anomaly_gate(cid, card, new):
+                probed_jobs.discard(job)
+                continue
             cards_by_id[cid] = new
             touched += 1
             print(f"  ~ revalidated [{card['stream']}/{card['topic']}] "
@@ -442,6 +494,9 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
         if ind.get("fred"):
             res = fred.observations(
                 ind, fixture=config.FIXTURES_DIR / f"fred_{ind['id']}.csv")
+            if not res:
+                continue
+            probed_jobs.add(job)
             new_date = (res or {}).get("date")
             old_date = (card.get("answer_values") or {}).get("date")
             if not new_date or new_date <= old_date:
@@ -452,10 +507,6 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
             new = cards.from_national(ind, proposal, res)
             if new["id"] != cid:
                 continue
-            # Completeness beats nominal recency: a 9-peer partial
-            # cache must not keep outranking a full 52-state print
-            # just because its date label is newer (a 5.1%/9-peers
-            # answer once sat beside 5.8%/52 on the same site).
             old_n = int((card.get("answer_values") or {}).get("n") or 0)
             new_n = int((new.get("answer_values") or {}).get("n") or 0)
             if old_n and new_n < old_n and new_date == old_date:
@@ -464,8 +515,12 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
                 continue
             new["generated_at"] = card["generated_at"]
             new["revalidated_at"] = now.isoformat(timespec="seconds")
+            new["revision_kind"] = _revision_kind(card, new) or "value"
             if card.get("origin") == "data desk":
-                new["origin"] = "data desk"   # filing survives a refresh
+                new["origin"] = "data desk"
+            if _value_changed(card, new) and not _anomaly_gate(cid, card, new):
+                probed_jobs.discard(job)
+                continue
             cards_by_id[cid] = new
             touched += 1
             print(f"  ~ revalidated [national/{card['topic']}] "
@@ -488,23 +543,22 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
             except Exception:
                 result = None
         if result is None:
-            continue          # an answerer with no stackup behind it
-                              # (ACIS weather) must not crash the pass
+            continue
+        probed_jobs.add(job)
         new_date = (result.get("ct") or {}).get("date")
         old_date = (card.get("answer_values") or {}).get("date")
         new_n = int(result.get("n") or 0)
         old_n = int((card.get("answer_values") or {}).get("n") or 0)
-        # Forward-only by default: facets that flap backwards (DC serves
-        # several per variable) must not bounce a published number. But
-        # a published answer built on a partial cohort is always fair
-        # game for a complete one, at any date — completeness is a
-        # stronger claim to truth than a newer date label (this rule
-        # replaced the 5.1%-of-9-peers answer; see corrections).
         if not new_date:
             continue
         if new_date <= old_date:
             if old_n >= datacommons.MIN_PEERS or new_n <= old_n:
-                continue
+                old_moe = (card.get("answer_values") or {}).get("moe")
+                new_moe = (result.get("ct") or {}).get("moe")
+                # A margin is new information even when the estimate did
+                # not move; rebuild once to attach it, then stop.
+                if not (new_moe is not None and old_moe is None):
+                    continue
         trend_rows = None
         if ind.get("trend"):
             try:
@@ -517,26 +571,35 @@ def _revalidate(cards_by_id: dict, by_id: dict) -> int:
                     "question_override": card["question"],
                     "indicator_id": ind["id"]}
         new = cards.from_stackup(ind, proposal, result, trend_rows=trend_rows)
-        if new["id"] != cid:          # question drifted; not our business here
+        if new["id"] != cid:
             continue
-        new["generated_at"] = card["generated_at"]   # same story, newer number
-        if _value_changed(card, new):
+        new["generated_at"] = card["generated_at"]
+        changed = _value_changed(card, new)
+        if changed:
             new["revalidated_at"] = now.isoformat(timespec="seconds")
+            new["revision_kind"] = _revision_kind(card, new)
         elif card.get("revalidated_at"):
             new["revalidated_at"] = card["revalidated_at"]
+            if card.get("revision_kind"):
+                new["revision_kind"] = card["revision_kind"]
         if card.get("origin") == "data desk":
-            new["origin"] = "data desk"   # filing survives a refresh
+            new["origin"] = "data desk"
+        if changed and not _anomaly_gate(cid, card, new):
+            probed_jobs.discard(job)
+            continue
         cards_by_id[cid] = new
         touched += 1
         print(f"  ~ revalidated [{card['stream']}/{card['topic']}] "
               f"{ind['id']}: {old_date}/{old_n} -> "
               f"{new_date}/{new_n}")
+    for job in probed_jobs:
+        cadence.mark(job, now)
     stamp["__last__"] = now.isoformat(timespec="seconds")
     stamp_path.write_text(json.dumps(stamp, indent=2, sort_keys=True))
     return touched
 
 
-def run_cycle(catalog: dict, demo: bool, use_llm: bool = True) -> int:
+def run_cycle(catalog: dict, demo: bool, use_llm: bool = True, force: bool = False) -> int:
     existing = _load_feed()
     cards_by_id = {c["id"]: c for c in existing.get("cards", [])}
     asked = _load_json(config.ASKED_LOG_PATH, {})
@@ -589,7 +652,7 @@ def run_cycle(catalog: dict, demo: bool, use_llm: bool = True) -> int:
     config.ASKED_LOG_PATH.write_text(json.dumps(asked, indent=2, sort_keys=True))
     by_id = {i["id"]: i for s in ("stackup", "local", "national")
              for i in catalog.get(s, [])}
-    revalidated = _revalidate(cards_by_id, by_id)
+    revalidated = _revalidate(cards_by_id, by_id, force=force)
     if revalidated:
         print(f"  revalidation: {revalidated} card(s) now carry newer numbers")
     migrated = _migrate_fixtures(cards_by_id, by_id, headlines, proposals)
@@ -615,6 +678,20 @@ def run_cycle(catalog: dict, demo: bool, use_llm: bool = True) -> int:
     return added
 
 
+def rebuild_only() -> None:
+    """Rebuild pages from the committed feed without fetching upstream.
+    Used after make_digest.py writes a tracked issue sidecar."""
+    feed = _load_feed()
+    ordered = sorted(feed.get("cards", []),
+                     key=lambda c: c.get("generated_at", ""), reverse=True)
+    board = _load_json(config.ROOT / "board.json", {})
+    board["trend"] = _trend()
+    from . import publish, towns
+    towns.publish(ordered)
+    publish.publish(ordered, board)
+    print(f"  rebuilt pages from {len(ordered)} cards")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="ctsignal")
     parser.add_argument("--once", action="store_true")
@@ -623,12 +700,19 @@ def main() -> None:
                         help="merge fixture headlines; live fetches still tried first, fixtures as fallback")
     parser.add_argument("--no-llm", action="store_true",
                         help="heuristic proposer only (deterministic demo fallback)")
+    parser.add_argument("--force", action="store_true",
+                        help="ignore cadence gates and probe every upstream now")
+    parser.add_argument("--rebuild", action="store_true",
+                        help="rebuild pages from the committed feed, no fetches")
     args = parser.parse_args()
 
+    if args.rebuild:
+        rebuild_only()
+        return
     catalog = questions.load_catalog()
     while True:
         try:
-            run_cycle(catalog, demo=args.demo, use_llm=not args.no_llm)
+            run_cycle(catalog, demo=args.demo, use_llm=not args.no_llm, force=args.force)
         except Exception as exc:
             # one named line, committed with the site: "our failure log is
             # public" is now a statement about this repo, not a hope

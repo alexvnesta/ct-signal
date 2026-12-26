@@ -11,7 +11,7 @@ import re
 import html
 import json
 
-from . import angles, cards as _cards
+from . import angles, cards as _cards, releases
 from . import config, theme, util
 
 _ESC = html.escape
@@ -146,11 +146,13 @@ def home_html(cards: list[dict], board: dict) -> str:
             if len(support) == 3:
                 break
     lead_val = (lead.get("answer_values") or {}).get("value")
-    latest = [c for c in ct if c["id"] not in seen
-              and not (c.get("topic") == lead.get("topic")
-                       and (c.get("answer_values") or {}).get("value") == lead_val)][:5]
-
     from . import newsroom
+    latest = sorted(
+        [c for c in ct if c["id"] not in seen
+         and not (c.get("topic") == lead.get("topic")
+                  and (c.get("answer_values") or {}).get("value") == lead_val)],
+        key=newsroom._sort_time, reverse=True)[:5]
+
     c = lead
     finding = _lead_headline(c, cards)
     lede_txt = newsroom.opening_text(c, cards)
@@ -237,14 +239,15 @@ def home_html(cards: list[dict], board: dict) -> str:
     if updated:
         items = "".join(
             f'<li><a href="/story/{_ESC(uc["id"])}">{_ESC(newsroom._finding(uc))}</a>'
-            f'<span>{_ESC(newsroom._short_date(uc["revalidated_at"]))}</span></li>'
+            f'<span>{"margin added " if uc.get("revision_kind") == "margin" else ""}'
+            f'{_ESC(newsroom._short_date(uc["revalidated_at"]))}</span></li>'
             for uc in updated[:3])
         updated_html = (f'<section class="home-updated"><h2>Updated this week</h2>'
                         f'<ul>{items}</ul></section>')
     coming = []
     for cc in [lead] + support:
         w = angles.watch(cc)
-        if w and "updates daily" not in w:
+        if w and "updates daily" not in w and releases.next_date(cc):
             short = w.split(" We will ")[0].strip()
             if short and all(short != item[1] for item in coming):
                 coming.append((cc, short))

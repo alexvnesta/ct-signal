@@ -69,9 +69,15 @@ def update_ledger(headlines: list[dict], catalog: dict) -> dict:
                         "pub": int(h.get("published_sort") or 0),
                         "stream": h.get("stream", "national"),
                         "hits": hits}
-    cutoff = (now - dt.timedelta(days=LEDGER_TTL_DAYS)
-              ).isoformat(timespec="seconds")
-    ent = {k: v for k, v in ent.items() if v.get("ts", "") >= cutoff}
+    hit_cutoff = (now - dt.timedelta(days=LEDGER_TTL_DAYS)
+                  ).isoformat(timespec="seconds")
+    no_hit_cutoff = (now - dt.timedelta(days=14)
+                     ).isoformat(timespec="seconds")
+    ent = {
+        k: v for k, v in ent.items()
+        if (v.get("hits") and v.get("ts", "") >= hit_cutoff)
+        or (not v.get("hits") and v.get("ts", "") >= no_hit_cutoff)
+    }
     data["entries"] = ent
     LEDGER_PATH.parent.mkdir(exist_ok=True)
     util.atomic_write_text(LEDGER_PATH, json.dumps(data))
@@ -101,6 +107,39 @@ def attention(days: int = 7) -> dict:
             cell["hits"] += 1
             cell["last"] = max(cell["last"], v["ts"])
     return {"window_days": days, "headlines": total, "indicators": seen}
+
+
+def reader_attention() -> list[dict]:
+    """Reader votes and views, decayed by age. Deterministic from the
+    committed interactions file; used as a tiebreaker when the desk has
+    more questions than slots."""
+    import datetime as _dt
+    import math
+    try:
+        data = json.loads((config.ROOT / "data" / "interactions.json")
+                          .read_text())
+    except (OSError, ValueError):
+        return []
+    today = _dt.date.today()
+    out = []
+    for cid, days in (data or {}).items():
+        if not isinstance(days, dict):
+            continue
+        score = votes = sees = 0
+        for dk, e in days.items():
+            try:
+                age = (today - _dt.date.fromisoformat(dk)).days
+            except ValueError:
+                continue
+            u, dn, s = e.get("u", 0), e.get("d", 0), e.get("s", 0)
+            votes += u + dn
+            sees += s
+            score += (u * 2 - dn * 1.5 + min(s, 50) * 0.1) * math.exp(-age / 7)
+        if votes or sees:
+            out.append({"id": cid, "score": round(score, 2),
+                        "votes": votes, "sees": sees})
+    out.sort(key=lambda t: -t["score"])
+    return out
 
 
 def recent_wire(hours: int = 24, limit: int = 12) -> list[dict]:
@@ -356,12 +395,36 @@ def _llm_json(prompt: str) -> list[dict]:
     raise RuntimeError("Gemini unavailable: " + "; ".join(errors[:4]))
 
 
+def _llm_headlines(headlines: list[dict], limit: int = 60) -> list[dict]:
+    """Round-robin across feeds so one prolific wire does not crowd the
+    model's window. The old first-24 slice was usually two or three feeds."""
+    by_source: dict[str, list[dict]] = {}
+    for h in headlines:
+        by_source.setdefault(str(h.get("source") or "unknown"), []).append(h)
+    out: list[dict] = []
+    idx = 0
+    while len(out) < limit:
+        added = False
+        for src in sorted(by_source):
+            if idx < len(by_source[src]):
+                out.append(by_source[src][idx])
+                added = True
+                if len(out) >= limit:
+                    break
+        if not added:
+            break
+        idx += 1
+    return out
+
+
 def propose_with_llm(headlines: list[dict], catalog: dict) -> list[dict]:
     if not config.GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY not set")
     brief = _catalog_brief(catalog)
     payload_headlines = [
-        {"hid": h["id"], "title": h["title"]} for h in headlines[:24]
+        {"hid": h["id"], "title": h["title"],
+         "source": h.get("source", ""), "published": h.get("published", "")}
+        for h in _llm_headlines(headlines)
     ]
     prompt = (
         "You generate questions for CT Signal: a system that answers "

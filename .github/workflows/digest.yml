@@ -22,7 +22,7 @@ on:
     - cron: "3 14 * * 0"   # Sundays 14:03 UTC: file the draft
     - cron: "3 12 * * 1"   # Mondays 12:03 UTC: send Sunday's draft
 permissions:
-  contents: read
+  contents: write
 jobs:
   draft:
     runs-on: ubuntu-latest
@@ -51,6 +51,19 @@ jobs:
         run: |
           pip install --quiet pillow
           python scripts/make_digest.py
+      - name: publish weekly archive
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '') || github.event.schedule == '3 14 * * 0' }}
+        run: |
+          python run.py --rebuild
+          git config user.name "ct-signal-bot"
+          git config user.email "bot@ctsignal.org"
+          git add data/digests week
+          if git diff --cached --quiet; then
+            echo "weekly archive unchanged"
+          else
+            git commit -m "digest: archive $(date -u +%G-W%V)"
+            git push
+          fi
       - name: post draft to Buttondown
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '') || github.event.schedule == '3 14 * * 0' }}
         id: post_draft

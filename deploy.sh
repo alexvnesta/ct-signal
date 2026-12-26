@@ -24,11 +24,11 @@ GEN=(index.html board.json feed.json feed.xml sitemap.xml llms.txt us.json
      masthead.html privacy.html partner.html 404.html
      data/towns.json data/inventory.json data/watchdog.json
      data/fred_states_unemployment.json
-     data/asked_log.json data/revalidation.json data/ledger.json
+     data/asked_log.json data/revalidation.json data/cadence.json data/anomaly_pending.json data/ledger.json
      data/failures.log data/validation_report.json
      assets story topic town indicator indicators archive week
      output/cards.json output/index.html output/board.json output/us.json
-     output/digest)
+     output/digest data/digests)
 
 log() { echo "$(date -u '+%Y-%m-%dT%H:%M:%SZ') $*" | tee -a "$LOG"; }
 rotate() { if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 200000 ]; then

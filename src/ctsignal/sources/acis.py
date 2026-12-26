@@ -30,7 +30,10 @@ def _call(body: dict) -> dict:
 
 
 def _window() -> tuple[str, str]:
-    end = dt.date.today() - dt.timedelta(days=1)
+    # Use UTC so a workstation in ET and a CI runner in UTC agree on the
+    # last complete day; a local date made the card jump backwards by one
+    # day when the pipeline ran from a different timezone.
+    end = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
     start = end - dt.timedelta(days=WINDOW_DAYS - 1)
     return start.isoformat(), end.isoformat()
 

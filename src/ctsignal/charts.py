@@ -9,7 +9,12 @@ alt.data_transformers.disable_max_rows()
 alt.data_transformers.consolidate_datasets = False
 
 def _tick_fmt(unit: str) -> str:
-    return {"USD": "$,.0f", "percent": ".1f", "per 100k": ",.0f"}.get(unit, ",.0f")
+    return {"USD": "$,.0f", "USD/kWh": "$.3f", "percent": ".1f",
+            "per 100k": ",.0f"}.get(unit, ",.0f")
+
+
+def _tooltip_fmt(unit: str) -> str:
+    return {"USD/kWh": ".3f"}.get(unit, ".1f")
 
 
 def _axis_title(title: str, unit: str) -> str:
@@ -277,11 +282,14 @@ def trend(rows: list[dict], *, title: str, unit: str = "",
         if custom else None
     ).scale(domain=domain, range=range_)
     xfmt, xticks = _x_axis(rows)
+    dates = [str(r.get("date") or "") for r in rows if r.get("date")]
+    monthly = bool(dates) and all(len(d) == 7 for d in dates)
+    time_unit = "utcyearmonth" if monthly else "utcyearmonthdate"
     line = (
         alt.Chart(alt.Data(values=rows))
         .mark_line(point=True)
         .encode(
-            x=alt.X("date:T").title(None).axis(
+            x=alt.X("date:T", timeUnit=time_unit).title(None).axis(
                 alt.Axis(format=xfmt, tickCount=xticks, grid=False,
                            domainColor="#c9c3b6")),
             y=alt.Y("value:Q").title(None)
@@ -289,10 +297,10 @@ def trend(rows: list[dict], *, title: str, unit: str = "",
             color=color,
             tooltip=[
                 alt.Tooltip("series:N"),
-                alt.Tooltip("date:T")
+                alt.Tooltip("date:T", timeUnit=time_unit)
                     .title("Date" if xfmt == "%b %d" else "Month")
                     .format("%Y-%m-%d" if xfmt == "%b %d" else "%Y-%m"),
-                alt.Tooltip("value:Q").format(".1f"),
+                alt.Tooltip("value:Q").format(_tooltip_fmt(unit)),
             ],
         )
     )

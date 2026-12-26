@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 from typing import Any
 
-from . import config, towns
+from . import config, questions, releases, towns
 
 _NEIGHBORS = ("Massachusetts", "New York", "Rhode Island")
 
@@ -324,7 +325,8 @@ def household(card: dict, cards: list[dict] | None = None) -> dict | None:
             return {
                 "label": "How many people",
                 "text": (f"Roughly {people:,.0f} Connecticut residents live "
-                         f"below the poverty line."),
+                         f"below the poverty line, using the 2024 ACS "
+                         f"5-year population estimate."),
             }
     if indicator == "household_income" and value:
         return {
@@ -354,13 +356,16 @@ def household(card: dict, cards: list[dict] | None = None) -> dict | None:
             pace = h["total"] / annual * 100
             return {
                 "label": "The pace",
-                "text": (f"A state housing report cited in the news puts the "
-                         f"10-year target at {target:,} units, or about "
-                         f"{annual:,.0f} a year. The {h['total']:,} units "
-                         f"permitted in 2025 are about {pace:.0f}% of that "
-                         f"annual pace."),
-                "link": (card.get("headline") or {}).get("url") or "",
-                "link_text": "Read the news report",
+                "text": (f"The state's 2026 Regional Housing Needs Program "
+                         f"Report sets a 10-year planning target of "
+                         f"{target:,} units, or about {annual:,.0f} a year. "
+                         f"The {h['total']:,} units permitted in 2025 are "
+                         f"about {pace:.0f}% of that annual pace. The report "
+                         f"treats the target as a planning benchmark, not a "
+                         f"quota."),
+                "link": ("https://experience.arcgis.com/experience/"
+                         "057c27cda2d848edbcb1ffac4a1b8898/page/Home"),
+                "link_text": "Read the state report",
             }
     if indicator == "home_sales_price" and value:
         income = _income(cards)
@@ -374,10 +379,52 @@ def household(card: dict, cards: list[dict] | None = None) -> dict | None:
     return None
 
 
+def _trend_values(card: dict) -> list[float]:
+    """Numeric values from a card's trend chart, oldest first. Handles both
+    a plain data.values chart and a layered one; dedupes by date."""
+    chart = card.get("chart") or {}
+    raw: list[dict] = []
+    if isinstance(chart.get("data"), dict):
+        raw += chart["data"].get("values") or []
+    for layer in chart.get("layer") or []:
+        if isinstance(layer.get("data"), dict):
+            raw += layer["data"].get("values") or []
+    seen: dict[str, float] = {}
+    for row in raw:
+        if not isinstance(row, dict) or "date" not in row or "value" not in row:
+            continue
+        if row.get("series") not in (None, "Connecticut", "United States"):
+            continue
+        try:
+            seen[str(row["date"])] = float(row["value"])
+        except (TypeError, ValueError):
+            continue
+    return [seen[d] for d in sorted(seen)]
+
+
+def _latest_daily_anomaly(card: dict) -> float | None:
+    chart = card.get("chart") or {}
+    vals = (chart.get("data") or {}).get("values") or []
+    by_date: dict[str, list[float]] = {}
+    for row in vals:
+        if not isinstance(row, dict) or "date" not in row:
+            continue
+        try:
+            by_date.setdefault(str(row["date"]), []).append(float(row["value"]))
+        except (TypeError, ValueError):
+            continue
+    if not by_date:
+        return None
+    latest = max(by_date)
+    return sum(by_date[latest]) / len(by_date[latest])
+
+
 def desk_questions(cards: list[dict] | None = None) -> list[dict]:
     """The questions the desk is currently chasing, linked to the story that
-    answers them. The triggers are computed from the cards; the question
-    wording is fixed."""
+    answers them. Triggers are computed from the cards; wording is fixed.
+    Questions carry a type (claim_check, streak, anomaly, followup) and are
+    ranked by reader attention, with one of each type first so the desk
+    does not ask five versions of the same question."""
     out: list[dict] = []
     by_ind = {str(c.get("indicator") or ""): c for c in cards or []}
     u = by_ind.get("unemployment")
@@ -389,6 +436,7 @@ def desk_questions(cards: list[dict] | None = None) -> list[dict]:
                              "neighbors?"),
                 "story_id": u["id"],
                 "why": "Massachusetts, New York and Rhode Island were all lower.",
+                "type": "claim_check",
             })
     m = by_ind.get("mill_rates")
     if m:
@@ -399,6 +447,7 @@ def desk_questions(cards: list[dict] | None = None) -> list[dict]:
                              "do to a $300,000 house?"),
                 "story_id": m["id"],
                 "why": "The assessment ratio changes who pays what.",
+                "type": "claim_check",
             })
     h = by_ind.get("housing_permits")
     if h:
@@ -409,6 +458,7 @@ def desk_questions(cards: list[dict] | None = None) -> list[dict]:
                 "story_id": h["id"],
                 "why": (f"The top 10 towns permitted {f['top10_share']:.0f}% "
                         f"of the state's new units."),
+                "type": "followup",
             })
         rows = _town_rows(h)
         declines = sorted(
@@ -426,6 +476,7 @@ def desk_questions(cards: list[dict] | None = None) -> list[dict]:
                         f"{int(a['value'])}; {b['town']} from "
                         f"{int(b['prior'])} to {int(b['value'])}."),
                 "followup": True,
+                "type": "followup",
             })
     r = by_ind.get("median_rent")
     if r:
@@ -435,8 +486,80 @@ def desk_questions(cards: list[dict] | None = None) -> list[dict]:
                 "question": "What does a year of median rent cost?",
                 "story_id": r["id"],
                 "why": hh["text"],
+                "type": "followup",
             })
-    return out[:5]
+    # Streak: consecutive months above the nearest whole point below the
+    # latest state unemployment rate.
+    cu = by_ind.get("ct_unemployment")
+    if cu:
+        vals = _trend_values(cu)
+        if len(vals) >= 6:
+            latest = vals[-1]
+            threshold = math.floor(latest) if latest > 0 else 0.0
+            streak = 0
+            for v in reversed(vals):
+                if v > threshold:
+                    streak += 1
+                else:
+                    break
+            if streak >= 3:
+                out.append({
+                    "question": (f"How many months in a row has Connecticut's "
+                                 f"unemployment rate been above "
+                                 f"{threshold:.0f}%?"),
+                    "story_id": cu["id"],
+                    "why": (f"The rate has been above {threshold:.0f}% for "
+                            f"{streak} straight months."),
+                    "type": "streak",
+                })
+    # Anomaly: a 30-day temperature anomaly of at least 5°F, confirmed by
+    # a latest daily reading that is also at least 5°F from normal.
+    w = by_ind.get("weather_anomaly")
+    if w:
+        val = _num((w.get("answer_values") or {}).get("value"))
+        daily = _latest_daily_anomaly(w)
+        if val is not None and abs(val) >= 5 and daily is not None and abs(daily) >= 5:
+            direction = "warm" if val > 0 else "cool"
+            out.append({
+                "question": (f"What is driving Connecticut's "
+                             f"{abs(val):.1f}°F {direction} anomaly?"),
+                "story_id": w["id"],
+                "why": (f"The 30-day mean is {val:+.1f}°F from normal; the "
+                        f"latest daily reading is {daily:+.1f}°F."),
+                "type": "anomaly",
+            })
+    # Claim check: the newest card with a headline that is a statement
+    # (not a question) gets a direct check against its own answer.
+    headline_cards = [
+        c for c in cards or []
+        if (c.get("headline") or {}).get("title")
+        and not str(c["headline"]["title"]).strip().endswith("?")
+        and c.get("answer_text")
+    ]
+    if headline_cards:
+        hc = max(headline_cards, key=lambda c: str(c.get("generated_at") or ""))
+        title = str(hc["headline"]["title"]).strip()
+        out.append({
+            "question": f'Does the data back the claim: "{title}"?',
+            "story_id": hc["id"],
+            "why": hc["answer_text"],
+            "type": "claim_check",
+        })
+    scores = {t["id"]: t["score"] for t in questions.reader_attention()}
+    for q in out:
+        q["attention"] = scores.get(q.get("story_id"), 0)
+    by_type: dict[str, list[dict]] = {}
+    for q in out:
+        by_type.setdefault(q.get("type", "followup"), []).append(q)
+    for qs in by_type.values():
+        qs.sort(key=lambda q: -q.get("attention", 0))
+    ordered: list[dict] = []
+    for t in ("claim_check", "streak", "anomaly", "followup"):
+        if by_type.get(t):
+            ordered.append(by_type[t].pop(0))
+    rest = sorted((q for qs in by_type.values() for q in qs),
+                  key=lambda q: -q.get("attention", 0))
+    return (ordered + rest)[:5]
 
 
 _WATCH = {
@@ -474,4 +597,7 @@ _WATCH = {
 
 
 def watch(card: dict) -> str:
+    sourced = releases.watch(card)
+    if sourced:
+        return sourced
     return _WATCH.get(str(card.get("indicator") or ""), "")

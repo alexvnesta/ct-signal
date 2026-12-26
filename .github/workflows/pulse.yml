@@ -1,12 +1,14 @@
 name: pulse
 
-# The newsroom heartbeat: every 15 minutes, run one pipeline cycle and push.
+# The newsroom heartbeat: hourly, run one pipeline cycle and push. GitHub's
+# scheduler is best-effort, so run.py gates upstream probes by cadence
+# (FRED 6h, Socrata/weather daily, ACS weekly) instead of trusting cron.
 # The commit IS the deploy (Vercel git integration) and the audit trail.
 # CI is the single producer; local deploy.sh is event-day overdrive only.
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch: {}
 
 permissions:

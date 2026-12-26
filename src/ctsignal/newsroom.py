@@ -18,7 +18,7 @@ import shutil
 
 import yaml
 
-from . import angles, config, theme, util
+from . import angles, config, releases, theme, util
 
 _ESC = html.escape
 
@@ -156,6 +156,12 @@ def _peer_label(n) -> str:
     if n == 52:
         return "50 states, D.C. and Puerto Rico"
     return f"{n} peers"
+
+
+def _sort_time(card: dict) -> str:
+    """Latest public change: first publish or a later data revision."""
+    return max(str(card.get("generated_at") or ""),
+               str(card.get("revalidated_at") or ""))
 
 
 def _story_lede(card: dict) -> str:
@@ -353,10 +359,16 @@ def chart_intro(card: dict, *, on_home: bool = False) -> tuple[str, str]:
         cadence = ("Weekly" if freq == "weekly" else
                    "Quarterly" if freq == "quarterly" else "Monthly")
         first, last = _chart_span(card)
-        subject = ("Connecticut"
-                   if "connecticut" in (str((card.get("chart") or {}).get("title"))
-                                        + str(card.get("answer_text"))).lower()
-                   else "US")
+        title_obj = (card.get("chart") or {}).get("title")
+        title_text = (title_obj.get("text") if isinstance(title_obj, dict)
+                      else str(title_obj or ""))
+        hay = (title_text + " " + str(card.get("answer_text") or "")).lower()
+        if "connecticut" in hay:
+            subject = "Connecticut"
+        elif "northeast" in hay:
+            subject = "Northeast urban"
+        else:
+            subject = "US"
         span = (f", {first[:4]}–{last[:4]}" if first and last else "")
         desc = (f"{cadence} {subject} series{span}; the newest observation "
                 f"is at the right edge. {src_tail}")
@@ -697,6 +709,8 @@ def _value_text(meta: dict, value) -> str:
         return base if base.startswith("$") else "$" + base
     if unit == "index":
         return base
+    if unit == "USD/kWh":
+        return base + " per kWh"
     if unit:
         return base + " " + unit
     return base
@@ -717,6 +731,8 @@ def _delta_text(meta: dict, delta: float) -> str:
         return f"{size:,.0f} claims"
     if unit == "index":
         return f"{size:.1f} points on the index"
+    if unit == "USD/kWh":
+        return f"${size:.3f} per kWh"
     return f"{size:,.1f}"
 
 
@@ -887,6 +903,8 @@ def _table_cell(value, meta: dict, kind: str | None = None) -> str:
     unit = str((meta or {}).get("unit") or "")
     if unit == "USD":
         return f"${number:,.0f}"
+    if unit == "USD/kWh":
+        return f"${number:.3f}"
     if unit in ("percent", "%"):
         return f"{number:.1f}%"
     if unit == "°F":
@@ -1058,6 +1076,51 @@ def _lowest_mill_rates_html(card: dict) -> str:
     )
 
 
+def _rank_overlap_note(card: dict) -> str:
+    """Name nearby states whose margins overlap Connecticut's, so a close
+    rank is not presented as a firm position."""
+    ind = str(card.get("indicator") or "")
+    av = card.get("answer_values") or {}
+    if not ind or av.get("moe") is None or av.get("rank") is None:
+        return ""
+    path = config.ROOT / "indicator" / ind / "observations.csv"
+    if not path.exists():
+        return ""
+    try:
+        rows = list(csv.DictReader(path.open()))
+    except OSError:
+        return ""
+    if not rows or "moe" not in rows[0]:
+        return ""
+    try:
+        ct_rank = int(av.get("rank"))
+        ct_val = float(av.get("value"))
+        ct_moe = float(av.get("moe"))
+    except (TypeError, ValueError):
+        return ""
+    near = []
+    for r in rows:
+        if r.get("state") == "Connecticut":
+            continue
+        try:
+            rank = int(r["rank"])
+            val = float(r["value"])
+            moe = float(r["moe"])
+        except (TypeError, ValueError):
+            continue
+        if abs(rank - ct_rank) <= 3 and abs(val - ct_val) <= ct_moe + moe:
+            near.append((abs(rank - ct_rank), rank, str(r["state"])))
+    if not near:
+        return ""
+    near.sort()
+    names = ", ".join(name for _, _, name in near[:3])
+    if len(near) >= 2:
+        return (" Connecticut's margin of error overlaps several states, "
+                f"including {names}, so its rank is not firm.")
+    return (f" Connecticut's margin of error overlaps {names}, so its rank "
+            "is not firm.")
+
+
 def _caveat_html(card: dict) -> str:
     """One honest limit, in plain language. The Upshot habit: say what the
     number does not establish before the reader has to guess."""
@@ -1076,7 +1139,10 @@ def _caveat_html(card: dict) -> str:
                        "money."),
         "housing_permits": ("A permit is not a finished home. It can be "
                             "delayed, changed, or never built. The count is "
-                            "units, not buildings."),
+                            "units, not buildings. The state planning office "
+                            "counts units produced separately, so its "
+                            "production figure can differ from the permit "
+                            "count."),
         "median_rent": ("Median rent is a survey estimate, not a lease. It "
                         "mixes new and old leases; it is gross rent, so it "
                         "includes utilities when the tenant pays them, and it "
@@ -1109,6 +1175,22 @@ def _caveat_html(card: dict) -> str:
     }
     if indicator in specific:
         text = specific[indicator]
+        moe = (card.get("answer_values") or {}).get("moe")
+        if indicator in ("median_rent", "median_home_value", "poverty",
+                         "household_income"):
+            text = text.replace(
+                "ACS estimates carry margins of error; a one-year change "
+                "can be within them.", "").strip()
+            if moe is not None:
+                if indicator == "poverty":
+                    text += (f" The Census margin of error for Connecticut is "
+                             f"±{float(moe):.1f} points.")
+                else:
+                    text += (f" The Census margin of error for Connecticut is "
+                             f"±${float(moe):,.0f}.")
+            else:
+                text += (" ACS estimates carry margins of error; a one-year "
+                         "change can be within them.")
     elif indicator in ("ct_unemployment", "weather_anomaly"):
         text = ("This is a Connecticut series, not a national one. It is "
                 "here for the state picture; the national number is context.")
@@ -1133,11 +1215,18 @@ def _caveat_html(card: dict) -> str:
         text = ("This is one measure from one dataset. It does not establish "
                 "cause, and small differences can fall within the source's "
                 "margin of error.")
+    if stream == "stackup":
+        text += _rank_overlap_note(card)
     link = ""
     if indicator == "mill_rates":
         link = (' <a href="https://www.hartfordct.gov/Government/Departments/'
                 'Tax" rel="noopener">Hartford publishes its residential '
                 'ratio for the current tax year here.</a>')
+    elif indicator == "housing_permits":
+        link = (' <a href="https://ctmirror.org/2026/12/07/'
+                'ct-housing-report-hb-8002/" rel="noopener">CT Mirror reports '
+                'the state planning office counted 7,273 units produced in '
+                '2025.</a>')
     return (f'<div class="card caveat"><h2 class="label">What this doesn’t '
             f'tell you</h2><p>{_ESC(text)}{link}</p></div>')
 
@@ -1318,8 +1407,11 @@ def _watch_html(card: dict) -> str:
                     f"rebuilt when the series prints again.")
     if not text:
         return ""
+    src = releases.source(card)
+    link = (f' <a href="{_ESC(src)}" rel="noopener">Release schedule</a>'
+            if src else "")
     return (f'<div class="card watch"><h2 class="label">What we’re watching '
-            f'next</h2><p>{_ESC(text)}</p></div>')
+            f'next</h2><p>{_ESC(text)}{link}</p></div>')
 
 
 def _source_name(card: dict) -> str:
@@ -1341,12 +1433,22 @@ def _method_html(card: dict) -> str:
     vals = card.get("answer_values") or {}
     when = _data_date(vals.get("date"))
     date_bit = f" The latest data is {when}." if when else ""
+    ratio_note = ""
+    if card.get("stream") == "stackup" and int(vals.get("n") or 0) == 52:
+        ratio_note = ('<p class="meta">Peer ranks cover 50 states, D.C., and '
+                      'Puerto Rico; “median state” uses the 50 states.</p>')
+    if card.get("indicator") == "mill_rates":
+        ratio_note = ('<p class="meta">The 36.75% Hartford residential ratio '
+                      'comes from the <a href="https://www.hartfordct.gov/'
+                      'Government/Departments/Tax" rel="noopener">City of '
+                      'Hartford tax office</a>, not the state data portal.</p>')
     return (
         '<div class="card method"><h2 class="label">How we reported this</h2>'
         f'<p>We fetched the numbers from {_ESC(source)} and compared the '
         f'rows ourselves.{_ESC(date_bit)} This is a data story: we did '
         f'not interview anyone, and no language model wrote or rounded the '
         f'number.</p>'
+        f'{ratio_note}'
         '<p class="meta">A program fetched these numbers and placed them in '
         'sentences written in advance. If something looks wrong, '
         '<a href="/corrections">tell us</a>.</p></div>'
@@ -1452,7 +1554,9 @@ def story_html(card: dict, siblings: list[dict] | None = None) -> str:
     meta = [f'Published {_pretty_time(card["generated_at"])}']
     rev = card.get("revalidated_at")
     if rev and str(rev) != str(card["generated_at"]):
-        meta.append(f'Updated <time datetime="{rev}">{_ESC(_short_date(rev))}</time>')
+        label = ("Margin added" if card.get("revision_kind") == "margin"
+                 else "Updated")
+        meta.append(f'{label} <time datetime="{rev}">{_ESC(_short_date(rev))}</time>')
     if data_date:
         meta.append(f'<b>Data as of {_ESC(_headline_date(str(vals.get("date"))))}</b>')
     story_meta = '<span class="sep">·</span>'.join(
@@ -1912,6 +2016,7 @@ it.</p>
 
 
 def rss_xml(cards: list[dict]) -> str:
+    cards = sorted(cards, key=_sort_time, reverse=True)
     items = []
     for c in cards:
         src_prefix, trig = theme.trigger_parts(c)
@@ -1921,13 +2026,15 @@ def rss_xml(cards: list[dict]) -> str:
         if png:
             art = (f'<enclosure url="{config.SITE_URL}/assets/story-{c["id"]}.png"'
                    f' length="{png.stat().st_size}" type="image/png"/>')
-        desc = (f'{_ESC(c["answer_text"])}<br/><br/>'
+        rev_note = (" Census margin of error added; the estimate did not "
+                    "change." if c.get("revision_kind") == "margin" else "")
+        desc = (f'{_ESC(c["answer_text"])}{_ESC(rev_note)}<br/><br/>'
                 f'<a href="{story}">Read the full story with the chart and '
                 f'the query</a><br/><br/>Source: {src_prefix}{trig}')
         items.append(
             f'<item><title>{_ESC(c["question"])}</title>{art}'
             f'<link>{story}</link><guid isPermaLink="true">{story}</guid>'
-            f'<pubDate>{_rfc822(c["generated_at"])}</pubDate>'
+            f'<pubDate>{_rfc822(_sort_time(c))}</pubDate>'
             f'<category>{_ESC(c["topic"])}</category>'
             f'<description>{desc}</description></item>'
         )
@@ -1944,12 +2051,13 @@ def rss_xml(cards: list[dict]) -> str:
         '<ttl>15</ttl>'
         f'<managingEditor>{config.CONTACT_EMAIL} (CT Signal)</managingEditor>'
         f'<webMaster>{config.CONTACT_EMAIL} (CT Signal)</webMaster>'
-        f'<lastBuildDate>{_rfc822(cards[0]["generated_at"])}</lastBuildDate>'
+        f'<lastBuildDate>{_rfc822(max((_sort_time(c) for c in cards), default=""))}</lastBuildDate>'
         + "".join(items) + '</channel></rss>\n'
     )
 
 
 def json_feed(cards: list[dict]) -> str:
+    cards = sorted(cards, key=_sort_time, reverse=True)
     items = []
     for c in cards:
         h = c.get("headline") or {}
@@ -1959,8 +2067,11 @@ def json_feed(cards: list[dict]) -> str:
             "id": permalink(c),
             "url": permalink(c),
             "title": c["question"],
-            "content_text": c["answer_text"] + trig,
-            "date_published": c["generated_at"],
+            "content_text": (c["answer_text"]
+                             + (" Census margin of error added; the estimate "
+                                "did not change." if c.get("revision_kind") == "margin" else "")
+                             + trig),
+            "date_published": _sort_time(c),
             "_tags": [c["topic"]],
         }
         png = _cover_path(c)
@@ -1996,10 +2107,20 @@ def sitemap_xml(cards: list[dict]) -> str:
     archive = []
     story_dir = config.ROOT / "story"
     live_ids = {c["id"] for c in cards}
+    redirect_sources: set[str] = set()
+    try:
+        vcfg = json.loads((config.ROOT / "vercel.json").read_text())
+        for r in vcfg.get("redirects", []):
+            src = str(r.get("source") or "")
+            if src.startswith("/story/"):
+                redirect_sources.add(src.split("/")[-1])
+    except (OSError, ValueError):
+        pass
     if story_dir.exists():
         for d in story_dir.iterdir():
-            if d.is_dir() and (d / "index.html").exists() \
-                    and d.name not in live_ids:
+            if (d.is_dir() and (d / "index.html").exists()
+                    and d.name not in live_ids
+                    and d.name not in redirect_sources):
                 archive.append(f'<url><loc>{config.SITE_URL}/story/{d.name}'
                                f'</loc><lastmod>{now}</lastmod></url>')
     parts.extend(archive)
@@ -2189,7 +2310,7 @@ def _freshness_html(card: dict) -> str:
     if len(vers) < 2:
         return ""
     return (f'<p class="meta">This story refreshes automatically with its '
-            f'dataset &mdash; {len(vers)} archived vintages on record in '
+            f'dataset &mdash; {len(vers)} archived snapshots on record in '
             f'<a href="/archive">the public archive</a>.</p>')
 
 
@@ -2948,6 +3069,27 @@ def _parse_digest_issue(issue: str, ddir: pathlib.Path,
     return {"issue": issue, "subject": subject, "tiles": [], "stories": stories}
 
 
+_DIGEST_PRIORITY = {
+    "housing_permits": 0, "mill_rates": 1, "home_sales_price": 2,
+    "unemployment": 3, "school_spending_per_pupil": 4,
+    "grand_list_growth": 5, "northeast_electricity": 6,
+}
+
+
+def _digest_rank_key(c: dict):
+    src = str((c.get("headline") or {}).get("source", "")).lower()
+    is_demo = "fixture" in src
+    is_ct = (c.get("stream") in ("local", "stackup")
+             or c.get("indicator") in ("weather_anomaly", "ct_unemployment",
+                                       "northeast_electricity"))
+    prio = _DIGEST_PRIORITY.get(str(c.get("indicator") or ""), 20)
+    try:
+        fresh = dt.datetime.fromisoformat(_sort_time(c)).timestamp()
+    except ValueError:
+        fresh = 0.0
+    return (1 if is_demo else 0, 0 if is_ct else 1, -fresh, prio)
+
+
 def _current_week_issue(cards: list[dict]) -> dict | None:
     if not cards:
         return None
@@ -2961,19 +3103,40 @@ def _current_week_issue(cards: list[dict]) -> dict | None:
             tiles = json.loads(board_path.read_text()).get("tiles") or []
         except (OSError, ValueError):
             tiles = []
-    ordered = sorted(
-        cards,
-        key=lambda c: (
-            0 if (c.get("stream") in ("local", "stackup")
-                  or c.get("indicator") in ("weather_anomaly", "ct_unemployment", "northeast_electricity"))
-            else 1,
-        ),
-    )
-    lead = _finding(ordered[0]) or ordered[0]["answer_text"].split(". ")[0]
+    prev_lead = None
+    for ddir in (config.ROOT / "data" / "digests",
+                 config.OUTPUT_DIR / "digest"):
+        if not ddir.exists():
+            continue
+        prevs = sorted(p for p in ddir.glob("*.json") if p.stem != issue)
+        if prevs:
+            try:
+                prev_lead = ((json.loads(prevs[-1].read_text()).get("stories")
+                              or [{}])[0].get("id"))
+            except (OSError, ValueError):
+                prev_lead = None
+            break
+    candidates = [c for c in cards if c["id"] != prev_lead] or cards
+    ordered = sorted(candidates, key=_digest_rank_key)
+    lead_card = ordered[0]
+    if lead_card.get("indicator") == "housing_permits" and lead_card.get("towns"):
+        top = lead_card["towns"][0]
+        av = lead_card.get("answer_values") or {}
+        total = int(av.get("state") or 0)
+        if total > 0:
+            lead = (f"{top['town']} permitted {top['value'] / total * 100:.1f}% of "
+                    f"Connecticut's new housing in {av.get('date', '2025')}")
+        else:
+            lead = lead_card["answer_text"].split(" — ")[0].split(". ")[0]
+    else:
+        lead = lead_card["answer_text"].split(" — ")[0].split(". ")[0]
+    lead = re.sub(r"\s+over the \d+ days ending \d{4}-\d{2}-\d{2}", "",
+                  lead).strip()
     return {
         "issue": issue,
         "subject": f"CT Signal: {lead}",
         "generated_at": max(c["generated_at"] for c in cards),
+        "preview": True,
         "tiles": [
             {"title": t["title"], "value": t["value"],
              "rank_label": t.get("rank_label", ""), "n": t["n"], "date": t["date"]}
@@ -3006,7 +3169,7 @@ def week_issue_html(issue_data: dict, all_issues: list[str]) -> str:
             '<div class="tscroll" role="region" tabindex="0" '
             'aria-label="Connecticut board snapshot table">'
             '<table class="week-board"><thead><tr>'
-            '<th>Measure</th><th>Connecticut</th><th>Rank</th><th>Data</th>'
+            '<th scope="col">Measure</th><th scope="col">Connecticut</th><th scope="col">Rank</th><th scope="col">Data</th>'
             f'</tr></thead><tbody>{trows}</tbody></table></div>'
         )
     cards_html = "".join(
@@ -3023,18 +3186,26 @@ def week_issue_html(issue_data: dict, all_issues: list[str]) -> str:
     nav_bits = ['<a href="/week">&larr; All weekly briefs</a>']
     if idx >= 0 and idx + 1 < len(all_issues):
         nxt = all_issues[idx + 1]
-        nav_bits.append(f'<a href="/week/{esc(nxt)}">Previous: {esc(nxt)} &rarr;</a>')
+        nav_bits.append(f'<a href="/week/{esc(nxt)}">Older: {esc(nxt)} &rarr;</a>')
     if idx > 0:
         prv = all_issues[idx - 1]
         nav_bits.append(f'<a href="/week/{esc(prv)}">&larr; Newer: {esc(prv)}</a>')
     headline = re.sub(r"^CT Signal:\s*", "", str(issue_data.get("subject") or f"CT Signal {iss}"))
+    if issue_data.get("reconstructed"):
+        status = ('<p class="meta">Reconstructed from the story archive; this is '
+                  'not the exact email that was sent.</p>')
+    elif issue_data.get("preview"):
+        status = ('<p class="meta">Preview — this issue is scheduled for '
+                  'Sunday’s draft and Monday’s email.</p>')
+    else:
+        status = ""
     body = f"""<article class="wrap col">
 <div class="breadcrumb"><a href="/week">&larr; Weekly brief archive</a></div>
 <header class="bloghead">
 <div class="label">Weekly brief · Issue {esc(iss)}</div>
 <h1>{esc(headline)}</h1>
-<p class="blogdek">One weekly snapshot of what moved in Connecticut public data —
-the same issue filed Sunday and emailed Monday to subscribers.</p>
+<p class="blogdek">One weekly snapshot of what moved in Connecticut public data.</p>
+{status}
 </header>
 {board_html}
 <h2>Top findings this week</h2>
@@ -3066,8 +3237,14 @@ the same issue filed Sunday and emailed Monday to subscribers.</p>
 
 def week_index_html(issues: list[dict]) -> str:
     esc = html.escape
+    def _badge(it: dict) -> str:
+        if it.get("reconstructed"):
+            return ' <span class="badge">reconstructed</span>'
+        if it.get("preview"):
+            return ' <span class="badge">preview</span>'
+        return ""
     lis = "".join(
-        f'<li><div><div class="week-meta">Issue {esc(it["issue"])}</div>'
+        f'<li><div><div class="week-meta">Issue {esc(it["issue"])}{_badge(it)}</div>'
         f'<a href="/week/{esc(it["issue"])}">{esc(it.get("subject") or it["issue"])}</a></div>'
         f'<a class="more" href="/week/{esc(it["issue"])}">Read brief &rarr;</a></li>'
         for it in issues
@@ -3076,8 +3253,9 @@ def week_index_html(issues: list[dict]) -> str:
 <header class="bloghead">
 <div class="label">Weekly brief</div>
 <h1>What moved in Connecticut data</h1>
-<p class="blogdek">Every Monday morning digest, archived as a permanent web page —
-Connecticut\u2019s board snapshot and top data-backed findings, with zero ad trackers.</p>
+<p class="blogdek">Weekly briefs archived as permanent web pages —
+Connecticut\u2019s board snapshot and top data-backed findings. Issues marked
+reconstructed were rebuilt from the story archive, not from the sent email.</p>
 </header>
 <ul class="week-list">{lis}</ul>
 <div class="card"><h2 class="label">Get the Monday email</h2>
@@ -3104,18 +3282,20 @@ the footer below — one email per week, one-click unsubscribe.</p></div>
 
 def write_week_pages(cards: list[dict]) -> None:
     """Publish /week/ archive and /week/<YYYY-WNN>/ pages from output/digest."""
-    ddir = config.OUTPUT_DIR / "digest"
+    ddirs = [config.ROOT / "data" / "digests", config.OUTPUT_DIR / "digest"]
     cards_by_id = {c["id"]: c for c in (cards or [])}
     found: dict[str, dict] = {}
-    if ddir.exists():
-        stems = sorted({
-            p.stem for p in ddir.iterdir()
-            if re.fullmatch(r"\d{4}-W\d{2}", p.stem)
-        }, reverse=True)
-        for iss in stems:
+    stems = sorted({
+        p.stem for ddir in ddirs if ddir.exists()
+        for p in ddir.iterdir()
+        if re.fullmatch(r"\d{4}-W\d{2}", p.stem)
+    }, reverse=True)
+    for iss in stems:
+        for ddir in ddirs:
             parsed = _parse_digest_issue(iss, ddir, cards_by_id)
             if parsed:
                 found[iss] = parsed
+                break
     cur = _current_week_issue(cards)
     if cur:
         # Respect a structured JSON digest sidecar if make_digest.py already

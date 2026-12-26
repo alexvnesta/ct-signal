@@ -1,0 +1,74 @@
+# Next expected release for each series. Every entry carries a source URL.
+# `next` is ISO date, YYYY-MM, or YYYY; null means we probe the portal and
+# do not claim a date. Update this file when a date passes.
+releases:
+  unemployment:
+    next: "2027-01-26"
+    precision: date
+    text: "The next BLS state unemployment print is scheduled for January 26, 2027."
+    source: "https://www.bls.gov/schedule/2027/home.htm"
+  ct_unemployment:
+    next: "2027-01-26"
+    precision: date
+    text: "The next BLS state unemployment print is scheduled for January 26, 2027."
+    source: "https://www.bls.gov/schedule/2027/home.htm"
+  northeast_electricity:
+    next: "2027-01-13"
+    precision: date
+    text: "The next BLS Northeast urban electricity print is scheduled for January 13, 2027."
+    source: "https://www.bls.gov/schedule/2027/home.htm"
+  median_rent:
+    next: "2027-09"
+    precision: season
+    text: "The next Census ACS release is expected in fall 2027."
+    source: "https://www.census.gov/programs-surveys/acs/news/data-releases.html"
+  median_home_value:
+    next: "2027-09"
+    precision: season
+    text: "The next Census ACS release is expected in fall 2027."
+    source: "https://www.census.gov/programs-surveys/acs/news/data-releases.html"
+  household_income:
+    next: "2027-09"
+    precision: season
+    text: "The next Census ACS release is expected in fall 2027."
+    source: "https://www.census.gov/programs-surveys/acs/news/data-releases.html"
+  poverty:
+    next: "2027-09"
+    precision: season
+    text: "The next Census ACS release is expected in fall 2027."
+    source: "https://www.census.gov/programs-surveys/acs/news/data-releases.html"
+  housing_permits:
+    next: "2027"
+    precision: year
+    text: "The next annual permit release is expected in 2027."
+    source: "https://data.ct.gov/"
+  mill_rates:
+    next: "2027-07-01"
+    precision: season
+    text: "Fiscal 2028 mill rates are set with town budgets in spring 2027; the fiscal year starts July 1, 2027."
+    source: "https://data.ct.gov/"
+  equalized_grand_list:
+    next: null
+    precision: unknown
+    text: "We check the Connecticut Open Data Portal for the next equalized grand list release."
+    source: "https://data.ct.gov/"
+  grand_list_growth:
+    next: null
+    precision: unknown
+    text: "We check the Connecticut Open Data Portal for the next grand list release."
+    source: "https://data.ct.gov/"
+  school_spending_per_pupil:
+    next: "2027"
+    precision: year
+    text: "The next annual school spending release is expected in 2027."
+    source: "https://data.ct.gov/"
+  home_sales_price:
+    next: "2027"
+    precision: year
+    text: "The next annual home sales release is expected in 2027."
+    source: "https://data.ct.gov/"
+  weather_anomaly:
+    next: null
+    precision: unknown
+    text: "The weather series updates daily."
+    source: "https://www.ncei.noaa.gov/"

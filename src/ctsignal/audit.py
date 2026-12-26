@@ -86,6 +86,15 @@ def sitemap_gaps() -> list[str]:
         return ["sitemap.xml missing"]
     urls = set(re.findall(r"<loc>([^<]+)</loc>", sm.read_text()))
     base = config.SITE_URL.rstrip("/")
+    redirect_sources: set[str] = set()
+    try:
+        vcfg = json.loads((config.ROOT / "vercel.json").read_text())
+        for r in vcfg.get("redirects", []):
+            src = str(r.get("source") or "")
+            if src.startswith("/story/"):
+                redirect_sources.add(src.split("/")[-1])
+    except (OSError, ValueError):
+        pass
     gaps = []
     for sub in ("story", "town", "topic", "week"):
         base_dir = config.ROOT / sub
@@ -93,6 +102,8 @@ def sitemap_gaps() -> list[str]:
             continue
         for d in base_dir.iterdir():
             if d.is_dir() and (d / "index.html").exists():
+                if sub == "story" and d.name in redirect_sources:
+                    continue
                 if f"{base}/{sub}/{d.name}" not in urls:
                     gaps.append(f"{sub}/{d.name} missing from sitemap")
     return gaps[:25]
