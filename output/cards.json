@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 7.1\u00b0F warmer than normal over the 30 days ending 2026-12-24 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 7.6\u00b0F warmer than normal over the 30 days ending 2026-12-25 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
-        "date": "2026-12-24",
-        "value": 7.1
+        "date": "2026-12-25",
+        "value": 7.6
       },
       "cache": false,
       "chart": {
@@ -44,11 +44,6 @@
         },
         "data": {
           "values": [
-            {
-              "date": "2026-11-25",
-              "series": "Bradley Intl",
-              "value": -7.0
-            },
             {
               "date": "2026-11-26",
               "series": "Bradley Intl",
@@ -193,11 +188,6 @@
               "date": "2026-12-24",
               "series": "Bradley Intl",
               "value": 23.0
-            },
-            {
-              "date": "2026-11-25",
-              "series": "Danbury",
-              "value": -7.5
             },
             {
               "date": "2026-11-26",
@@ -412,15 +402,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-25T14:46:00+00:00",
+      "generated_at": "2026-12-26T00:37:41+00:00",
       "headline": {
-        "id": "dbe3645cf79c",
-        "published": "Thu, 24 Dec 2026 10:00:00 +0000",
-        "published_sort": 1798106400,
-        "source": "CT News Junkie",
+        "id": "901104c21c40",
+        "published": "Fri, 25 Dec 2026 23:13:04 GMT",
+        "published_sort": 1798240384,
+        "source": "Google News (CT)",
         "stream": "ct",
-        "title": "All Of CT Under Flood Watch As Christmas Storm Could Bring Up To 6 Inches Of Rain",
-        "url": "https://ctnewsjunkie.com/2026/12/24/all-of-ct-under-flood-watch-as-christmas-storm-could-bring-six-inches-of-rain/"
+        "title": "\u2018Bomb cyclone\u2019 possible as storm could bring more heavy rain, winds to Connecticut, forecasters say - CT Insider",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWGVWOVNGUmhoRGo3VE01NjZJTjdEamVUbUk5cGpTZ0ltcklzNXNqNmVJM0RCcXpKcXhBWVp3OERCeWVRb2Q4OVZid29PeHluSXpkMXFDMWpZbTg1LV9fSnozejcyclB4dFF1aHFZOFIycUc5QTBWZk9zMnYzS2k2SDlzLTh0dw?oc=5"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -34478,5 +34468,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-25T14:46:00+00:00"
+  "generated_at": "2026-12-26T00:37:41+00:00"
 }
