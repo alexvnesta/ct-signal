@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 8.0\u00b0F warmer than normal over the 30 days ending 2026-12-26 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-26 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
         "date": "2026-12-26",
-        "value": 8.0
+        "value": 7.9
       },
       "cache": false,
       "chart": {
@@ -188,6 +188,11 @@
               "date": "2026-12-25",
               "series": "Bradley Intl",
               "value": 16.5
+            },
+            {
+              "date": "2026-12-26",
+              "series": "Bradley Intl",
+              "value": 8.0
             },
             {
               "date": "2026-11-27",
@@ -399,15 +404,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-27T01:13:44+00:00",
+      "generated_at": "2026-12-27T15:54:00+00:00",
       "headline": {
-        "id": "37d783d7bd5d",
-        "published": "Fri, 25 Dec 2026 10:38:59 GMT",
-        "published_sort": 1798195139,
-        "source": "Google News (CT)",
+        "id": "dbe3645cf79c",
+        "published": "Thu, 24 Dec 2026 10:00:00 +0000",
+        "published_sort": 1798106400,
+        "source": "CT News Junkie",
         "stream": "ct",
-        "title": "How much rain fell in Connecticut during Christmas Eve storm? - WTNH.com",
-        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPR3FYc1hyODRxTEdaX1BZeVkzczZaSjcyQngzMXVlWk13TnAwN1FQb0JzeUh3Q3BWb0pybVdoTGhqRnQ1T2hCc0lwTlM4a09qamQtTF9JRVY4S1VhWEotSjZkd2hQNGMxOWtEekZKN2tSTWhjSmJyZkFUTkRtS3U4emItMlVHR0d3dDU4aVBFUnBOQjVURHkycXhfeVRUQ2dw0gGmAUFVX3lxTE8xd3U0SzBiUm90VXdISV9lY3V3U3VMRjNxa0tBRlIxeHU0eF82Q1NDSVpQV0JuMkViZ2JlS2RVXzlocTFQRC00QUFiSlhYR1pNN0diQ1Z6Y2dzSnpLWTljLVBocXNFQS1kZ2x0V3prWE9lWThBZV9TeGR4U2xHd2dqYWsxUE9IeUJXb1BpUHh3UjJ2MXkyQ21TcjRDUDFvMmlmekhIaHc?oc=5"
+        "title": "All Of CT Under Flood Watch As Christmas Storm Could Bring Up To 6 Inches Of Rain",
+        "url": "https://ctnewsjunkie.com/2026/12/24/all-of-ct-under-flood-watch-as-christmas-storm-could-bring-six-inches-of-rain/"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -34742,5 +34747,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-27T01:13:44+00:00"
+  "generated_at": "2026-12-27T15:54:00+00:00"
 }
