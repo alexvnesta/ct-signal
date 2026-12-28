@@ -1,9 +1,9 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-26 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-27 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "value": 7.9
       },
       "cache": false,
@@ -44,11 +44,6 @@
         },
         "data": {
           "values": [
-            {
-              "date": "2026-11-27",
-              "series": "Bradley Intl",
-              "value": 9.0
-            },
             {
               "date": "2026-11-28",
               "series": "Bradley Intl",
@@ -193,11 +188,6 @@
               "date": "2026-12-26",
               "series": "Bradley Intl",
               "value": 8.0
-            },
-            {
-              "date": "2026-11-27",
-              "series": "Danbury",
-              "value": 10.5
             },
             {
               "date": "2026-11-28",
@@ -404,15 +394,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-27T15:54:00+00:00",
+      "generated_at": "2026-12-28T00:39:20+00:00",
       "headline": {
-        "id": "dbe3645cf79c",
-        "published": "Thu, 24 Dec 2026 10:00:00 +0000",
-        "published_sort": 1798106400,
-        "source": "CT News Junkie",
+        "id": "187b90483cbe",
+        "published": "Sun, 27 Dec 2026 15:53:54 GMT",
+        "published_sort": 1798386834,
+        "source": "Google News (CT)",
         "stream": "ct",
-        "title": "All Of CT Under Flood Watch As Christmas Storm Could Bring Up To 6 Inches Of Rain",
-        "url": "https://ctnewsjunkie.com/2026/12/24/all-of-ct-under-flood-watch-as-christmas-storm-could-bring-six-inches-of-rain/"
+        "title": "Nor'easter Storm Leads To Multiple Weather Watches For CT: Timeline, New Details Released - Patch",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZzl2ekRPWnl5T2pTVFgwZEU1dTF3c2NLYlYya3k4a1J0TWRKY1djWWZaV2ZHcGFUSDFidUZGR21RVElFZjBJd003djdzTWt6X2MtYmt2M2txYTRHZ2VLOXNiX0pzZTRMT3JVcUxOSVg4eC1sZ2J2YWRRX3FDYmNCbk84Y0dOREtwQUtFYm5FYzRvMnI3enBkeW9lT25tNHotMFZtd1EyR1FudGgzazhF0gHWAUFVX3lxTE5ZTHBPbEp0VkxEVzMxRk1nNHFoZlBYcG1uSjVTZTg2SFpaSTh5ck9BSE9PR3NGenRqYW9oRXBSY0FVUDhBNmszSmZ1dlNkYkZZWndRRHA1OUtRVzZNaklXQUpOTTd3VFBkSm1nMllkcXM5OXE5bFBsRGRwZE44NTZQQVFqUUpyY3EwYW9tVTgtU3p4VFFHZ1pXNjhKUzZTSzExa2NHcGgtQXR1LWg0cnlpYkV2YWRnTXl6MUd3V3oxcTJCeGxTQXZZdHdMbW5fN0t1WjdhX2c?oc=5"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -34747,5 +34737,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-27T15:54:00+00:00"
+  "generated_at": "2026-12-28T00:39:20+00:00"
 }
