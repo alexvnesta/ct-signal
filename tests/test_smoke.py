@@ -242,6 +242,22 @@ class TestIndicatorFiles(unittest.TestCase):
         self.cards = json.loads(
             (config.OUTPUT_DIR / "cards.json").read_text())["cards"]
 
+    def test_related_measures_resolve_and_render(self):
+        from ctsignal import newsroom
+        ctx = newsroom._context_index()
+        cat = newsroom._catalog_index()
+        for ind, entry in ctx.items():
+            related = (entry or {}).get("related") or []
+            self.assertGreaterEqual(len(related), 2, ind)
+            for other in related:
+                with self.subTest(indicator=ind, related=other):
+                    self.assertIn(other, cat)
+                    self.assertNotEqual(other, ind)
+        for card in self.cards:
+            html = newsroom.indicator_html(card)
+            self.assertIn("Related measures", html)
+            self.assertIn('href="/compare"', html)
+
     def test_story_and_indicator_pages_carry_breadcrumb_schema(self):
         story = (config.STORY_DIR / "0785479c5e31" / "index.html").read_text()
         self.assertIn('"@type":"NewsArticle"', story)

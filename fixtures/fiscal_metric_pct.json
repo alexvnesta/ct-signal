@@ -1,0 +1,11 @@
+{
+  "latest_year": 2023,
+  "edition": "Report Edition: 2019-2023",
+  "rows": [
+    {"town": "MANSFIELD", "value": 0.601089918165706},
+    {"town": "WEST HARTFORD", "value": 0.0167936666866995},
+    {"town": "HARTFORD", "value": 0.335},
+    {"town": "STATEWIDE", "value": null},
+    {"town": "BOGUS (REGIONAL)", "value": 0.99}
+  ]
+}

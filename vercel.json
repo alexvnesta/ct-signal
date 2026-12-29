@@ -35,6 +35,16 @@
       "source": "/story/ed851796295a",
       "destination": "/story/90255dce8175",
       "permanent": true
+    },
+    {
+      "source": "/towns.html",
+      "destination": "/towns",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
     }
   ],
   "rewrites": [

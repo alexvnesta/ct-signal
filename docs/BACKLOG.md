@@ -50,15 +50,18 @@ tested PR per week** for ~2 minutes of human review.
 
 ### P1 — High-Impact Connecticut Datasets (Keyless / Public APIs)
 
-- [ ] **Municipal Long-Term Debt per Capita (`xgef-f6jp`, OPM Municipal Fiscal Indicators)**
-  - *Why:* Reuses the existing `answerer: fiscal_metric` adapter with ~15 lines
-    of YAML in `catalog/indicators.yaml` + `catalog/context.yaml` + a row on
-    every `/town/*` page and `/compare`.
-  - *Acceptance:* Probe exact metric string in `xgef-f6jp` (`Report Edition: 2019-2023`),
-    verify 169 towns, add fixture unit test, pass `test_prose_slop.py`.
-- [ ] **Tax-Exempt Property Share by Town (`xgef-f6jp`, `Tax exempt property as a percent of total`)**
-  - *Why:* Major CT civic debate (especially Hartford, New Haven, college towns
-    and PILOT funding). Reuses `fiscal_metric` with percent formatting.
+- [ ] **Municipal Long-Term Debt per Capita**
+  - *Why:* Major CT local-finance measure. Probed 2026-12-29: `xgef-f6jp`
+    has **no** debt or bond metric. The inputs live in sibling OPM dataset
+    `ej6f-y2wf` (`bonded_long_term_debt`,
+    `population_state_dept_of_public_health`, 2023); needs a new adapter
+    with a join and division rather than YAML alone.
+- [x] **Tax-Exempt Property Share by Town (`xgef-f6jp`, `Tax exempt property as a percent of total`)** — shipped 2026-12-29.
+  - Adapter now supports `scale`/`precision` (OPM stores 0–1 fractions),
+    fixture test in `tests/test_reliability.py`, 169 towns verified
+    (Mansfield 60.1% highest, statewide median 7.8%, grand list 2023);
+    appears on `/story/06a9b9f00dfa`, `/indicator/tax_exempt_share`,
+    every `/town/*` file and `/compare`.
 - [ ] **CT Electric Vehicle Registrations by Town (`y7ky-5wcz`, `data.ct.gov`)**
   - *Why:* Live-updated Nov 2026 on `data.ct.gov`; high engagement for CT
     clean-energy & auto/credit-union underwriting prospects.
@@ -71,15 +74,15 @@ tested PR per week** for ~2 minutes of human review.
 
 ### P2 — Town Utility, Retention & SEO Polish
 
-- [ ] **Upgrade per-town share cards (`scripts/make_town_covers.py`)**
-  - *Why:* Include FY2027 mill rate + 2024 median single-family home sale price
-    on `/assets/town-<slug>.png` so pasting `/town/<slug>` into Facebook town
-    groups, Nextdoor, or X shows crisp local numbers in the link preview.
+- [x] **Upgrade per-town share cards (`scripts/make_town_covers.py`)** — shipped 2026-12-29.
+  - Added a second strip with FY2027 mill rate and 2024 median home sale
+    (plus ranks) beneath the five Census numbers on all 169 PNGs.
 - [x] **Add Mill Rate + 2024 Home Sale Price to `/towns` choropleth map pills** (shipped 2026-11-27 alongside 6-year mill rate history, Home/Car tax calculator toggle, and 10 lowest vs. 10 highest mill rates)
   - `/towns` now defaults to the FY2027 CT Mill Rate Map and supports 2024 home sales, school spending, and all 5 ACS Census measures.
-- [ ] **Interactive "Download town dossier (CSV / Print-friendly PDF view)" on `/town/*`**
-  - *Why:* Gives realtors, town finance boards, and reporters a clean `@media print`
-    1-page town sheet with zero backend cost.
+- [x] **Print-friendly town dossier on `/town/*`** — shipped 2026-12-29.
+  - "Print town sheet" button plus scoped `@media print` CSS hides nav,
+    calculator, and chrome, and renders a clean 2-page dossier on the
+    data-richest town (Hartford) with a printed URL/date header.
 - [ ] **Saved-town annual change alerts (Buttondown tag flow)**
   - *Why:* Optional tag-based subscribe (`town:west-hartford`) so readers get an
     email when their specific town's mill rate, home sales, or grand list updates.
@@ -88,8 +91,11 @@ tested PR per week** for ~2 minutes of human review.
 
 - [x] **Flip Vercel Web Analytics toggle ON in Vercel Dashboard** (enabled 2026-11-27 on free Hobby tier; triggers fresh edge mount of `/_vercel/insights/script.js`)
   - Code (`/_vercel/insights/script.js`) and `/privacy` disclosure are live; aggregate cookieless path/referrer counts are active.
-- [ ] **60-day baseline review (Search Console + Vercel Analytics + Buttondown)**
-  - Identify top 20 landing `/town/*` and `/compare` queries and subscriber count.
+- [x] **Baseline review (Search Console + Vercel Analytics + Buttondown)** — 2026-12-29.
+  - 30-day Vercel: 270 visitors, 313 page views, 93% bounce; 18 Google
+    referrals. Search Console 3-month: 13 clicks / 2,630 impressions,
+    avg. position 27.6, town mill-rate queries leading. Buttondown: 2
+    subscribers, 5 Bluesky followers. Full numbers in `docs/TRAFFIC.md`.
 - [ ] **Outreach wave 1 (once >= 500–1,000 CT digest subscribers or steady `/town/*` search traffic)**
   - Send 10 short, proof-backed outreach notes pointing to `/partner` and
     `/week` to CT credit unions, regional real estate brokerages, clean-energy

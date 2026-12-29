@@ -76,3 +76,50 @@ Other signals available on the same date:
 3. Check whether `/week` and the Buttondown digest move story-page visits.
 4. Watch for the first organic `/api/vote` events; until then, attention
    ranking is running on zero reader signal.
+
+## Search Console read — 2026-12-29
+
+Read directly from Search Console (domain property `ctsignal.org`, Performance
+→ Search results and Indexing → Pages) alongside Vercel Analytics.
+
+| Window | Clicks | Impressions | Avg. CTR | Avg. position |
+|---|---:|---:|---:|---:|
+| Last 28 days (Nov 30 – Dec 27) | 4 | 1,100 | 0.4% | 30.3 |
+| Last 3 months (Sep 30 – Dec 27) | 13 | 2,630 | 0.5% | 27.6 |
+
+Top queries, last 3 months (clicks / impressions):
+`median household income ct by town` 1/6, `list all` 1/1,
+`town of east granby` 1/1, `east haddam` 0/28, `ct signal` 0/24,
+`working age usa` 0/22, `wilton ct` 0/15, `median income in ct` 0/5.
+Last 28 days is dominated by town mill-rate queries (`manchester ct mill rate`
+11 impressions, `farmington ct mill rate` 7, `mill rate naugatuck ct` 6,
+`berlin ct mill rate` 4), all with 0 clicks so far.
+
+Top landing pages, last 3 months: `/towns` 3 clicks / 147 impressions,
+`/towns.html` 2/154, `/story/916a9da3173f` (household income) 1/97,
+`/story/0125297ea839` (rent) 1/81, `/story/0785479c5e31` (weather) 1/55,
+`/town/vernon` 1/47, `/` 1/33.
+
+Indexing → Pages: **242 indexed, 15 not indexed** (6 "Page with redirect",
+2 "Alternate page with proper canonical tag", 6 "Crawled – currently not
+indexed", 1 "Discovered – currently not indexed"). No manual actions.
+The canonical pair is `/towns.html` and `/privacy.html`, both serving 200
+with `rel=canonical` to their extensionless URLs; the two story and two
+legacy redirects (`/methodology`, `/sources`, `/story/a9f3ddd2243a`,
+`/story/ed851796295a`) are now 308s. Added 301 redirects for
+`/towns.html` and `/privacy.html` to consolidate the duplicate signal.
+
+### What this changes
+
+- **Impressions are town-level, not story-level.** The queries with real
+  volume are `<town> ct mill rate` and `<town> ct`; the top landing pages
+  are `/towns`, `/town/*`, and the income/rent stories. That is the same
+  conclusion Vercel's referral and page data pointed to.
+- **Position ~28 with 0.5% CTR is a ranking problem, not a crawl problem.**
+  Google sees ~2,600 impressions a quarter but almost none reach page 1.
+  More pages alone will not move this; deeper town-level content and
+  internal links from indicator files into `/towns` and `/compare` are the
+  levers.
+- **Canonical cleanup is now a 301, not a 200 + canonical.** `/towns.html`
+  alone had 154 impressions in 3 months while marked not indexed; Google
+  should now consolidate those onto `/towns`.

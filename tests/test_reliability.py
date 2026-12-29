@@ -14,7 +14,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from ctsignal import angles, anomaly, cadence, questions, run  # noqa: E402
-from ctsignal.sources import census1yr  # noqa: E402
+from ctsignal import cards as card_builder  # noqa: E402
+from ctsignal.sources import census1yr, socrata  # noqa: E402
 
 
 class TestCadence(unittest.TestCase):
@@ -131,6 +132,29 @@ class TestDeskQuestionTypes(unittest.TestCase):
         self.assertTrue(followups)
         self.assertEqual(followups[0]["story_id"], h["id"])
         self.assertEqual(followups[0]["attention"], 9.0)
+
+
+class TestFiscalMetricScaling(unittest.TestCase):
+    """OPM stores 'Tax exempt property as a percent of total' as a 0-1
+    fraction; rounding before scaling made the card read 0% statewide."""
+
+    def test_scale_and_precision(self):
+        fx = json.loads((ROOT / "fixtures" / "fiscal_metric_pct.json").read_text())
+        cfg = {"id": "tax_exempt_share", "socrata_id": "xgef-f6jp",
+               "metric": "Tax exempt property as a percent of total",
+               "scale": 100, "precision": 1, "suffix": "%",
+               "unit": "percent", "topic": "local-finance",
+               "question": "Where is the largest share of Connecticut property tax-exempt?",
+               "answer": "{top_town} had {value} of its total property assessment "
+                         "listed as tax-exempt in {latest_year}, the highest of "
+                         "{n} Connecticut towns (statewide median: {state})."}
+        res = socrata.fiscal_metric(cfg, fixture=fx)
+        self.assertEqual(res["n"], 3)
+        self.assertEqual(res["top"], {"town": "Mansfield", "value": 60.1})
+        self.assertEqual(res["state_value"], 33.5)
+        card = card_builder.from_local_rank(cfg, {"question_override": cfg["question"]}, res)
+        self.assertIn("Mansfield had 60.1%", card["answer_text"])
+        self.assertIn("statewide median: 33.5%", card["answer_text"])
 
 
 if __name__ == "__main__":

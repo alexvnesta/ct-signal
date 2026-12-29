@@ -972,6 +972,15 @@ def compare_data(data: dict, cards: list[dict] | None = None) -> dict:
                 if s in by_slug:
                     by_slug[s]["school"] = r.get("value")
                     by_slug[s]["school_r"] = r.get("rank")
+        elif ind == "tax_exempt_share":
+            meta["exempt_yr"] = str(av.get("date") or "")
+            meta["state_exempt"] = av.get("state")
+            meta["exempt_n"] = av.get("n") or len(trows)
+            for r in trows:
+                s = re.sub(r"[^a-z0-9]+", "-", str(r.get("town") or "").lower()).strip("-")
+                if s in by_slug:
+                    by_slug[s]["exempt"] = r.get("value")
+                    by_slug[s]["exempt_r"] = r.get("rank")
         elif ind == "grand_list_growth":
             meta["gl_yr"] = str(av.get("date") or "")
             meta["gl_n"] = av.get("n") or len(trows)
@@ -1099,6 +1108,12 @@ _COMPARE_JS = r"""<script>
         sub: "CSDE / OPM Municipal Fiscal Indicators",
         bench: M.state_school ? usd(M.state_school)+" (median)" : "\u2014",
         cell: function(t){ return '<span class="cm-val">'+usd(t.school)+'</span><span class="cm-rk">'+rk(t.school_r, M.school_n)+'</span>'; }
+      },
+      {
+        label: "Tax-exempt property share ("+(M.exempt_yr||"2023")+")",
+        sub: "OPM Municipal Fiscal Indicators, grand list year",
+        bench: M.state_exempt!=null ? M.state_exempt.toFixed(1)+"% (median)" : "\u2014",
+        cell: function(t){ return '<span class="cm-val">'+(t.exempt!=null?t.exempt.toFixed(1)+"%":"\u2014")+'</span><span class="cm-rk">'+rk(t.exempt_r, M.exempt_n)+'</span>'; }
       },
       {
         label: "New housing permits ("+(M.permits_yr||"2025")+")",

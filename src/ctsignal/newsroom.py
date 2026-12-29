@@ -554,6 +554,7 @@ _TOWN_TABLE = {
     "housing_permits": ("value", "New housing units permitted", None),
     "home_sales_price": ("value", "Median single-family sale price", "usd"),
     "school_spending_per_pupil": ("value", "Education spending per pupil", "usd"),
+    "tax_exempt_share": ("value", "Tax-exempt share of assessment", "pct1"),
 }
 
 
@@ -898,6 +899,8 @@ def _table_cell(value, meta: dict, kind: str | None = None) -> str:
         return f"{number:,.2f}"
     if kind == "pct":
         return f"{number:.2f}%"
+    if kind == "pct1":
+        return f"{number:.1f}%"
     if kind == "usd":
         return f"${number:,.0f}"
     unit = str((meta or {}).get("unit") or "")
@@ -1713,6 +1716,30 @@ def _indicator_vintages_html(card: dict) -> str:
             f'<a href="/archive">public archive</a> keeps the raw JSON.</p>')
 
 
+def _related_measures_html(card: dict) -> str:
+    """Contextual next steps from an indicator file. Readers who arrive on a
+    measure via search often stop after one page; links to measures that
+    answer the adjacent question and to the town comparison tool give them
+    somewhere to go without inventing a story that is not there."""
+    current = str(card.get("indicator") or "")
+    ctx = (_context_index().get(current) or {}).get("related") or []
+    cat = _catalog_index()
+    links = []
+    for other in ctx:
+        if other == current or other not in cat:
+            continue
+        label = _indicator_label({"indicator": other})
+        links.append(f'<a href="/indicator/{_ESC(other)}">{_ESC(label)}</a>')
+    if not links:
+        return ""
+    return (
+        '<div class="card"><h2 class="label">Related measures</h2>'
+        '<p>' + ' &middot; '.join(links) + '</p>'
+        '<p class="meta">Put two towns side by side on '
+        '<a href="/compare">Compare towns</a>, or see '
+        '<a href="/indicators">all indicator files</a>.</p></div>')
+
+
 def indicator_html(card: dict) -> str:
     """A stable, evergreen URL for one measure: the current story, the
     computed change, why the measure matters, and every observation date on
@@ -1747,6 +1774,7 @@ def indicator_html(card: dict) -> str:
         context.append(f'<h2 class="label">What to watch</h2>{watch}')
     context_html = ('<div class="card context">' + ''.join(context) +
                     '</div>') if context else ""
+    related_html = _related_measures_html(card)
     vintages = _indicator_vintages_html(card)
     vintages_html = f'<div class="card">{vintages}</div>' if vintages else ""
     csv_link = (f'<p class="meta"><a href="{_indicator_path(card)}/observations.csv">'
@@ -1766,6 +1794,7 @@ def indicator_html(card: dict) -> str:
 {_data_table_html(card)}
 {csv_link}
 </div>
+{related_html}
 {_lowest_mill_rates_html(card)}
 {context_html}
 {vintages_html}
@@ -2555,6 +2584,11 @@ def _town_share_bar_html(town: str, slug: str, pieces: dict,
         row, card = sc
         yr = str((card.get("answer_values") or {}).get("date") or "")
         lines.append(f"- {yr} public school spending: ${row['value']:,.0f}/pupil")
+    te = pieces.get("tax_exempt_share")
+    if te:
+        row, card = te
+        yr = str((card.get("answer_values") or {}).get("date") or "")
+        lines.append(f"- {yr} tax-exempt share of property assessment: {row['value']:.1f}%")
     if rec and rec.get("income") is not None:
         lines.append(
             f"- Median household income: ${rec['income']:,.0f} "
@@ -2563,11 +2597,12 @@ def _town_share_bar_html(town: str, slug: str, pieces: dict,
     summary = "\n".join(lines)
     js_sum = json.dumps(summary)
     return f"""<div class="town-actions">
-<a class="town-act-pri" href="/compare?a={_ESC(slug)}">Compare {_ESC(town)} with another town &rarr;</a>
-<button type="button" id="copy-town-sum" class="town-act-btn">Copy town summary to share</button>
-</div>
-<script>(function(){{
-  var btn=document.getElementById("copy-town-sum"); if(!btn)return;
+ <a class="town-act-pri" href="/compare?a={_ESC(slug)}">Compare {_ESC(town)} with another town &rarr;</a>
+ <button type="button" id="copy-town-sum" class="town-act-btn">Copy town summary to share</button>
+ <button type="button" id="print-town" class="town-act-btn">Print town sheet</button>
+ </div>
+ <script>(function(){{
+   var btn=document.getElementById("copy-town-sum"); if(!btn)return;
   var txt={js_sum};
   btn.addEventListener("click",function(){{
     var orig=btn.textContent;
@@ -2583,7 +2618,35 @@ def _town_share_bar_html(town: str, slug: str, pieces: dict,
       document.body.removeChild(ta);
     }}
   }});
+  var pr=document.getElementById("print-town");
+  if(pr)pr.addEventListener("click",function(){{window.print();}});
 }})();</script>"""
+
+
+_TOWN_PRINT_CSS = """<style>
+@media screen{.town-print-head{display:none}}
+@media print{
+ @page{margin:9mm}
+ body{background:#fff!important;color:#111!important;font-size:8.5pt;line-height:1.3}
+ header.site,footer.site,.breadcrumb,.town-actions,.taxcalc,
+ .skip,.home-townpick,.no-print,button,input,select,figure .vizwrap,
+ .viz,.town-sub,.meta,p.sub,.card.related,.state-link{display:none!important}
+ main#main,article.wrap{width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;gap:.35rem!important}
+ .card,.town-kpis,.towntab,.datatable,.town-print-head{
+  background:#fff!important;border-color:#bbb!important;color:#111!important;
+  box-shadow:none!important;padding:.35rem!important;margin:0!important}
+ .town-kpi{padding:.3rem!important}
+ .town-kpi-k,.town-kpi-v,.town-kpi-s,.towntab td,.datatable td,
+ .towntab th,.datatable th{color:#111!important;padding:.15rem .3rem!important}
+ h1,h2,h3{break-after:avoid;margin:.25rem 0!important;font-size:11pt}
+ p{margin:.2rem 0!important}
+ a{color:#111!important;text-decoration:underline}
+ table,.town-kpis{break-inside:avoid}
+ .town-print-head{display:block!important;font-size:7.5pt;color:#444;
+  border-bottom:1px solid #bbb;padding-bottom:3pt;margin-bottom:5pt}
+}
+</style>"""
 
 
 def _tax_estimator_html(town: str, rate: float, state_rate: float | None,
@@ -2743,7 +2806,7 @@ def town_html(town: str, pieces: dict) -> str:
     snap = _towns.snapshot()
     rec = _towns.lookup(snap, town) if snap else None
     acs = _towns.table_for(rec, snap, esc) if rec else ""
-    acs_css = _towns._PAGE_CSS if rec else ""
+    acs_css = (_towns._PAGE_CSS if rec else "") + _TOWN_PRINT_CSS
 
     sections, facts = [], []
     gl = pieces.get("grand_list_growth") or pieces.get("equalized_grand_list")
@@ -2887,11 +2950,33 @@ def town_html(town: str, pieces: dict) -> str:
                f'<td>${st:,.0f}</td></tr>' if st else '')
             + '</tbody></table>')
         facts.append(f'school spending ${row["value"]:,.0f}/pupil')
+    te = pieces.get("tax_exempt_share")
+    if te:
+        row, card = te
+        av = card.get("answer_values") or {}
+        yr = str(av.get("date") or "")
+        n = av.get("n") or len(card.get("towns") or [])
+        st = av.get("state")
+        sections.append(
+            '<h2>Tax-exempt property</h2>'
+            f'<p class="sub">Share of total property assessment listed as '
+            f'tax-exempt (OPM Municipal Fiscal Indicators, grand list {esc(yr)}) '
+            f'via <a href="/story/{card["id"]}">this story</a>.</p>'
+            '<table class="towntab"><tbody>'
+            f'<tr><td>Tax-exempt share of total assessment ({esc(yr)})</td>'
+            f'<td>{row["value"]:.1f}%</td></tr>'
+            f'<tr><td>Rank among {n} Connecticut towns (1 = highest)</td>'
+            f'<td>{_towns._ord(row["rank"])}-highest of {n}</td></tr>'
+            + (f'<tr><td>Statewide town median ({esc(yr)})</td>'
+               f'<td>{st:.1f}%</td></tr>' if st is not None else '')
+            + '</tbody></table>')
+        facts.append(f'tax-exempt share {row["value"]:.1f}%')
     if not sections:
         return ""
     tslug = _slug(town)
     body = f"""{acs_css}<article class="wrap col">
 <div class="breadcrumb"><a href="/towns">← All 169 towns</a></div>
+<p class="town-print-head">CT Signal · {esc(town)}, Connecticut · public-data town sheet · ctsignal.org/town/{tslug} · printed {esc(dt.datetime.now(dt.timezone.utc).date().isoformat())}</p>
 <div class="label">Connecticut town file</div>
 <h1 style="font:700 clamp(1.85rem,4vw,2.5rem)/1.12 var(--serif);margin:.35rem 0 .3rem">{esc(town)}</h1>
 <p class="sub">Every local number the desk holds for this town, each naming its

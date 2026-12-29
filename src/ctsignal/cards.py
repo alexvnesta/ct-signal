@@ -256,8 +256,10 @@ def from_local_rank(item: dict, proposal: dict, result: dict) -> dict:
     single-family home sales, OPM municipal fiscal indicators)."""
     question = proposal.get("question_override") or item["question"]
     top = result["top"]
-    val_str = f"{top['value']:,.0f}"
-    state_str = f"{result['state_value']:,.0f}"
+    suffix = item.get("suffix", "")
+    precision = int(item.get("precision", 0))
+    val_str = f"{top['value']:,.{precision}f}{suffix}"
+    state_str = f"{result['state_value']:,.{precision}f}{suffix}"
     answer = item["answer"].format(
         top_town=top["town"],
         value=val_str,

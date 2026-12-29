@@ -427,13 +427,23 @@ def home_sales(cfg: dict, fixture: dict | None = None) -> dict | None:
 def fiscal_metric(cfg: dict, fixture: dict | None = None) -> dict | None:
     """Edition-consistent OPM Municipal Fiscal Indicator by town (xgef-f6jp)."""
     metric = cfg["metric"]
+    # Some OPM metrics store a decimal fraction (0.0404) despite a name that
+    # says "as a percent". Scale to percentage points and keep one decimal.
+    scale = float(cfg.get("scale", 1))
+    precision = int(cfg.get("precision", 0))
+
+    def _clean(v) -> float:
+        return round(float(v) * scale, precision)
+
     if fixture is not None:
         latest_year = int(fixture["latest_year"])
         edition = str(fixture.get("edition", ""))
         scored = [
-            {"town": _canonical_town(r["town"]), "value": round(float(r["value"]))}
+            {"town": _canonical_town(r["town"]), "value": _clean(r["value"])}
             for r in fixture["rows"]
-            if _is_municipality(r.get("town")) and float(r.get("value") or 0) > 0
+            if (_is_municipality(r.get("town"))
+                and "(" not in str(r.get("town") or "")
+                and float(r.get("value") or 0) > 0)
         ]
     else:
         sid = cfg["socrata_id"]
@@ -470,11 +480,11 @@ def fiscal_metric(cfg: dict, fixture: dict | None = None) -> dict | None:
                 continue
             if val <= 0:
                 continue
-            scored.append({"town": _canonical_town(t), "value": round(val)})
+            scored.append({"town": _canonical_town(t), "value": _clean(val)})
     if not scored:
         return None
     scored.sort(key=lambda s: (-s["value"], s["town"]))
-    state_med = round(statistics.median(s["value"] for s in scored))
+    state_med = round(statistics.median(s["value"] for s in scored), precision)
     top = scored[0]
     return {
         "latest_year": latest_year,
