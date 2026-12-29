@@ -43,6 +43,11 @@ Other signals available on the same date:
 - `data/interactions.json`: 5 events from Oct 3–6, likely test votes. No
   organic votes yet, so the attention-based question ranking has no reader
   signal to learn from.
+- The W52 weekly email was reconstructed from the Dec 27 feed snapshot and
+  sent Dec 29 (2 deliveries) after Sunday's draft job crashed on a missing
+  `altair` install in `digest.yml`. The workflow now installs
+  `requirements.txt`, and `data/digests/2026-W52.{html,json}` is the frozen
+  issue behind both the email and `/week/2026-W52`.
 
 ### What we can learn
 
