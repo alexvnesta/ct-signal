@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 7.8\u00b0F warmer than normal over the 30 days ending 2026-12-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
         "date": "2026-12-28",
-        "value": 7.8
+        "value": 7.9
       },
       "cache": false,
       "chart": {
@@ -190,6 +190,11 @@
               "value": 5.0
             },
             {
+              "date": "2026-12-28",
+              "series": "Bradley Intl",
+              "value": 10.5
+            },
+            {
               "date": "2026-11-29",
               "series": "Danbury",
               "value": 7.5
@@ -313,6 +318,11 @@
               "date": "2026-12-27",
               "series": "Danbury",
               "value": 5.5
+            },
+            {
+              "date": "2026-12-28",
+              "series": "Danbury",
+              "value": 11.0
             }
           ]
         },
@@ -394,15 +404,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-29T02:12:29+00:00",
+      "generated_at": "2026-12-29T10:30:33+00:00",
       "headline": {
-        "id": "0a120caf83bf",
-        "published": "Mon, 28 Dec 2026 18:45:12 -0500",
-        "published_sort": 1798501512,
-        "source": "PBS NewsHour",
+        "id": "5645f3e693a6",
+        "published": "Tue, 29 Dec 2026 01:16:19 -0500",
+        "published_sort": 1798524979,
+        "source": "NPR",
         "stream": "national",
-        "title": "News Wrap: Powerful nor'easter batters East Coast",
-        "url": "https://www.pbs.org/newshour/show/news-wrap-powerful-noreaster-batters-east-coast"
+        "title": "Several dead as powerful storm hits East Coast with rain and snow",
+        "url": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -34737,5 +34747,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-29T02:12:29+00:00"
+  "generated_at": "2026-12-29T10:30:33+00:00"
 }
