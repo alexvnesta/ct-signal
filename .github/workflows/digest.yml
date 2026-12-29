@@ -18,6 +18,10 @@ on:
         description: "optional comma-separated Buttondown subscriber ids (sub_...); blank = all subscribers"
         required: false
         default: ""
+      post_issue:
+        description: "ISO week (e.g. 2026-W52) whose tracked data/digests/<issue>.html to file as a draft"
+        required: false
+        default: ""
   schedule:
     - cron: "3 14 * * 0"   # Sundays 14:03 UTC: file the draft
     - cron: "3 12 * * 1"   # Mondays 12:03 UTC: send Sunday's draft
@@ -32,7 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: discard a stale draft (dispatch-only)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.discard_draft != '' && inputs.send_draft == '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.discard_draft != '' && inputs.send_draft == '' && inputs.post_issue == '' }}
         env:
           BUTTONDOWN_KEY: ${{ secrets.BUTTONDOWN_KEY }}
           DRAFT: ${{ inputs.discard_draft }}
@@ -47,14 +51,14 @@ jobs:
               print("discarded:", os.environ["DRAFT"], r.status)
           PY
       - name: render issue
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '') || github.event.schedule == '3 14 * * 0' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '' && inputs.post_issue == '') || github.event.schedule == '3 14 * * 0' }}
         run: |
           # make_digest imports ctsignal.cards -> altair; a partial pillow-only
           # install broke Sunday's draft on 2026-12-27 and stranded W52.
           pip install --quiet -r requirements.txt
           python scripts/make_digest.py
       - name: publish weekly archive
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '') || github.event.schedule == '3 14 * * 0' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '' && inputs.post_issue == '') || github.event.schedule == '3 14 * * 0' }}
         run: |
           python run.py --rebuild
           git config user.name "ct-signal-bot"
@@ -67,7 +71,7 @@ jobs:
             git push
           fi
       - name: post draft to Buttondown
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '') || github.event.schedule == '3 14 * * 0' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '' && inputs.post_issue == '') || github.event.schedule == '3 14 * * 0' }}
         id: post_draft
         env:
           BUTTONDOWN_KEY: ${{ secrets.BUTTONDOWN_KEY }}
@@ -108,6 +112,44 @@ jobs:
                               f"- Draft: [{did}](https://buttondown.com/"
                               f"emails/{did})\n\n"
                               "Scheduled send: Monday 12:03 UTC. "
+                              f"To send now: `send_draft={did}`.\n")
+          except urllib.error.HTTPError as e:
+              print("Buttondown said:", e.code, e.read().decode()[:400])
+              raise SystemExit(1)
+          PY
+      - name: post a tracked issue as a draft (dispatch-only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.post_issue != '' }}
+        env:
+          BUTTONDOWN_KEY: ${{ secrets.BUTTONDOWN_KEY }}
+          ISSUE: ${{ inputs.post_issue }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re, urllib.request
+          issue = os.environ["ISSUE"]
+          if not re.fullmatch(r"\d{4}-W\d{2}", issue):
+              raise SystemExit("post_issue must look like 2026-W52")
+          meta = json.loads((pathlib.Path("data/digests") / f"{issue}.json").read_text())
+          body = (pathlib.Path("data/digests") / f"{issue}.html").read_text()
+          payload = {"subject": meta["subject"], "body": body, "status": "draft"}
+          req = urllib.request.Request(
+              "https://api.buttondown.com/v1/emails",
+              data=json.dumps(payload).encode(),
+              headers={"Authorization": f"Token {os.environ['BUTTONDOWN_KEY']}",
+                       "Content-Type": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  did = json.loads(r.read()).get("id")
+                  print("tracked draft created:", issue, did,
+                        "->", "https://buttondown.com/emails/%s" % did)
+                  summary = os.environ.get("GITHUB_STEP_SUMMARY")
+                  if summary:
+                      with open(summary, "a") as fh:
+                          fh.write(
+                              "### Tracked issue filed\n\n"
+                              f"- Issue: `{issue}`\n"
+                              f"- Subject: {payload['subject']}\n"
+                              f"- Draft: [{did}](https://buttondown.com/"
+                              f"emails/{did})\n\n"
                               f"To send now: `send_draft={did}`.\n")
           except urllib.error.HTTPError as e:
               print("Buttondown said:", e.code, e.read().decode()[:400])
