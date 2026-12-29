@@ -24,6 +24,7 @@ cycle is already asking, and answers them only with fetched numbers.
 - `docs/LAUNCH.md` — launch checklist and external delivery proof
 - `docs/data_sources.md` — validation log (incl. failures: BLS v1 dead,
   data.ct.gov search is network-wide, DC needs a free key)
+- `docs/TRAFFIC.md` — weekly traffic notes from cookieless Vercel analytics
 - `docs/architecture.md` / `docs/plan-6h.md`
 
 ## Setup

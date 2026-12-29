@@ -312,8 +312,9 @@ A story passes when:
   Town files add a `Place` node and a Towns breadcrumb, so a town page names
   the place it describes rather than only its URL.
 - `/privacy` states the actual collection surface: no accounts, no cookies,
-  no pageview tracking; Speed Insights measures CWV without cookies; the
-  digest list lives in Buttondown and is never sold.
+  no ad trackers; cookieless Vercel Web Analytics counts aggregate page paths
+  and referrers, Speed Insights measures CWV without cookies, and the digest
+  list lives in Buttondown and is never sold.
 - Organization schema names the public policies it actually publishes:
   publishing principles (`/about`), corrections (`/corrections`), feedback
   (`/about`), ownership (`/masthead`) and privacy (`/privacy`).

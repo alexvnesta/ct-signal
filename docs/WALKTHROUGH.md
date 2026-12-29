@@ -222,8 +222,9 @@ is automated, how errors are handled, and what data is collected about her.
   contact address.
 - `/corrections` lists real corrections with dates, including the 170-town
   error and the credential-in-log error.
-- `/privacy` says no accounts, no cookies, no pageview tracking; Vercel request
-  logs and Speed Insights are disclosed; Buttondown is disclosed.
+- `/privacy` says no accounts, no cookies, no ad trackers; cookieless Vercel
+  Web Analytics page counts, Speed Insights, request logs, and Buttondown are
+  disclosed.
 - Story pages link “Automated data desk” to `/masthead`.
 
 **What she liked**
@@ -239,15 +240,15 @@ is automated, how errors are handled, and what data is collected about her.
 - The corrections page admits a credential was once written to a public log;
   that is honest, but a skeptical reader may want a short “what changed since”
   note.
-- There is no pageview analytics, so the site cannot show audience evidence;
-  that is a privacy choice, but it also means the team cannot see which
-  personas arrive.
+- Page counts are aggregate and cookieless, so the site still cannot show who
+  a reader is or which persona path they took; `docs/TRAFFIC.md` records what
+  the aggregate numbers do show.
 
 **What we changed**
 - Linked story meta to `/masthead`.
 
-**Still open:** a “last reviewed” stamp and a privacy-friendly audience
-measurement decision.
+**Still open:** a “last reviewed” stamp; audience measurement is settled
+(cookieless Vercel Web Analytics, disclosed on `/privacy`).
 
 ---
 
@@ -410,13 +411,9 @@ links present, `/towns.csv` and indicator CSVs serving `text/csv`.
 
 ### Priority 4 — Measure the paths
 
-- **Choose a privacy-friendly pageview measurement.** The privacy page
-  currently says no pageview tracking; that is a defensible choice, but it
-  also means the team cannot see whether people arrive via town pages, story
-  pages, social or search. Vercel Web Analytics is not enabled; Speed Insights
-  only measures Core Web Vitals. Decide explicitly: either add a
-  privacy-friendly counter and disclose it, or accept that audience evidence
-  comes from Buttondown and social clicks only.
+- **Use the cookieless counts already live.** Vercel Web Analytics and Speed
+  Insights load on production and are disclosed on `/privacy`. Read the
+  numbers weekly into `docs/TRAFFIC.md`; no new tracker is needed.
 - **Track entry paths.** The most useful metric is not total pageviews; it is
   which persona path converts: social → story → town, search → indicator,
   newsletter → story.
@@ -444,8 +441,8 @@ links present, `/towns.csv` and indicator CSVs serving `text/csv`.
 - No town-specific share asset.
 - Social cadence is still weather-heavy; the copy is better, the frequency is
   not.
-- Pageview measurement is still undecided; the privacy page says none, and
-  Vercel Web Analytics is not enabled.
+- The weekly traffic note is still manual: numbers are read from the Vercel
+  dashboard and written to `docs/TRAFFIC.md`.
 - New desks (health, education, transportation, environment, civic government)
   are still waiting on sources.
 
@@ -493,6 +490,16 @@ The remaining gaps are the same ones the personas named: saved-town alerts,
 a newsletter archive beyond `/week`, bulk indicator export, and a “cite this”
 action. Pageview measurement is already live through Vercel Web Analytics;
 the gap is reading the dashboard and acting on it, not installing a tracker.
+
+## Traffic check — 2026-12-28
+
+The first dashboard read is in `docs/TRAFFIC.md`. Vercel counted 270 visitors
+and 313 page views in the 30 days ending Dec 25, with 18 Google referrals,
+5 Bing, 2 DuckDuckGo, 1 ChatGPT and 1 Gemini (plus 3 `aocr.org` crawler
+hits). `/indicator/household_income` (17), the violent-crime story (15) and
+`/compare` (11) were the busiest pages after the homepage. The bounce rate
+was 93%, so the immediate opportunity is internal links from indicator files
+into related stories, not more traffic sources.
 
 ## Bottom line
 
