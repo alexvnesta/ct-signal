@@ -279,9 +279,13 @@ class TestIndicatorFiles(unittest.TestCase):
         peers = newsroom._data_table_html(by_id["median_rent"])
         self.assertIn("See all 52 peer rows behind the chart", peers)
         weather = newsroom._data_table_html(by_id["weather_anomaly"])
-        n = len(newsroom._chart_values(by_id["weather_anomaly"]))
+        vals = newsroom._chart_values(by_id["weather_anomaly"])
+        n = len(vals)
         self.assertIn(f"See all {n} observations behind the chart", weather)
-        self.assertIn("November 26, 2026", weather)
+        # The weather table is a rolling 30-day window, so its first date
+        # moves every day; assert against the data rather than a fixed date.
+        first = min(str(r.get("date") or "") for r in vals)
+        self.assertIn(newsroom._data_date(first), weather)
 
     def test_story_context_links_to_the_indicator_file(self):
         card = next(c for c in self.cards if c["indicator"] == "median_rent")
@@ -374,21 +378,42 @@ class TestLeadFreshness(unittest.TestCase):
         self.now = dt.datetime.now(dt.timezone.utc)
 
     def test_stale_ct_trigger_does_not_displace_fresh_lead(self):
-        fresh = dict(self.cards[0])
+        by_ind = {c.get("indicator"): c for c in self.cards}
+        fresh = dict(by_ind["jobless_claims"])
         fresh["generated_at"] = self.now.isoformat()
         fresh["stream"] = "national"
         fresh["headline"] = {"stream": "national", "ct_hits": 0,
                              "title": "Fresh number from the data desk"}
         fresh["question"] = "Is the freshest number on the board still current?"
-        old = dict(next(c for c in self.cards
-                        if (c.get("headline") or {}).get("stream") == "ct"))
+        old = dict(by_ind["unemployment"])
         old["generated_at"] = (self.now - dt.timedelta(days=30)).isoformat()
+        old["stream"] = "national"
+        old["headline"] = {"stream": "national", "ct_hits": 2,
+                           "title": "Connecticut jobs story"}
         old["question"] = "Is Connecticut's job market loosening?"
         home = publish.home_html([fresh, old], {})
         lead = re.search(r'<article class="lead">.*?</article>', home, re.S)
         self.assertIsNotNone(lead)
         self.assertIn(fresh["question"], lead.group(0))
         self.assertNotIn(old["question"], lead.group(0))
+
+    def test_explanatory_ct_story_leads_fresh_national_card(self):
+        by_ind = {c.get("indicator"): c for c in self.cards}
+        local = dict(by_ind["home_sales_price"])
+        local["generated_at"] = (self.now - dt.timedelta(days=45)).isoformat()
+        local["headline"] = {"stream": "ct", "ct_hits": 0,
+                             "title": "Greenwich homes sold for the most"}
+        local["question"] = "Where do Connecticut homes sell for the most?"
+        fresh = dict(by_ind["jobless_claims"])
+        fresh["generated_at"] = self.now.isoformat()
+        fresh["stream"] = "national"
+        fresh["headline"] = {"stream": "national", "ct_hits": 0,
+                             "title": "Fresh number from the data desk"}
+        fresh["question"] = "Is the freshest number on the board still current?"
+        home = publish.home_html([local, fresh], {})
+        lead = re.search(r'<article class="lead">.*?</article>', home, re.S)
+        self.assertIsNotNone(lead)
+        self.assertIn(local["question"], lead.group(0))
 
     def test_dateline_uses_connecticut_clock(self):
         # 02:10 UTC is still Wednesday evening in Hartford; the masthead must

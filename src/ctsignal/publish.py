@@ -105,11 +105,18 @@ def home_html(cards: list[dict], board: dict) -> str:
         return (x.get("stream") == "ct" or h.get("stream") == "ct"
                 or int(h.get("ct_hits") or 0) >= 2)
 
-    def _is_ct_card(x):
+    def _is_durable_ct(x):
+        # Connecticut measure or desk, regardless of whether a news headline
+        # happens to mention the state this cycle.
         if x.get("stream") in ("local", "stackup", "ct"):
             return True
         if x.get("indicator") in ("weather_anomaly", "ct_unemployment",
                                   "northeast_electricity"):
+            return True
+        return False
+
+    def _is_ct_card(x):
+        if _is_durable_ct(x):
             return True
         if x.get("stream") == "national":
             return False
@@ -118,12 +125,22 @@ def home_html(cards: list[dict], board: dict) -> str:
     ct = [c for c in cards if _is_ct_card(c)] or list(cards)
     # The Upshot lead is an explanatory Connecticut story, not the daily
     # weather refresh. Prefer local/stackup cards; fall back to other CT
-    # series; use weather only when it is the only CT story.
-    preferred = [c for c in ct
+    # series; use weather only when it is the only CT story. A national card
+    # that is Connecticut only because of a news trigger loses that status
+    # once the trigger is older than LEAD_CT_WINDOW_H.
+    newest = max((_parse(c["generated_at"]) for c in cards
+                  if c.get("generated_at")),
+                 default=dt.datetime.now(dt.timezone.utc))
+    horizon = dt.timedelta(hours=LEAD_CT_WINDOW_H)
+    lead_pool = [c for c in ct
+                 if _is_durable_ct(c)
+                 or not c.get("generated_at")
+                 or newest - _parse(c["generated_at"]) <= horizon] or ct
+    preferred = [c for c in lead_pool
                  if c.get("stream") in ("local", "stackup")
                  and c.get("indicator") != "weather_anomaly"]
-    nonweather = [c for c in ct if c.get("indicator") != "weather_anomaly"]
-    lead = (preferred or nonweather or ct)[0]
+    nonweather = [c for c in lead_pool if c.get("indicator") != "weather_anomaly"]
+    lead = (preferred or nonweather or lead_pool or ct)[0]
     support: list[dict] = []
     seen = {lead["id"]}
     for c in ct:

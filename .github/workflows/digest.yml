@@ -49,7 +49,9 @@ jobs:
       - name: render issue
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '') || github.event.schedule == '3 14 * * 0' }}
         run: |
-          pip install --quiet pillow
+          # make_digest imports ctsignal.cards -> altair; a partial pillow-only
+          # install broke Sunday's draft on 2026-12-27 and stranded W52.
+          pip install --quiet -r requirements.txt
           python scripts/make_digest.py
       - name: publish weekly archive
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.discard_draft == '' && inputs.send_draft == '') || github.event.schedule == '3 14 * * 0' }}
@@ -238,7 +240,13 @@ jobs:
                       fh.write(
                           f"### Monday send failed\n\n"
                           f"No filed draft matched `{needle}`. Sunday's render "
-                          "or Buttondown post may have failed.\n")
+                          "or Buttondown post may have failed.\n\n"
+                          "To recover: dispatch `digest` with no inputs to "
+                          "render and file the draft, then dispatch again with "
+                          "`send_draft=<id>`. To skip this week intentionally, "
+                          "leave the run red and note the skip in "
+                          "`docs/TRAFFIC.md` — a missed email should never "
+                          "pass as a green build.\n")
               raise SystemExit(1)
           did = max(mine, key=lambda e: str(e["id"]))["id"]
           KEY = os.environ["BUTTONDOWN_KEY"]
