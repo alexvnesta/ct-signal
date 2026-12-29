@@ -1,0 +1,1108 @@
+{
+  "answer_text": "Mansfield had 60.1% of its total property assessment listed as tax-exempt in 2023, the highest of 169 Connecticut towns (statewide median: 7.8%).",
+  "answer_values": {
+    "date": "2023",
+    "edition": "Report Edition: 2019-2023",
+    "n": 169,
+    "state": 7.8,
+    "top": {
+      "town": "Mansfield",
+      "value": 60.1
+    }
+  },
+  "cache": false,
+  "chart": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+    "autosize": {
+      "contains": "padding"
+    },
+    "background": "transparent",
+    "config": {
+      "axis": {
+        "domainColor": "#b8b2a6",
+        "gridColor": "#e4dfd3",
+        "labelColor": "#4c5a68",
+        "labelFontSize": 12,
+        "tickColor": "#b8b2a6",
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
+      },
+      "legend": {
+        "labelColor": "#4c5a68",
+        "labelFontSize": 12,
+        "symbolStrokeWidth": 0,
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
+      },
+      "title": {
+        "color": "#1c2733",
+        "fontSize": 14,
+        "subtitleColor": "#66717e",
+        "subtitleFontSize": 12
+      },
+      "view": {
+        "continuousHeight": 300,
+        "continuousWidth": 300,
+        "strokeWidth": 0
+      }
+    },
+    "data": {
+      "values": [
+        {
+          "highlight": true,
+          "rank": 1,
+          "state": "Mansfield",
+          "value": 60.1
+        },
+        {
+          "highlight": false,
+          "rank": 2,
+          "state": "New Haven",
+          "value": 52.6
+        },
+        {
+          "highlight": false,
+          "rank": 3,
+          "state": "Hartford",
+          "value": 50.8
+        },
+        {
+          "highlight": false,
+          "rank": 4,
+          "state": "Windsor Locks",
+          "value": 43.2
+        },
+        {
+          "highlight": false,
+          "rank": 5,
+          "state": "New Britain",
+          "value": 36.4
+        },
+        {
+          "highlight": false,
+          "rank": 6,
+          "state": "Westbrook",
+          "value": 34.3
+        },
+        {
+          "highlight": false,
+          "rank": 7,
+          "state": "Windham",
+          "value": 34.2
+        },
+        {
+          "highlight": false,
+          "rank": 8,
+          "state": "Middletown",
+          "value": 31.4
+        },
+        {
+          "highlight": false,
+          "rank": 9,
+          "state": "Eastford",
+          "value": 27.5
+        },
+        {
+          "highlight": false,
+          "rank": 10,
+          "state": "Farmington",
+          "value": 27.3
+        }
+      ]
+    },
+    "height": 250,
+    "layer": [
+      {
+        "encoding": {
+          "color": {
+            "field": "highlight",
+            "legend": null,
+            "scale": {
+              "domain": [
+                true,
+                false
+              ],
+              "range": [
+                "#d9772b",
+                "#b9b3a6"
+              ]
+            },
+            "type": "nominal"
+          },
+          "tooltip": [
+            {
+              "field": "state",
+              "title": "Town",
+              "type": "nominal"
+            },
+            {
+              "field": "value",
+              "title": "Tax-exempt share of total property assessment, 2023 (top 10 towns)",
+              "type": "quantitative"
+            },
+            {
+              "field": "rank",
+              "title": "Rank",
+              "type": "quantitative"
+            }
+          ],
+          "x": {
+            "axis": {
+              "format": ".1f",
+              "grid": false
+            },
+            "field": "value",
+            "scale": {
+              "domain": [
+                0,
+                70.918
+              ],
+              "nice": true
+            },
+            "title": "percent",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "state",
+            "sort": [
+              "Mansfield",
+              "New Haven",
+              "Hartford",
+              "Windsor Locks",
+              "New Britain",
+              "Westbrook",
+              "Windham",
+              "Middletown",
+              "Eastford",
+              "Farmington"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "cornerRadiusEnd": 2,
+          "tooltip": false,
+          "type": "bar"
+        }
+      },
+      {
+        "encoding": {
+          "color": {
+            "field": "highlight",
+            "legend": null,
+            "scale": {
+              "domain": [
+                true,
+                false
+              ],
+              "range": [
+                "#1c2733",
+                "#4c5a68"
+              ]
+            },
+            "type": "nominal"
+          },
+          "text": {
+            "field": "value",
+            "format": ".1f",
+            "type": "quantitative"
+          },
+          "x": {
+            "field": "value",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "state",
+            "sort": [
+              "Mansfield",
+              "New Haven",
+              "Hartford",
+              "Windsor Locks",
+              "New Britain",
+              "Westbrook",
+              "Windham",
+              "Middletown",
+              "Eastford",
+              "Farmington"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "align": "left",
+          "baseline": "middle",
+          "dx": 5,
+          "fontSize": 11,
+          "fontWeight": 600,
+          "type": "text"
+        }
+      }
+    ],
+    "title": {
+      "subtitle": "Mansfield highlighted",
+      "text": "Tax-exempt share of total property assessment, 2023 (top 10 towns)"
+    },
+    "width": "container"
+  },
+  "chart_kind": "rank_strip",
+  "citations": [
+    "https://data.ct.gov/d/xgef-f6jp"
+  ],
+  "generated_at": "2026-12-29T15:51:05+00:00",
+  "headline": null,
+  "id": "06a9b9f00dfa",
+  "indicator": "tax_exempt_share",
+  "query": "GET /resource/xgef-f6jp.json $where=metric='Tax exempt property as a percent of total' AND year='2023' (Report Edition: 2019-2023; 169 towns)",
+  "question": "Where is the largest share of Connecticut property tax-exempt?",
+  "stream": "local",
+  "topic": "local-finance",
+  "towns": [
+    {
+      "rank": 1,
+      "town": "Mansfield",
+      "value": 60.1
+    },
+    {
+      "rank": 2,
+      "town": "New Haven",
+      "value": 52.6
+    },
+    {
+      "rank": 3,
+      "town": "Hartford",
+      "value": 50.8
+    },
+    {
+      "rank": 4,
+      "town": "Windsor Locks",
+      "value": 43.2
+    },
+    {
+      "rank": 5,
+      "town": "New Britain",
+      "value": 36.4
+    },
+    {
+      "rank": 6,
+      "town": "Westbrook",
+      "value": 34.3
+    },
+    {
+      "rank": 7,
+      "town": "Windham",
+      "value": 34.2
+    },
+    {
+      "rank": 8,
+      "town": "Middletown",
+      "value": 31.4
+    },
+    {
+      "rank": 9,
+      "town": "Eastford",
+      "value": 27.5
+    },
+    {
+      "rank": 10,
+      "town": "Farmington",
+      "value": 27.3
+    },
+    {
+      "rank": 11,
+      "town": "Waterbury",
+      "value": 27.2
+    },
+    {
+      "rank": 12,
+      "town": "Bridgeport",
+      "value": 26.3
+    },
+    {
+      "rank": 13,
+      "town": "New Milford",
+      "value": 25.2
+    },
+    {
+      "rank": 14,
+      "town": "Groton",
+      "value": 23.0
+    },
+    {
+      "rank": 15,
+      "town": "West Haven",
+      "value": 23.0
+    },
+    {
+      "rank": 16,
+      "town": "Canaan",
+      "value": 22.0
+    },
+    {
+      "rank": 17,
+      "town": "Suffield",
+      "value": 22.0
+    },
+    {
+      "rank": 18,
+      "town": "Pomfret",
+      "value": 21.0
+    },
+    {
+      "rank": 19,
+      "town": "Norwich",
+      "value": 19.6
+    },
+    {
+      "rank": 20,
+      "town": "East Haven",
+      "value": 18.3
+    },
+    {
+      "rank": 21,
+      "town": "East Windsor",
+      "value": 16.5
+    },
+    {
+      "rank": 22,
+      "town": "Hamden",
+      "value": 16.5
+    },
+    {
+      "rank": 23,
+      "town": "New London",
+      "value": 15.9
+    },
+    {
+      "rank": 24,
+      "town": "Danbury",
+      "value": 15.7
+    },
+    {
+      "rank": 25,
+      "town": "Derby",
+      "value": 15.7
+    },
+    {
+      "rank": 26,
+      "town": "Somers",
+      "value": 15.7
+    },
+    {
+      "rank": 27,
+      "town": "Putnam",
+      "value": 15.6
+    },
+    {
+      "rank": 28,
+      "town": "Kent",
+      "value": 15.1
+    },
+    {
+      "rank": 29,
+      "town": "Montville",
+      "value": 15.1
+    },
+    {
+      "rank": 30,
+      "town": "Deep River",
+      "value": 14.8
+    },
+    {
+      "rank": 31,
+      "town": "Norfolk",
+      "value": 14.7
+    },
+    {
+      "rank": 32,
+      "town": "Meriden",
+      "value": 13.5
+    },
+    {
+      "rank": 33,
+      "town": "Litchfield",
+      "value": 13.4
+    },
+    {
+      "rank": 34,
+      "town": "Rocky Hill",
+      "value": 13.3
+    },
+    {
+      "rank": 35,
+      "town": "East Haddam",
+      "value": 13.0
+    },
+    {
+      "rank": 36,
+      "town": "Fairfield",
+      "value": 13.0
+    },
+    {
+      "rank": 37,
+      "town": "Wallingford",
+      "value": 12.8
+    },
+    {
+      "rank": 38,
+      "town": "Washington",
+      "value": 12.8
+    },
+    {
+      "rank": 39,
+      "town": "Cheshire",
+      "value": 12.4
+    },
+    {
+      "rank": 40,
+      "town": "Ledyard",
+      "value": 11.9
+    },
+    {
+      "rank": 41,
+      "town": "North Stonington",
+      "value": 11.9
+    },
+    {
+      "rank": 42,
+      "town": "Torrington",
+      "value": 11.8
+    },
+    {
+      "rank": 43,
+      "town": "Watertown",
+      "value": 11.7
+    },
+    {
+      "rank": 44,
+      "town": "Killingly",
+      "value": 11.6
+    },
+    {
+      "rank": 45,
+      "town": "North Canaan",
+      "value": 11.6
+    },
+    {
+      "rank": 46,
+      "town": "Stamford",
+      "value": 11.5
+    },
+    {
+      "rank": 47,
+      "town": "Voluntown",
+      "value": 11.4
+    },
+    {
+      "rank": 48,
+      "town": "Simsbury",
+      "value": 11.3
+    },
+    {
+      "rank": 49,
+      "town": "Ashford",
+      "value": 11.2
+    },
+    {
+      "rank": 50,
+      "town": "Salisbury",
+      "value": 11.1
+    },
+    {
+      "rank": 51,
+      "town": "Bloomfield",
+      "value": 10.6
+    },
+    {
+      "rank": 52,
+      "town": "Winchester",
+      "value": 10.6
+    },
+    {
+      "rank": 53,
+      "town": "Hartland",
+      "value": 10.4
+    },
+    {
+      "rank": 54,
+      "town": "Sprague",
+      "value": 10.4
+    },
+    {
+      "rank": 55,
+      "town": "Tolland",
+      "value": 10.4
+    },
+    {
+      "rank": 56,
+      "town": "Vernon",
+      "value": 10.1
+    },
+    {
+      "rank": 57,
+      "town": "Scotland",
+      "value": 9.9
+    },
+    {
+      "rank": 58,
+      "town": "Enfield",
+      "value": 9.8
+    },
+    {
+      "rank": 59,
+      "town": "Stafford",
+      "value": 9.7
+    },
+    {
+      "rank": 60,
+      "town": "Woodbridge",
+      "value": 9.6
+    },
+    {
+      "rank": 61,
+      "town": "North Haven",
+      "value": 9.5
+    },
+    {
+      "rank": 62,
+      "town": "Greenwich",
+      "value": 9.4
+    },
+    {
+      "rank": 63,
+      "town": "Griswold",
+      "value": 9.4
+    },
+    {
+      "rank": 64,
+      "town": "Easton",
+      "value": 9.2
+    },
+    {
+      "rank": 65,
+      "town": "Westport",
+      "value": 9.2
+    },
+    {
+      "rank": 66,
+      "town": "Chaplin",
+      "value": 9.1
+    },
+    {
+      "rank": 67,
+      "town": "Hampton",
+      "value": 9.1
+    },
+    {
+      "rank": 68,
+      "town": "Avon",
+      "value": 9.0
+    },
+    {
+      "rank": 69,
+      "town": "Colebrook",
+      "value": 8.8
+    },
+    {
+      "rank": 70,
+      "town": "Ansonia",
+      "value": 8.7
+    },
+    {
+      "rank": 71,
+      "town": "Madison",
+      "value": 8.6
+    },
+    {
+      "rank": 72,
+      "town": "Ridgefield",
+      "value": 8.6
+    },
+    {
+      "rank": 73,
+      "town": "Newington",
+      "value": 8.4
+    },
+    {
+      "rank": 74,
+      "town": "Sharon",
+      "value": 8.4
+    },
+    {
+      "rank": 75,
+      "town": "Norwalk",
+      "value": 8.3
+    },
+    {
+      "rank": 76,
+      "town": "Redding",
+      "value": 8.2
+    },
+    {
+      "rank": 77,
+      "town": "Stratford",
+      "value": 8.2
+    },
+    {
+      "rank": 78,
+      "town": "Bristol",
+      "value": 8.1
+    },
+    {
+      "rank": 79,
+      "town": "North Branford",
+      "value": 8.1
+    },
+    {
+      "rank": 80,
+      "town": "Union",
+      "value": 8.1
+    },
+    {
+      "rank": 81,
+      "town": "Thomaston",
+      "value": 8.0
+    },
+    {
+      "rank": 82,
+      "town": "Southbury",
+      "value": 7.9
+    },
+    {
+      "rank": 83,
+      "town": "Branford",
+      "value": 7.8
+    },
+    {
+      "rank": 84,
+      "town": "Manchester",
+      "value": 7.8
+    },
+    {
+      "rank": 85,
+      "town": "Wethersfield",
+      "value": 7.8
+    },
+    {
+      "rank": 86,
+      "town": "Windsor",
+      "value": 7.8
+    },
+    {
+      "rank": 87,
+      "town": "Canton",
+      "value": 7.7
+    },
+    {
+      "rank": 88,
+      "town": "Orange",
+      "value": 7.4
+    },
+    {
+      "rank": 89,
+      "town": "Waterford",
+      "value": 7.3
+    },
+    {
+      "rank": 90,
+      "town": "Wilton",
+      "value": 7.3
+    },
+    {
+      "rank": 91,
+      "town": "Bridgewater",
+      "value": 7.2
+    },
+    {
+      "rank": 92,
+      "town": "Berlin",
+      "value": 7.1
+    },
+    {
+      "rank": 93,
+      "town": "Plainfield",
+      "value": 7.1
+    },
+    {
+      "rank": 94,
+      "town": "Stonington",
+      "value": 7.1
+    },
+    {
+      "rank": 95,
+      "town": "Darien",
+      "value": 7.0
+    },
+    {
+      "rank": 96,
+      "town": "Naugatuck",
+      "value": 7.0
+    },
+    {
+      "rank": 97,
+      "town": "Plainville",
+      "value": 7.0
+    },
+    {
+      "rank": 98,
+      "town": "Thompson",
+      "value": 7.0
+    },
+    {
+      "rank": 99,
+      "town": "Hebron",
+      "value": 6.9
+    },
+    {
+      "rank": 100,
+      "town": "New Canaan",
+      "value": 6.9
+    },
+    {
+      "rank": 101,
+      "town": "Oxford",
+      "value": 6.9
+    },
+    {
+      "rank": 102,
+      "town": "Clinton",
+      "value": 6.8
+    },
+    {
+      "rank": 103,
+      "town": "Cornwall",
+      "value": 6.8
+    },
+    {
+      "rank": 104,
+      "town": "Guilford",
+      "value": 6.8
+    },
+    {
+      "rank": 105,
+      "town": "Salem",
+      "value": 6.8
+    },
+    {
+      "rank": 106,
+      "town": "Lyme",
+      "value": 6.7
+    },
+    {
+      "rank": 107,
+      "town": "East Lyme",
+      "value": 6.6
+    },
+    {
+      "rank": 108,
+      "town": "Haddam",
+      "value": 6.6
+    },
+    {
+      "rank": 109,
+      "town": "Trumbull",
+      "value": 6.6
+    },
+    {
+      "rank": 110,
+      "town": "Weston",
+      "value": 6.6
+    },
+    {
+      "rank": 111,
+      "town": "Woodstock",
+      "value": 6.6
+    },
+    {
+      "rank": 112,
+      "town": "Beacon Falls",
+      "value": 6.5
+    },
+    {
+      "rank": 113,
+      "town": "Colchester",
+      "value": 6.5
+    },
+    {
+      "rank": 114,
+      "town": "Milford",
+      "value": 6.5
+    },
+    {
+      "rank": 115,
+      "town": "Old Lyme",
+      "value": 6.5
+    },
+    {
+      "rank": 116,
+      "town": "Chester",
+      "value": 6.4
+    },
+    {
+      "rank": 117,
+      "town": "Newtown",
+      "value": 6.4
+    },
+    {
+      "rank": 118,
+      "town": "Cromwell",
+      "value": 6.3
+    },
+    {
+      "rank": 119,
+      "town": "East Hampton",
+      "value": 6.3
+    },
+    {
+      "rank": 120,
+      "town": "Killingworth",
+      "value": 6.2
+    },
+    {
+      "rank": 121,
+      "town": "Middlebury",
+      "value": 6.2
+    },
+    {
+      "rank": 122,
+      "town": "Bethlehem",
+      "value": 6.1
+    },
+    {
+      "rank": 123,
+      "town": "Sterling",
+      "value": 6.1
+    },
+    {
+      "rank": 124,
+      "town": "Brooklyn",
+      "value": 6.0
+    },
+    {
+      "rank": 125,
+      "town": "Franklin",
+      "value": 6.0
+    },
+    {
+      "rank": 126,
+      "town": "Granby",
+      "value": 5.8
+    },
+    {
+      "rank": 127,
+      "town": "Preston",
+      "value": 5.8
+    },
+    {
+      "rank": 128,
+      "town": "Seymour",
+      "value": 5.7
+    },
+    {
+      "rank": 129,
+      "town": "Bethany",
+      "value": 5.5
+    },
+    {
+      "rank": 130,
+      "town": "Middlefield",
+      "value": 5.5
+    },
+    {
+      "rank": 131,
+      "town": "Monroe",
+      "value": 5.5
+    },
+    {
+      "rank": 132,
+      "town": "Portland",
+      "value": 5.5
+    },
+    {
+      "rank": 133,
+      "town": "Coventry",
+      "value": 5.4
+    },
+    {
+      "rank": 134,
+      "town": "Plymouth",
+      "value": 5.4
+    },
+    {
+      "rank": 135,
+      "town": "Ellington",
+      "value": 5.3
+    },
+    {
+      "rank": 136,
+      "town": "Old Saybrook",
+      "value": 5.3
+    },
+    {
+      "rank": 137,
+      "town": "Barkhamsted",
+      "value": 5.2
+    },
+    {
+      "rank": 138,
+      "town": "Bolton",
+      "value": 5.2
+    },
+    {
+      "rank": 139,
+      "town": "New Fairfield",
+      "value": 5.2
+    },
+    {
+      "rank": 140,
+      "town": "New Hartford",
+      "value": 5.1
+    },
+    {
+      "rank": 141,
+      "town": "Prospect",
+      "value": 5.1
+    },
+    {
+      "rank": 142,
+      "town": "Brookfield",
+      "value": 5.0
+    },
+    {
+      "rank": 143,
+      "town": "Columbia",
+      "value": 5.0
+    },
+    {
+      "rank": 144,
+      "town": "Wolcott",
+      "value": 5.0
+    },
+    {
+      "rank": 145,
+      "town": "Durham",
+      "value": 4.9
+    },
+    {
+      "rank": 146,
+      "town": "Lebanon",
+      "value": 4.9
+    },
+    {
+      "rank": 147,
+      "town": "Lisbon",
+      "value": 4.9
+    },
+    {
+      "rank": 148,
+      "town": "Roxbury",
+      "value": 4.9
+    },
+    {
+      "rank": 149,
+      "town": "Willington",
+      "value": 4.9
+    },
+    {
+      "rank": 150,
+      "town": "Woodbury",
+      "value": 4.9
+    },
+    {
+      "rank": 151,
+      "town": "Glastonbury",
+      "value": 4.8
+    },
+    {
+      "rank": 152,
+      "town": "Shelton",
+      "value": 4.8
+    },
+    {
+      "rank": 153,
+      "town": "Southington",
+      "value": 4.8
+    },
+    {
+      "rank": 154,
+      "town": "Morris",
+      "value": 4.7
+    },
+    {
+      "rank": 155,
+      "town": "Bethel",
+      "value": 4.6
+    },
+    {
+      "rank": 156,
+      "town": "Marlborough",
+      "value": 4.5
+    },
+    {
+      "rank": 157,
+      "town": "Andover",
+      "value": 4.0
+    },
+    {
+      "rank": 158,
+      "town": "Bozrah",
+      "value": 4.0
+    },
+    {
+      "rank": 159,
+      "town": "Canterbury",
+      "value": 4.0
+    },
+    {
+      "rank": 160,
+      "town": "Burlington",
+      "value": 3.9
+    },
+    {
+      "rank": 161,
+      "town": "Goshen",
+      "value": 3.9
+    },
+    {
+      "rank": 162,
+      "town": "Warren",
+      "value": 3.7
+    },
+    {
+      "rank": 163,
+      "town": "Essex",
+      "value": 3.6
+    },
+    {
+      "rank": 164,
+      "town": "Harwinton",
+      "value": 2.9
+    },
+    {
+      "rank": 165,
+      "town": "Sherman",
+      "value": 2.9
+    },
+    {
+      "rank": 166,
+      "town": "South Windsor",
+      "value": 2.9
+    },
+    {
+      "rank": 167,
+      "town": "East Granby",
+      "value": 2.4
+    },
+    {
+      "rank": 168,
+      "town": "East Hartford",
+      "value": 2.2
+    },
+    {
+      "rank": 169,
+      "town": "West Hartford",
+      "value": 1.7
+    }
+  ]
+}

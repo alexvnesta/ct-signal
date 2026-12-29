@@ -6,12 +6,22 @@
   "items": [
     {
       "_tags": [
+        "local-finance"
+      ],
+      "content_text": "Mansfield had 60.1% of its total property assessment listed as tax-exempt in 2023, the highest of 169 Connecticut towns (statewide median: 7.8%).",
+      "date_published": "2026-12-29T15:51:05+00:00",
+      "id": "https://ctsignal.org/story/06a9b9f00dfa",
+      "title": "Where is the largest share of Connecticut property tax-exempt?",
+      "url": "https://ctsignal.org/story/06a9b9f00dfa"
+    },
+    {
+      "_tags": [
         "weather"
       ],
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 137881,
+          "size_in_bytes": 138091,
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
