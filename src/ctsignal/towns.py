@@ -981,6 +981,15 @@ def compare_data(data: dict, cards: list[dict] | None = None) -> dict:
                 if s in by_slug:
                     by_slug[s]["exempt"] = r.get("value")
                     by_slug[s]["exempt_r"] = r.get("rank")
+        elif ind == "municipal_debt_per_capita":
+            meta["debt_yr"] = str(av.get("date") or "")
+            meta["state_debt"] = av.get("state")
+            meta["debt_n"] = av.get("n") or len(trows)
+            for r in trows:
+                s = re.sub(r"[^a-z0-9]+", "-", str(r.get("town") or "").lower()).strip("-")
+                if s in by_slug:
+                    by_slug[s]["debt"] = r.get("value")
+                    by_slug[s]["debt_r"] = r.get("rank")
         elif ind == "grand_list_growth":
             meta["gl_yr"] = str(av.get("date") or "")
             meta["gl_n"] = av.get("n") or len(trows)
@@ -1114,6 +1123,12 @@ _COMPARE_JS = r"""<script>
         sub: "OPM Municipal Fiscal Indicators, grand list year",
         bench: M.state_exempt!=null ? M.state_exempt.toFixed(1)+"% (median)" : "\u2014",
         cell: function(t){ return '<span class="cm-val">'+(t.exempt!=null?t.exempt.toFixed(1)+"%":"\u2014")+'</span><span class="cm-rk">'+rk(t.exempt_r, M.exempt_n)+'</span>'; }
+      },
+      {
+        label: "Bonded debt per resident (FY"+(M.debt_yr||"2023")+")",
+        sub: "OPM bonded long-term debt / state population estimate",
+        bench: M.state_debt!=null ? usd(M.state_debt)+" (median)" : "\u2014",
+        cell: function(t){ return '<span class="cm-val">'+usd(t.debt)+'</span><span class="cm-rk">'+rk(t.debt_r, M.debt_n)+'</span>'; }
       },
       {
         label: "New housing permits ("+(M.permits_yr||"2025")+")",

@@ -50,12 +50,14 @@ tested PR per week** for ~2 minutes of human review.
 
 ### P1 — High-Impact Connecticut Datasets (Keyless / Public APIs)
 
-- [ ] **Municipal Long-Term Debt per Capita**
-  - *Why:* Major CT local-finance measure. Probed 2026-12-29: `xgef-f6jp`
-    has **no** debt or bond metric. The inputs live in sibling OPM dataset
-    `ej6f-y2wf` (`bonded_long_term_debt`,
-    `population_state_dept_of_public_health`, 2023); needs a new adapter
-    with a join and division rather than YAML alone.
+- [x] **Municipal Long-Term Debt per Capita (`ej6f-y2wf`)** — shipped 2026-12-29.
+  - New `socrata.debt_per_capita` adapter divides
+    `bonded_long_term_debt` by `population_state_dept_of_public_health`,
+    excludes the parenthetical Groton (City) sub-entity, and yields 169
+    towns (West Hartford $7,023 highest, statewide town median $1,741,
+    FY ending 2023). Fixture test in `tests/test_reliability.py`, rows on
+    `/story/f38a0fb3572a`, `/indicator/municipal_debt_per_capita`, every
+    `/town/*` file and `/compare`.
 - [x] **Tax-Exempt Property Share by Town (`xgef-f6jp`, `Tax exempt property as a percent of total`)** — shipped 2026-12-29.
   - Adapter now supports `scale`/`precision` (OPM stores 0–1 fractions),
     fixture test in `tests/test_reliability.py`, 169 towns verified

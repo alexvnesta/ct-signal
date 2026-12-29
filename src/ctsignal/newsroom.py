@@ -555,6 +555,7 @@ _TOWN_TABLE = {
     "home_sales_price": ("value", "Median single-family sale price", "usd"),
     "school_spending_per_pupil": ("value", "Education spending per pupil", "usd"),
     "tax_exempt_share": ("value", "Tax-exempt share of assessment", "pct1"),
+    "municipal_debt_per_capita": ("value", "Bonded long-term debt per resident", "usd"),
 }
 
 
@@ -2412,10 +2413,27 @@ def _town_lede(town: str, pieces: dict, rec: dict | None,
 
     Each sentence names its own dataset and vintage, so the lede never
     implies that a grand-list year, a mill-rate year and a Census five-year
-    estimate came from one file.
+    estimate came from one file. The mill rate opens the paragraph because
+    "<town> CT mill rate" is the question readers and search engines ask.
     """
     from . import towns as _tw
     parts = []
+    mr = pieces.get("mill_rates")
+    if mr:
+        row, card = mr
+        av = card.get("answer_values", {})
+        fy = str(av.get("date", "")).replace("FY", "")
+        rate = row.get("rate")
+        vs = row.get("vs_state")
+        n = av.get("n") or len(card.get("towns") or [])
+        if rate is not None:
+            s = (f"{_ESC(town)}, CT's FY{fy} mill rate is {rate:.2f} mills "
+                 "per $1,000 of taxable value")
+            if row.get("rank") and n:
+                s += f", {_tw._ord(row['rank'])}-highest of {n} Connecticut towns"
+            elif vs is not None:
+                s += f", {vs:.2f}× the statewide average"
+            parts.append(s + ".")
     gl = pieces.get("grand_list_growth") or pieces.get("equalized_grand_list")
     if gl:
         row, card = gl
@@ -2424,23 +2442,10 @@ def _town_lede(town: str, pieces: dict, rec: dict | None,
         rank = row.get("rank")
         if pct is not None:
             verb = "grew" if pct >= 0 else "fell"
-            s = (f"{_ESC(town)}'s net grand list {verb} {abs(pct):.1f}% "
+            s = (f"Its net grand list {verb} {abs(pct):.1f}% "
                  "between the latest two assessment rolls")
             if rank and n:
                 s += f", {_tw._ord(rank)}-highest of {n} Connecticut places"
-            parts.append(s + ".")
-    mr = pieces.get("mill_rates")
-    if mr:
-        row, card = mr
-        av = card.get("answer_values", {})
-        fy = str(av.get("date", "")).replace("FY", "")
-        rate = row.get("rate")
-        vs = row.get("vs_state")
-        if rate is not None:
-            s = (f"Its FY{fy} mill rate is {rate:.2f} mills per $1,000 of "
-                 "taxable value")
-            if vs is not None:
-                s += f", {vs:.2f}× the statewide average"
             parts.append(s + ".")
     hs = pieces.get("home_sales_price")
     if hs:
@@ -2465,6 +2470,48 @@ def _town_lede(town: str, pieces: dict, rec: dict | None,
     if not parts:
         return ""
     return f'<p class="townlede">{" ".join(parts)}</p>'
+
+
+def _town_nearby_html(town: str, pieces: dict) -> str:
+    """Six towns with the closest mill rates. Gives each of the 169 town
+    files a useful route to its peers instead of dead-ending at /towns."""
+    from . import towns as _tw
+    mr = pieces.get("mill_rates")
+    if not mr:
+        return ""
+    row, card = mr
+    av = card.get("answer_values") or {}
+    fy = str(av.get("date") or "FY2027")
+    rate = row.get("rate")
+    if rate is None:
+        return ""
+    peers = []
+    for r in card.get("towns") or []:
+        name = str(r.get("town") or "")
+        val = r.get("rate")
+        if not name or name == town or val is None:
+            continue
+        peers.append((abs(float(val) - float(rate)), r))
+    peers.sort(key=lambda pair: (pair[0], str(pair[1]["town"])))
+    rows = []
+    for _, peer in peers[:6]:
+        name = str(peer["town"])
+        rk = (f"{_tw._ord(peer['rank'])}-highest"
+              if isinstance(peer.get("rank"), int) else "\u2014")
+        rows.append(
+            f'<tr><td><a href="/town/{_ESC(_slug(name))}">{_ESC(name)}</a></td>'
+            f'<td>{float(peer["rate"]):.2f} mills</td>'
+            f'<td>{rk}</td></tr>')
+    return (
+        f'<div class="card"><h2 class="label">Towns with similar {fy} mill rates</h2>'
+        '<div class="tablewrap"><table class="datatable"><thead><tr>'
+        '<th scope="col">Town</th><th scope="col" class="num">Real property</th>'
+        '<th scope="col" class="num">Statewide rank</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+        '<p class="meta">Closest real-property mill rates to '
+        f'{_ESC(town)} ({rate:.2f} mills). '
+        f'<a href="/indicator/mill_rates">Full {fy} mill-rate ranking</a> '
+        '· <a href="/towns">all 169 towns</a>.</p></div>')
 
 
 def _town_related_html(pieces: dict) -> str:
@@ -2589,6 +2636,11 @@ def _town_share_bar_html(town: str, slug: str, pieces: dict,
         row, card = te
         yr = str((card.get("answer_values") or {}).get("date") or "")
         lines.append(f"- {yr} tax-exempt share of property assessment: {row['value']:.1f}%")
+    debt = pieces.get("municipal_debt_per_capita")
+    if debt:
+        row, card = debt
+        yr = str((card.get("answer_values") or {}).get("date") or "")
+        lines.append(f"- FY{yr} bonded long-term debt per resident: ${row['value']:,.0f}")
     if rec and rec.get("income") is not None:
         lines.append(
             f"- Median household income: ${rec['income']:,.0f} "
@@ -2971,6 +3023,28 @@ def town_html(town: str, pieces: dict) -> str:
                f'<td>{st:.1f}%</td></tr>' if st is not None else '')
             + '</tbody></table>')
         facts.append(f'tax-exempt share {row["value"]:.1f}%')
+    debt = pieces.get("municipal_debt_per_capita")
+    if debt:
+        row, card = debt
+        av = card.get("answer_values") or {}
+        yr = str(av.get("date") or "")
+        n = av.get("n") or len(card.get("towns") or [])
+        st = av.get("state")
+        sections.append(
+            '<h2>Municipal debt per resident</h2>'
+            f'<p class="sub">Bonded long-term debt divided by the state '
+            f'population estimate (OPM Municipal Fiscal Indicators, '
+            f'fiscal year ending {esc(yr)}) via '
+            f'<a href="/story/{card["id"]}">this story</a>.</p>'
+            '<table class="towntab"><tbody>'
+            f'<tr><td>Bonded long-term debt per resident (FY{esc(yr)})</td>'
+            f'<td>${row["value"]:,.0f}</td></tr>'
+            f'<tr><td>Rank among {n} Connecticut towns (1 = highest)</td>'
+            f'<td>{_towns._ord(row["rank"])}-highest of {n}</td></tr>'
+            + (f'<tr><td>Statewide town median (FY{esc(yr)})</td>'
+               f'<td>${st:,.0f}</td></tr>' if st is not None else '')
+            + '</tbody></table>')
+        facts.append(f'bonded debt ${row["value"]:,.0f}/resident')
     if not sections:
         return ""
     tslug = _slug(town)
@@ -2986,6 +3060,7 @@ own source. Know where you live.</p>
 {_town_lede(town, pieces, rec, snap)}
 {''.join(sections)}
 {acs}
+{_town_nearby_html(town, pieces)}
 {_town_related_html(pieces)}
 <p class="meta">Dataset citations and the literal queries live on the linked
 stories; errors are corrected publicly.</p>
@@ -3005,7 +3080,8 @@ stories; errors are corrected publicly.</p>
     hs = pieces.get("home_sales_price")
     fy_lbl = str((mr[1].get("answer_values") or {}).get("date") or "FY2027") if mr else ""
     if mr and fy_lbl:
-        title = f"{town}, CT: {fy_lbl} Mill Rate, Property Tax & Home Sales · CT Signal"
+        title = (f"{town}, CT Mill Rate {fy_lbl} ({mr[0]['rate']:.2f} mills) "
+                 "& Property Tax · CT Signal")
     else:
         title = f"{town}, CT: Property Tax, Home Sales & Census Data · CT Signal"
     seo_bits = []

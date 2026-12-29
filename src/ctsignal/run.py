@@ -177,6 +177,9 @@ def _answer_local(proposal: dict, item: dict | None, demo: bool) -> dict | None:
     elif answerer == "fiscal_metric":
         result = socrata.fiscal_metric(cfg)
         build = cards.from_local_rank
+    elif answerer == "debt_per_capita":
+        result = socrata.debt_per_capita(cfg)
+        build = cards.from_local_rank
     else:
         fixture = None
         fx_path = config.FIXTURES_DIR / "grand_list.json"
@@ -392,6 +395,7 @@ def _job_for(ind: dict) -> str:
     if (ind.get("socrata_id")
             or ind.get("answerer") in ("mill_rates", "housing_permits",
                                        "home_sales", "fiscal_metric",
+                                       "debt_per_capita",
                                        "town_metric_growth")):
         return "socrata"
     return "fred"

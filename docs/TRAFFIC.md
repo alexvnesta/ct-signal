@@ -123,3 +123,16 @@ legacy redirects (`/methodology`, `/sources`, `/story/a9f3ddd2243a`,
 - **Canonical cleanup is now a 301, not a 200 + canonical.** `/towns.html`
   alone had 154 impressions in 3 months while marked not indexed; Google
   should now consolidate those onto `/towns`.
+
+### Town-page SEO pass (2026-12-29)
+
+Google's snippet for `/town/manchester` opened with the grand-list sentence
+even though the query was `manchester ct mill rate`. Changed town `<title>`
+to include the exact FY2027 rate (`Manchester, CT Mill Rate FY2027 (41.00
+mills) & Property Tax · CT Signal`), moved the mill-rate sentence to the
+front of the lede, and added a "Towns with similar FY2027 mill rates" block
+with six peer-town links on every `/town/*` file. Also added two new
+local-finance datasets (tax-exempt property share, bonded debt per
+resident) to town files and `/compare`. Measure in 2–4 weeks: GSC
+position/CTR on `<town> ct mill rate` queries and Vercel `/town/*`
+pageviews.

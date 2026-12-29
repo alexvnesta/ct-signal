@@ -48,21 +48,21 @@ indicators:
       not a scorecard for safety; it still tells a reader where public-safety
       resources and court caseloads are concentrated.
   grand_list_growth:
-    related: [equalized_grand_list, mill_rates, tax_exempt_share]
+    related: [equalized_grand_list, mill_rates, municipal_debt_per_capita]
     why: >-
       The grand list is the taxable base a town levies against. When it grows,
       a town can raise the same revenue at a lower mill rate, or keep the rate
       and collect more. Fast growth changes who pays and how much a budget
       actually costs each property.
   equalized_grand_list:
-    related: [grand_list_growth, mill_rates, tax_exempt_share]
+    related: [grand_list_growth, mill_rates, municipal_debt_per_capita]
     why: >-
       Equalized assessments put towns on the same assessment ratio, so growth
       describes a town's taxable base rather than a quirk of local assessing.
       A fast-growing base can fund services without a rate increase, but it
       also raises the question of who is bearing the new value.
   mill_rates:
-    related: [equalized_grand_list, school_spending_per_pupil, tax_exempt_share]
+    related: [equalized_grand_list, school_spending_per_pupil, municipal_debt_per_capita]
     why: >-
       The mill rate is the multiplier on assessed value, the step that turns
       a town budget into a property bill. Rates alone can mislead because
@@ -81,7 +81,7 @@ indicators:
       survey estimates or asking prices. Comparing town medians shows where
       demand is concentrated while filtering out one-off outlier sales.
   school_spending_per_pupil:
-    related: [mill_rates, equalized_grand_list, tax_exempt_share]
+    related: [mill_rates, equalized_grand_list, municipal_debt_per_capita]
     why: >-
       Public schools make up the largest share of most Connecticut municipal
       budgets. Per-pupil spending reflects both local tax capacity and fixed
@@ -148,12 +148,20 @@ indicators:
       national rate because Connecticut's mix of industries, workers, and
       commuting patterns differs from the country's.
   tax_exempt_share:
-    related: [mill_rates, grand_list_growth, school_spending_per_pupil]
+    related: [mill_rates, grand_list_growth, municipal_debt_per_capita]
     why: >-
       Tax-exempt property — colleges, hospitals, houses of worship, state and
       municipal buildings — sits on the grand list but produces no property
       tax. A high share shifts the tax base onto the remaining taxable
       property; it does not by itself say whether a town's taxes are high.
+  municipal_debt_per_capita:
+    related: [mill_rates, grand_list_growth, tax_exempt_share]
+    why: >-
+      Bonded long-term debt is money a town has borrowed for capital projects
+      and still owes. Dividing by population puts towns of different sizes on
+      the same footing, but a high figure is not automatically a problem:
+      debt service depends on interest rates, repayment terms, and the
+      taxable base carrying it.
 
 # Evergreen desk explainers. Each desk page opens with one of these so a
 # reader arriving from a single story can see what the desk measures before

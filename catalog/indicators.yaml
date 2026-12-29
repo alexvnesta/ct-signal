@@ -211,6 +211,22 @@ local:
     answer: "{top_town} had {value} of its total property assessment listed as tax-exempt in {latest_year}, the highest of {n} Connecticut towns (statewide median: {state})."
     validated: "row-verified 2026-12-29 (169 towns, Report Edition 2019-2023, grand list year 2023; OPM stores fractions, scaled by 100)"
 
+  - id: municipal_debt_per_capita
+    topic: local-finance
+    socrata_id: ej6f-y2wf
+    answerer: debt_per_capita
+    unit: USD
+    prefix: "$"
+    columns:
+      socrata_id: ej6f-y2wf
+      debt_column: bonded_long_term_debt
+      population_column: population_state_dept_of_public_health
+    question: Which Connecticut towns carry the most bonded debt per resident?
+    chart_label: Bonded long-term debt per resident
+    keywords: [municipal debt, bonded debt, town debt per capita, local borrowing, municipal finance, bond rating]
+    answer: "At the end of fiscal {latest_year}, {top_town} carried ${value} in bonded long-term debt per resident, the highest of {n} Connecticut towns (statewide town median: ${state})."
+    validated: "row-verified 2026-12-29 (169 towns, fiscal year end 2023, CT OPM ej6f-y2wf; bonded_long_term_debt / population_state_dept_of_public_health)"
+
 # The national weather Connecticut lives in. These series have no state
 # breakdown, so the cards say "US" in the answer instead of faking a
 # Connecticut angle; the trend chart is the picture and the superlative is

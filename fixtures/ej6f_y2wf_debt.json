@@ -1,0 +1,10 @@
+{
+  "latest_year": 2023,
+  "rows": [
+    {"town": "WEST HARTFORD", "bonded_long_term_debt": "350000000", "population_state_dept_of_public_health": "49800"},
+    {"town": "COLEBROOK", "bonded_long_term_debt": "0", "population_state_dept_of_public_health": "1400"},
+    {"town": "GROTON", "bonded_long_term_debt": "100567784", "population_state_dept_of_public_health": "37878"},
+    {"town": "GROTON (CITY)", "bonded_long_term_debt": "1830000", "population_state_dept_of_public_health": null},
+    {"town": "STATEWIDE", "bonded_long_term_debt": null, "population_state_dept_of_public_health": null}
+  ]
+}

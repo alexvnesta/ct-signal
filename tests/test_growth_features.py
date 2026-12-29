@@ -376,7 +376,7 @@ class TestSeoSignals(unittest.TestCase):
     def test_town_and_directory_titles_target_ct_search_intent(self):
         import re as _re
         hartford = (ROOT / "town" / "hartford" / "index.html").read_text()
-        self.assertIn("<title>Hartford, CT: FY2027 Mill Rate, Property Tax &amp; Home Sales · CT Signal</title>", hartford)
+        self.assertIn("<title>Hartford, CT Mill Rate FY2027 (69.95 mills) &amp; Property Tax · CT Signal</title>", hartford)
         m = _re.search(r'<meta name="description" content="([^"]+)"', hartford)
         self.assertIsNotNone(m)
         self.assertIn("69.95", m.group(1))
@@ -384,6 +384,21 @@ class TestSeoSignals(unittest.TestCase):
         self.assertLessEqual(len(m.group(1)), 175)
         self.assertIn("Mill Rates, Property Tax", (ROOT / "compare.html").read_text())
         self.assertIn("Mill Rates, Home Prices", (ROOT / "towns.html").read_text())
+
+    def test_town_files_link_to_peer_towns(self):
+        import re as _re
+        hartford = (ROOT / "town" / "hartford" / "index.html").read_text()
+        self.assertIn("Towns with similar FY2027 mill rates", hartford)
+        peers = set(_re.findall(r'href="/town/([a-z0-9-]+)"', hartford))
+        self.assertGreaterEqual(len(peers), 4)
+        self.assertNotIn("hartford", peers)
+        self.assertTrue(self._lede_leads_with_mill_rate(hartford))
+
+    @staticmethod
+    def _lede_leads_with_mill_rate(html: str) -> bool:
+        import re as _re
+        m = _re.search(r'<p class="townlede">(.*?)</p>', html, _re.S)
+        return bool(m and "mill rate" in m.group(1)[:120])
 
 
 class TestSearchMatchedUpgrades(unittest.TestCase):

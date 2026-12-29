@@ -156,6 +156,26 @@ class TestFiscalMetricScaling(unittest.TestCase):
         self.assertIn("Mansfield had 60.1%", card["answer_text"])
         self.assertIn("statewide median: 33.5%", card["answer_text"])
 
+    def test_debt_per_capita_divides_and_filters_sub_entities(self):
+        fx = json.loads((ROOT / "fixtures" / "ej6f_y2wf_debt.json").read_text())
+        cfg = {"id": "municipal_debt_per_capita", "socrata_id": "ej6f-y2wf",
+               "unit": "USD", "prefix": "$",
+               "debt_column": "bonded_long_term_debt",
+               "population_column": "population_state_dept_of_public_health",
+               "topic": "local-finance",
+               "question": "Which Connecticut towns carry the most bonded debt per resident?",
+               "answer": "At the end of fiscal {latest_year}, {top_town} carried ${value} "
+                         "in bonded long-term debt per resident, the highest of {n} "
+                         "Connecticut towns (statewide town median: ${state})."}
+        res = socrata.debt_per_capita(cfg, fixture=fx)
+        self.assertEqual(res["n"], 3)
+        self.assertEqual(res["top"], {"town": "West Hartford", "value": 7028})
+        self.assertEqual(res["state_value"], 2655)
+        card = card_builder.from_local_rank(
+            cfg, {"question_override": cfg["question"]}, res)
+        self.assertIn("West Hartford carried $7,028", card["answer_text"])
+        self.assertIn("statewide town median: $2,655", card["answer_text"])
+
 
 if __name__ == "__main__":
     unittest.main()

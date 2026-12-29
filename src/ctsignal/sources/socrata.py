@@ -506,3 +506,69 @@ def fiscal_metric(cfg: dict, fixture: dict | None = None) -> dict | None:
             f"$where=metric='{metric}' AND year='{latest_year}' ({edition}; {len(scored)} towns)"
         ),
     }
+
+
+def debt_per_capita(cfg: dict, fixture: dict | None = None) -> dict | None:
+    """Bonded long-term debt per resident by Connecticut town (ej6f-y2wf).
+
+    OPM publishes the debt stock and the state health department's population
+    estimate as separate columns; the per-resident figure is a division, not
+    a field in the dataset. Parenthetical sub-entities (e.g. Groton (City))
+    and rows without a population are excluded, leaving the 169 towns.
+    """
+    sid = cfg.get("socrata_id", "ej6f-y2wf")
+    debt_col = cfg.get("debt_column", "bonded_long_term_debt")
+    pop_col = cfg.get("population_column", "population_state_dept_of_public_health")
+    if fixture is not None:
+        latest_year = int(fixture["latest_year"])
+        raw = fixture["rows"]
+    else:
+        years = rows(sid, **{
+            "$select": "fiscal_year_end,count(*) as n",
+            "$group": "fiscal_year_end",
+            "$order": "fiscal_year_end DESC",
+            "$limit": "5",
+        })
+        pick = next((r for r in years
+                     if str(r.get("fiscal_year_end", "")).isdigit()
+                     and int(r.get("n") or 0) >= 100), None)
+        if not pick:
+            return None
+        latest_year = int(pick["fiscal_year_end"])
+        raw = rows(sid, **{"$where": f"fiscal_year_end='{latest_year}'"})
+    scored: dict[str, float] = {}
+    for r in raw:
+        t = str(r.get("town") or "").strip()
+        if not _is_municipality(t) or "(" in t:
+            continue
+        try:
+            debt = float(r[debt_col])
+            pop = float(r[pop_col])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if debt < 0 or pop <= 0:
+            continue
+        scored[_canonical_town(t)] = round(debt / pop)
+    if not scored:
+        return None
+    ordered = sorted(scored.items(), key=lambda pair: (-pair[1], pair[0]))
+    state_med = round(statistics.median(v for _, v in ordered))
+    top_town, top_val = ordered[0]
+    return {
+        "latest_year": latest_year,
+        "n": len(ordered),
+        "state_value": state_med,
+        "top": {"town": top_town, "value": top_val},
+        "rows": [
+            {"state": t, "value": v, "rank": i + 1, "highlight": i == 0}
+            for i, (t, v) in enumerate(ordered[:10])
+        ],
+        "all": [
+            {"town": t, "value": v, "rank": i + 1}
+            for i, (t, v) in enumerate(ordered)
+        ],
+        "query": (
+            f"GET /resource/{sid}.json $where=fiscal_year_end='{latest_year}' "
+            f"({debt_col} / {pop_col}; {len(ordered)} towns)"
+        ),
+    }
