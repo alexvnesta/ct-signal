@@ -1,0 +1,1107 @@
+{
+  "answer_text": "At the end of fiscal 2023, West Hartford carried $7,023 in bonded long-term debt per resident, the highest of 169 Connecticut towns (statewide town median: $1,741).",
+  "answer_values": {
+    "date": "2023",
+    "n": 169,
+    "state": 1741,
+    "top": {
+      "town": "West Hartford",
+      "value": 7023
+    }
+  },
+  "cache": false,
+  "chart": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+    "autosize": {
+      "contains": "padding"
+    },
+    "background": "transparent",
+    "config": {
+      "axis": {
+        "domainColor": "#b8b2a6",
+        "gridColor": "#e4dfd3",
+        "labelColor": "#4c5a68",
+        "labelFontSize": 12,
+        "tickColor": "#b8b2a6",
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
+      },
+      "legend": {
+        "labelColor": "#4c5a68",
+        "labelFontSize": 12,
+        "symbolStrokeWidth": 0,
+        "titleColor": "#4c5a68",
+        "titleFontSize": 12
+      },
+      "title": {
+        "color": "#1c2733",
+        "fontSize": 14,
+        "subtitleColor": "#66717e",
+        "subtitleFontSize": 12
+      },
+      "view": {
+        "continuousHeight": 300,
+        "continuousWidth": 300,
+        "strokeWidth": 0
+      }
+    },
+    "data": {
+      "values": [
+        {
+          "highlight": true,
+          "rank": 1,
+          "state": "West Hartford",
+          "value": 7023
+        },
+        {
+          "highlight": false,
+          "rank": 2,
+          "state": "New Fairfield",
+          "value": 6405
+        },
+        {
+          "highlight": false,
+          "rank": 3,
+          "state": "Brookfield",
+          "value": 6300
+        },
+        {
+          "highlight": false,
+          "rank": 4,
+          "state": "Bridgeport",
+          "value": 5803
+        },
+        {
+          "highlight": false,
+          "rank": 5,
+          "state": "Darien",
+          "value": 5423
+        },
+        {
+          "highlight": false,
+          "rank": 6,
+          "state": "New Haven",
+          "value": 5182
+        },
+        {
+          "highlight": false,
+          "rank": 7,
+          "state": "Hamden",
+          "value": 5172
+        },
+        {
+          "highlight": false,
+          "rank": 8,
+          "state": "Stratford",
+          "value": 5087
+        },
+        {
+          "highlight": false,
+          "rank": 9,
+          "state": "South Windsor",
+          "value": 5054
+        },
+        {
+          "highlight": false,
+          "rank": 10,
+          "state": "Farmington",
+          "value": 4799
+        }
+      ]
+    },
+    "height": 250,
+    "layer": [
+      {
+        "encoding": {
+          "color": {
+            "field": "highlight",
+            "legend": null,
+            "scale": {
+              "domain": [
+                true,
+                false
+              ],
+              "range": [
+                "#d9772b",
+                "#b9b3a6"
+              ]
+            },
+            "type": "nominal"
+          },
+          "tooltip": [
+            {
+              "field": "state",
+              "title": "Town",
+              "type": "nominal"
+            },
+            {
+              "field": "value",
+              "title": "Bonded long-term debt per resident, 2023 (top 10 towns)",
+              "type": "quantitative"
+            },
+            {
+              "field": "rank",
+              "title": "Rank",
+              "type": "quantitative"
+            }
+          ],
+          "x": {
+            "axis": {
+              "format": "$,.0f",
+              "grid": false
+            },
+            "field": "value",
+            "scale": {
+              "domain": [
+                0,
+                8287.14
+              ],
+              "nice": true
+            },
+            "title": "USD",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "state",
+            "sort": [
+              "West Hartford",
+              "New Fairfield",
+              "Brookfield",
+              "Bridgeport",
+              "Darien",
+              "New Haven",
+              "Hamden",
+              "Stratford",
+              "South Windsor",
+              "Farmington"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "cornerRadiusEnd": 2,
+          "tooltip": false,
+          "type": "bar"
+        }
+      },
+      {
+        "encoding": {
+          "color": {
+            "field": "highlight",
+            "legend": null,
+            "scale": {
+              "domain": [
+                true,
+                false
+              ],
+              "range": [
+                "#1c2733",
+                "#4c5a68"
+              ]
+            },
+            "type": "nominal"
+          },
+          "text": {
+            "field": "value",
+            "format": "$,.0f",
+            "type": "quantitative"
+          },
+          "x": {
+            "field": "value",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "state",
+            "sort": [
+              "West Hartford",
+              "New Fairfield",
+              "Brookfield",
+              "Bridgeport",
+              "Darien",
+              "New Haven",
+              "Hamden",
+              "Stratford",
+              "South Windsor",
+              "Farmington"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "align": "left",
+          "baseline": "middle",
+          "dx": 5,
+          "fontSize": 11,
+          "fontWeight": 600,
+          "type": "text"
+        }
+      }
+    ],
+    "title": {
+      "subtitle": "West Hartford highlighted",
+      "text": "Bonded long-term debt per resident, 2023 (top 10 towns)"
+    },
+    "width": "container"
+  },
+  "chart_kind": "rank_strip",
+  "citations": [
+    "https://data.ct.gov/d/ej6f-y2wf"
+  ],
+  "generated_at": "2026-12-29T17:12:06+00:00",
+  "headline": null,
+  "id": "f38a0fb3572a",
+  "indicator": "municipal_debt_per_capita",
+  "query": "GET /resource/ej6f-y2wf.json $where=fiscal_year_end='2023' (bonded_long_term_debt / population_state_dept_of_public_health; 169 towns)",
+  "question": "Which Connecticut towns carry the most bonded debt per resident?",
+  "stream": "local",
+  "topic": "local-finance",
+  "towns": [
+    {
+      "rank": 1,
+      "town": "West Hartford",
+      "value": 7023
+    },
+    {
+      "rank": 2,
+      "town": "New Fairfield",
+      "value": 6405
+    },
+    {
+      "rank": 3,
+      "town": "Brookfield",
+      "value": 6300
+    },
+    {
+      "rank": 4,
+      "town": "Bridgeport",
+      "value": 5803
+    },
+    {
+      "rank": 5,
+      "town": "Darien",
+      "value": 5423
+    },
+    {
+      "rank": 6,
+      "town": "New Haven",
+      "value": 5182
+    },
+    {
+      "rank": 7,
+      "town": "Hamden",
+      "value": 5172
+    },
+    {
+      "rank": 8,
+      "town": "Stratford",
+      "value": 5087
+    },
+    {
+      "rank": 9,
+      "town": "South Windsor",
+      "value": 5054
+    },
+    {
+      "rank": 10,
+      "town": "Farmington",
+      "value": 4799
+    },
+    {
+      "rank": 11,
+      "town": "New Canaan",
+      "value": 4786
+    },
+    {
+      "rank": 12,
+      "town": "North Stonington",
+      "value": 4777
+    },
+    {
+      "rank": 13,
+      "town": "Norwich",
+      "value": 4719
+    },
+    {
+      "rank": 14,
+      "town": "Naugatuck",
+      "value": 4625
+    },
+    {
+      "rank": 15,
+      "town": "Wilton",
+      "value": 4352
+    },
+    {
+      "rank": 16,
+      "town": "Guilford",
+      "value": 4291
+    },
+    {
+      "rank": 17,
+      "town": "New Britain",
+      "value": 4255
+    },
+    {
+      "rank": 18,
+      "town": "Woodbury",
+      "value": 4174
+    },
+    {
+      "rank": 19,
+      "town": "North Haven",
+      "value": 4028
+    },
+    {
+      "rank": 20,
+      "town": "Westport",
+      "value": 4016
+    },
+    {
+      "rank": 21,
+      "town": "Norwalk",
+      "value": 4015
+    },
+    {
+      "rank": 22,
+      "town": "East Lyme",
+      "value": 3880
+    },
+    {
+      "rank": 23,
+      "town": "Rocky Hill",
+      "value": 3725
+    },
+    {
+      "rank": 24,
+      "town": "Clinton",
+      "value": 3704
+    },
+    {
+      "rank": 25,
+      "town": "Waterbury",
+      "value": 3703
+    },
+    {
+      "rank": 26,
+      "town": "New London",
+      "value": 3597
+    },
+    {
+      "rank": 27,
+      "town": "Cheshire",
+      "value": 3538
+    },
+    {
+      "rank": 28,
+      "town": "Stonington",
+      "value": 3396
+    },
+    {
+      "rank": 29,
+      "town": "Milford",
+      "value": 3383
+    },
+    {
+      "rank": 30,
+      "town": "Fairfield",
+      "value": 3279
+    },
+    {
+      "rank": 31,
+      "town": "Thomaston",
+      "value": 3277
+    },
+    {
+      "rank": 32,
+      "town": "Oxford",
+      "value": 3255
+    },
+    {
+      "rank": 33,
+      "town": "Hartford",
+      "value": 3243
+    },
+    {
+      "rank": 34,
+      "town": "Bethlehem",
+      "value": 3176
+    },
+    {
+      "rank": 35,
+      "town": "East Hampton",
+      "value": 3155
+    },
+    {
+      "rank": 36,
+      "town": "Ridgefield",
+      "value": 3144
+    },
+    {
+      "rank": 37,
+      "town": "Waterford",
+      "value": 3117
+    },
+    {
+      "rank": 38,
+      "town": "Windsor Locks",
+      "value": 3105
+    },
+    {
+      "rank": 39,
+      "town": "Bethel",
+      "value": 3075
+    },
+    {
+      "rank": 40,
+      "town": "Southington",
+      "value": 3072
+    },
+    {
+      "rank": 41,
+      "town": "Middletown",
+      "value": 3056
+    },
+    {
+      "rank": 42,
+      "town": "Trumbull",
+      "value": 3035
+    },
+    {
+      "rank": 43,
+      "town": "North Branford",
+      "value": 3030
+    },
+    {
+      "rank": 44,
+      "town": "Redding",
+      "value": 3003
+    },
+    {
+      "rank": 45,
+      "town": "Newtown",
+      "value": 2977
+    },
+    {
+      "rank": 46,
+      "town": "Stamford",
+      "value": 2970
+    },
+    {
+      "rank": 47,
+      "town": "Beacon Falls",
+      "value": 2840
+    },
+    {
+      "rank": 48,
+      "town": "Berlin",
+      "value": 2784
+    },
+    {
+      "rank": 49,
+      "town": "Branford",
+      "value": 2772
+    },
+    {
+      "rank": 50,
+      "town": "Tolland",
+      "value": 2734
+    },
+    {
+      "rank": 51,
+      "town": "Enfield",
+      "value": 2706
+    },
+    {
+      "rank": 52,
+      "town": "Killingly",
+      "value": 2669
+    },
+    {
+      "rank": 53,
+      "town": "Groton",
+      "value": 2655
+    },
+    {
+      "rank": 54,
+      "town": "Seymour",
+      "value": 2620
+    },
+    {
+      "rank": 55,
+      "town": "Bethany",
+      "value": 2536
+    },
+    {
+      "rank": 56,
+      "town": "Franklin",
+      "value": 2498
+    },
+    {
+      "rank": 57,
+      "town": "Orange",
+      "value": 2467
+    },
+    {
+      "rank": 58,
+      "town": "Union",
+      "value": 2455
+    },
+    {
+      "rank": 59,
+      "town": "Stafford",
+      "value": 2435
+    },
+    {
+      "rank": 60,
+      "town": "Windham",
+      "value": 2423
+    },
+    {
+      "rank": 61,
+      "town": "Meriden",
+      "value": 2414
+    },
+    {
+      "rank": 62,
+      "town": "Bloomfield",
+      "value": 2399
+    },
+    {
+      "rank": 63,
+      "town": "East Haddam",
+      "value": 2371
+    },
+    {
+      "rank": 64,
+      "town": "Windsor",
+      "value": 2364
+    },
+    {
+      "rank": 65,
+      "town": "Litchfield",
+      "value": 2359
+    },
+    {
+      "rank": 66,
+      "town": "Manchester",
+      "value": 2343
+    },
+    {
+      "rank": 67,
+      "town": "Woodbridge",
+      "value": 2313
+    },
+    {
+      "rank": 68,
+      "town": "Middlebury",
+      "value": 2267
+    },
+    {
+      "rank": 69,
+      "town": "Bristol",
+      "value": 2266
+    },
+    {
+      "rank": 70,
+      "town": "Putnam",
+      "value": 2241
+    },
+    {
+      "rank": 71,
+      "town": "East Granby",
+      "value": 2218
+    },
+    {
+      "rank": 72,
+      "town": "Greenwich",
+      "value": 2212
+    },
+    {
+      "rank": 73,
+      "town": "Plainville",
+      "value": 2188
+    },
+    {
+      "rank": 74,
+      "town": "Wolcott",
+      "value": 2183
+    },
+    {
+      "rank": 75,
+      "town": "Watertown",
+      "value": 2163
+    },
+    {
+      "rank": 76,
+      "town": "Lisbon",
+      "value": 2143
+    },
+    {
+      "rank": 77,
+      "town": "Sprague",
+      "value": 2134
+    },
+    {
+      "rank": 78,
+      "town": "Ledyard",
+      "value": 2090
+    },
+    {
+      "rank": 79,
+      "town": "Old Saybrook",
+      "value": 2054
+    },
+    {
+      "rank": 80,
+      "town": "New Milford",
+      "value": 2013
+    },
+    {
+      "rank": 81,
+      "town": "Torrington",
+      "value": 1927
+    },
+    {
+      "rank": 82,
+      "town": "Canton",
+      "value": 1777
+    },
+    {
+      "rank": 83,
+      "town": "Canaan",
+      "value": 1767
+    },
+    {
+      "rank": 84,
+      "town": "Bridgewater",
+      "value": 1765
+    },
+    {
+      "rank": 85,
+      "town": "Washington",
+      "value": 1741
+    },
+    {
+      "rank": 86,
+      "town": "Roxbury",
+      "value": 1722
+    },
+    {
+      "rank": 87,
+      "town": "West Haven",
+      "value": 1716
+    },
+    {
+      "rank": 88,
+      "town": "Derby",
+      "value": 1706
+    },
+    {
+      "rank": 89,
+      "town": "East Haven",
+      "value": 1699
+    },
+    {
+      "rank": 90,
+      "town": "Vernon",
+      "value": 1669
+    },
+    {
+      "rank": 91,
+      "town": "Old Lyme",
+      "value": 1664
+    },
+    {
+      "rank": 92,
+      "town": "Prospect",
+      "value": 1648
+    },
+    {
+      "rank": 93,
+      "town": "Haddam",
+      "value": 1644
+    },
+    {
+      "rank": 94,
+      "town": "Salisbury",
+      "value": 1644
+    },
+    {
+      "rank": 95,
+      "town": "Bozrah",
+      "value": 1621
+    },
+    {
+      "rank": 96,
+      "town": "Danbury",
+      "value": 1609
+    },
+    {
+      "rank": 97,
+      "town": "Ansonia",
+      "value": 1532
+    },
+    {
+      "rank": 98,
+      "town": "Coventry",
+      "value": 1529
+    },
+    {
+      "rank": 99,
+      "town": "Griswold",
+      "value": 1505
+    },
+    {
+      "rank": 100,
+      "town": "Bolton",
+      "value": 1466
+    },
+    {
+      "rank": 101,
+      "town": "Sharon",
+      "value": 1440
+    },
+    {
+      "rank": 102,
+      "town": "Simsbury",
+      "value": 1420
+    },
+    {
+      "rank": 103,
+      "town": "Somers",
+      "value": 1395
+    },
+    {
+      "rank": 104,
+      "town": "Granby",
+      "value": 1389
+    },
+    {
+      "rank": 105,
+      "town": "Monroe",
+      "value": 1379
+    },
+    {
+      "rank": 106,
+      "town": "Preston",
+      "value": 1377
+    },
+    {
+      "rank": 107,
+      "town": "Norfolk",
+      "value": 1309
+    },
+    {
+      "rank": 108,
+      "town": "Glastonbury",
+      "value": 1301
+    },
+    {
+      "rank": 109,
+      "town": "Colchester",
+      "value": 1265
+    },
+    {
+      "rank": 110,
+      "town": "Plymouth",
+      "value": 1260
+    },
+    {
+      "rank": 111,
+      "town": "Portland",
+      "value": 1259
+    },
+    {
+      "rank": 112,
+      "town": "Wethersfield",
+      "value": 1253
+    },
+    {
+      "rank": 113,
+      "town": "Montville",
+      "value": 1248
+    },
+    {
+      "rank": 114,
+      "town": "Suffield",
+      "value": 1239
+    },
+    {
+      "rank": 115,
+      "town": "Winchester",
+      "value": 1205
+    },
+    {
+      "rank": 116,
+      "town": "Easton",
+      "value": 1186
+    },
+    {
+      "rank": 117,
+      "town": "Mansfield",
+      "value": 1165
+    },
+    {
+      "rank": 118,
+      "town": "Essex",
+      "value": 1162
+    },
+    {
+      "rank": 119,
+      "town": "Westbrook",
+      "value": 1154
+    },
+    {
+      "rank": 120,
+      "town": "Marlborough",
+      "value": 1112
+    },
+    {
+      "rank": 121,
+      "town": "Newington",
+      "value": 1038
+    },
+    {
+      "rank": 122,
+      "town": "Warren",
+      "value": 1021
+    },
+    {
+      "rank": 123,
+      "town": "Lyme",
+      "value": 1020
+    },
+    {
+      "rank": 124,
+      "town": "Burlington",
+      "value": 1008
+    },
+    {
+      "rank": 125,
+      "town": "East Hartford",
+      "value": 961
+    },
+    {
+      "rank": 126,
+      "town": "New Hartford",
+      "value": 943
+    },
+    {
+      "rank": 127,
+      "town": "Cromwell",
+      "value": 931
+    },
+    {
+      "rank": 128,
+      "town": "Thompson",
+      "value": 850
+    },
+    {
+      "rank": 129,
+      "town": "Durham",
+      "value": 840
+    },
+    {
+      "rank": 130,
+      "town": "Madison",
+      "value": 834
+    },
+    {
+      "rank": 131,
+      "town": "Hebron",
+      "value": 810
+    },
+    {
+      "rank": 132,
+      "town": "Sterling",
+      "value": 800
+    },
+    {
+      "rank": 133,
+      "town": "Sherman",
+      "value": 792
+    },
+    {
+      "rank": 134,
+      "town": "Scotland",
+      "value": 750
+    },
+    {
+      "rank": 135,
+      "town": "Lebanon",
+      "value": 728
+    },
+    {
+      "rank": 136,
+      "town": "Ellington",
+      "value": 724
+    },
+    {
+      "rank": 137,
+      "town": "Wallingford",
+      "value": 711
+    },
+    {
+      "rank": 138,
+      "town": "Cornwall",
+      "value": 686
+    },
+    {
+      "rank": 139,
+      "town": "Middlefield",
+      "value": 675
+    },
+    {
+      "rank": 140,
+      "town": "Brooklyn",
+      "value": 661
+    },
+    {
+      "rank": 141,
+      "town": "Avon",
+      "value": 654
+    },
+    {
+      "rank": 142,
+      "town": "Salem",
+      "value": 626
+    },
+    {
+      "rank": 143,
+      "town": "Pomfret",
+      "value": 597
+    },
+    {
+      "rank": 144,
+      "town": "Woodstock",
+      "value": 597
+    },
+    {
+      "rank": 145,
+      "town": "North Canaan",
+      "value": 584
+    },
+    {
+      "rank": 146,
+      "town": "East Windsor",
+      "value": 521
+    },
+    {
+      "rank": 147,
+      "town": "Harwinton",
+      "value": 517
+    },
+    {
+      "rank": 148,
+      "town": "Killingworth",
+      "value": 495
+    },
+    {
+      "rank": 149,
+      "town": "Deep River",
+      "value": 437
+    },
+    {
+      "rank": 150,
+      "town": "Weston",
+      "value": 419
+    },
+    {
+      "rank": 151,
+      "town": "Ashford",
+      "value": 409
+    },
+    {
+      "rank": 152,
+      "town": "Barkhamsted",
+      "value": 324
+    },
+    {
+      "rank": 153,
+      "town": "Goshen",
+      "value": 278
+    },
+    {
+      "rank": 154,
+      "town": "Shelton",
+      "value": 247
+    },
+    {
+      "rank": 155,
+      "town": "Morris",
+      "value": 242
+    },
+    {
+      "rank": 156,
+      "town": "Willington",
+      "value": 238
+    },
+    {
+      "rank": 157,
+      "town": "Kent",
+      "value": 206
+    },
+    {
+      "rank": 158,
+      "town": "Voluntown",
+      "value": 179
+    },
+    {
+      "rank": 159,
+      "town": "Eastford",
+      "value": 163
+    },
+    {
+      "rank": 160,
+      "town": "Plainfield",
+      "value": 162
+    },
+    {
+      "rank": 161,
+      "town": "Chester",
+      "value": 160
+    },
+    {
+      "rank": 162,
+      "town": "Hartland",
+      "value": 128
+    },
+    {
+      "rank": 163,
+      "town": "Andover",
+      "value": 116
+    },
+    {
+      "rank": 164,
+      "town": "Canterbury",
+      "value": 96
+    },
+    {
+      "rank": 165,
+      "town": "Southbury",
+      "value": 90
+    },
+    {
+      "rank": 166,
+      "town": "Chaplin",
+      "value": 35
+    },
+    {
+      "rank": 167,
+      "town": "Hampton",
+      "value": 14
+    },
+    {
+      "rank": 168,
+      "town": "Columbia",
+      "value": 8
+    },
+    {
+      "rank": 169,
+      "town": "Colebrook",
+      "value": 0
+    }
+  ]
+}
