@@ -44,6 +44,7 @@
   "median_rent:How expensive is renting in Connecticut compared to the rest of America?:2024:bf7600e162": "2026-10-05T20:28:06+00:00",
   "median_rent:How expensive is renting in Connecticut compared to the rest of America?:2024:c7da359825": "2026-10-05T18:26:36+00:00",
   "median_rent:How expensive is renting in Connecticut compared to the rest of America?:2024:e70060ea05": "2026-10-05T18:51:45+00:00",
+  "median_rent:How expensive is renting in Connecticut compared to the rest of America?:2025:38d43640be": "2026-12-30T00:09:42+00:00",
   "median_rent:How expensive is renting in Connecticut compared to the rest of America?:2025:58ee2326e3": "2026-11-11T05:29:13+00:00",
   "median_rent:How expensive is renting in Connecticut compared to the rest of America?:2025:9715d0f91b": "2026-11-30T22:26:24+00:00",
   "mill_rates:Which Connecticut town has the highest property tax rate?:FY2027": "2026-10-05T18:21:48+00:00",
@@ -181,5 +182,6 @@
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-27:07eccb496b": "2026-12-28T00:39:20+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-27:726f3a0fc5": "2026-12-28T18:39:13+00:00",
   "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-28:644b147dd4": "2026-12-29T10:30:33+00:00",
-  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-28:693556f45f": "2026-12-29T02:12:29+00:00"
+  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-28:693556f45f": "2026-12-29T02:12:29+00:00",
+  "weather_anomaly:Is Connecticut running warmer or colder than normal?:2026-12-29:a2adfe5a99": "2026-12-30T00:10:07+00:00"
 }

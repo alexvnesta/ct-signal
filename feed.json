@@ -6,26 +6,6 @@
   "items": [
     {
       "_tags": [
-        "local-finance"
-      ],
-      "content_text": "At the end of fiscal 2023, West Hartford carried $7,023 in bonded long-term debt per resident, the highest of 169 Connecticut towns (statewide town median: $1,741).",
-      "date_published": "2026-12-29T17:12:06+00:00",
-      "id": "https://ctsignal.org/story/f38a0fb3572a",
-      "title": "Which Connecticut towns carry the most bonded debt per resident?",
-      "url": "https://ctsignal.org/story/f38a0fb3572a"
-    },
-    {
-      "_tags": [
-        "local-finance"
-      ],
-      "content_text": "Mansfield had 60.1% of its total property assessment listed as tax-exempt in 2023, the highest of 169 Connecticut towns (statewide median: 7.8%).",
-      "date_published": "2026-12-29T15:51:05+00:00",
-      "id": "https://ctsignal.org/story/06a9b9f00dfa",
-      "title": "Where is the largest share of Connecticut property tax-exempt?",
-      "url": "https://ctsignal.org/story/06a9b9f00dfa"
-    },
-    {
-      "_tags": [
         "weather"
       ],
       "attachments": [
@@ -35,12 +15,66 @@
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
-      "content_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-28 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: NPR \u2014 Several dead as powerful storm hits East Coast with rain and snow",
-      "date_published": "2026-12-29T10:30:33+00:00",
+      "content_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-29 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: CT Examiner \u2014 High Winds, Heavy Rain Batter State as Second Nor\u2019easter Hits",
+      "date_published": "2026-12-30T00:10:07+00:00",
       "id": "https://ctsignal.org/story/0785479c5e31",
       "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
       "title": "Is Connecticut running warmer or colder than normal?",
       "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
+        "housing"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 145627,
+          "url": "https://ctsignal.org/assets/story-0125297ea839.png"
+        }
+      ],
+      "content_text": "Connecticut's median gross rent was $1,679 in 2025, the 15th-highest of 52 peers. Source: Google News (CT) \u2014 Report: Families earning less than $100,000 considered \u2018low income'; struggle to find housing in CT - NBC Connecticut",
+      "date_published": "2026-12-30T00:09:42+00:00",
+      "id": "https://ctsignal.org/story/0125297ea839",
+      "image": "https://ctsignal.org/assets/story-0125297ea839.png",
+      "title": "How expensive is renting in Connecticut compared to the rest of America?",
+      "url": "https://ctsignal.org/story/0125297ea839"
+    },
+    {
+      "_tags": [
+        "local-finance"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 139049,
+          "url": "https://ctsignal.org/assets/story-f38a0fb3572a.png"
+        }
+      ],
+      "content_text": "At the end of fiscal 2023, West Hartford carried $7,023 in bonded long-term debt per resident, the highest of 169 Connecticut towns (statewide town median: $1,741).",
+      "date_published": "2026-12-29T17:12:06+00:00",
+      "id": "https://ctsignal.org/story/f38a0fb3572a",
+      "image": "https://ctsignal.org/assets/story-f38a0fb3572a.png",
+      "title": "Which Connecticut towns carry the most bonded debt per resident?",
+      "url": "https://ctsignal.org/story/f38a0fb3572a"
+    },
+    {
+      "_tags": [
+        "local-finance"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 140142,
+          "url": "https://ctsignal.org/assets/story-06a9b9f00dfa.png"
+        }
+      ],
+      "content_text": "Mansfield had 60.1% of its total property assessment listed as tax-exempt in 2023, the highest of 169 Connecticut towns (statewide median: 7.8%).",
+      "date_published": "2026-12-29T15:51:05+00:00",
+      "id": "https://ctsignal.org/story/06a9b9f00dfa",
+      "image": "https://ctsignal.org/assets/story-06a9b9f00dfa.png",
+      "title": "Where is the largest share of Connecticut property tax-exempt?",
+      "url": "https://ctsignal.org/story/06a9b9f00dfa"
     },
     {
       "_tags": [
@@ -95,24 +129,6 @@
       "image": "https://ctsignal.org/assets/story-916a9da3173f.png",
       "title": "What do Connecticut households earn compared with the rest of the country?",
       "url": "https://ctsignal.org/story/916a9da3173f"
-    },
-    {
-      "_tags": [
-        "housing"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 145627,
-          "url": "https://ctsignal.org/assets/story-0125297ea839.png"
-        }
-      ],
-      "content_text": "Connecticut's median gross rent was $1,679 in 2025, the 15th-highest of 52 peers. Census margin of error added; the estimate did not change. Source: CT Examiner \u2014 As Rents Rise, College Residence Jobs Offer a Housing Lifeline",
-      "date_published": "2026-12-26T04:15:25+00:00",
-      "id": "https://ctsignal.org/story/0125297ea839",
-      "image": "https://ctsignal.org/assets/story-0125297ea839.png",
-      "title": "How expensive is renting in Connecticut compared to the rest of America?",
-      "url": "https://ctsignal.org/story/0125297ea839"
     },
     {
       "_tags": [
