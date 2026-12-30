@@ -6,12 +6,30 @@
   "items": [
     {
       "_tags": [
+        "housing"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 145261,
+          "url": "https://ctsignal.org/assets/story-5db571f537f4.png"
+        }
+      ],
+      "content_text": "Stamford permitted 1,564 new housing units in 2025, leading 169 Connecticut towns (9,834 units permitted statewide). Source: Google News (CT) \u2014 New Housing Permits Rise In Weston, Redding And Easton In 2026: See The Numbers - Patch",
+      "date_published": "2026-12-30T21:49:59+00:00",
+      "id": "https://ctsignal.org/story/5db571f537f4",
+      "image": "https://ctsignal.org/assets/story-5db571f537f4.png",
+      "title": "Which Connecticut towns permitted the most new housing?",
+      "url": "https://ctsignal.org/story/5db571f537f4"
+    },
+    {
+      "_tags": [
         "equity"
       ],
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 154795,
+          "size_in_bytes": 154642,
           "url": "https://ctsignal.org/assets/story-797faed5a836.png"
         }
       ],
@@ -29,7 +47,7 @@
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 137699,
+          "size_in_bytes": 138154,
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
@@ -327,24 +345,6 @@
       "image": "https://ctsignal.org/assets/story-9089da248fbd.png",
       "title": "Are working-age Americans in the labor force?",
       "url": "https://ctsignal.org/story/9089da248fbd"
-    },
-    {
-      "_tags": [
-        "housing"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 145261,
-          "url": "https://ctsignal.org/assets/story-5db571f537f4.png"
-        }
-      ],
-      "content_text": "Stamford permitted 1,564 new housing units in 2025, leading 169 Connecticut towns (9,834 units permitted statewide). Source: CT News Junkie \u2014 CT Housing Needs Report Sets Target Of Nearly 144,000 New Units Over 10 Years",
-      "date_published": "2026-12-02T21:40:52+00:00",
-      "id": "https://ctsignal.org/story/5db571f537f4",
-      "image": "https://ctsignal.org/assets/story-5db571f537f4.png",
-      "title": "Which Connecticut towns permitted the most new housing?",
-      "url": "https://ctsignal.org/story/5db571f537f4"
     },
     {
       "_tags": [
