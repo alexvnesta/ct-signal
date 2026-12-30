@@ -6,6 +6,24 @@
   "items": [
     {
       "_tags": [
+        "equity"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 154795,
+          "url": "https://ctsignal.org/assets/story-797faed5a836.png"
+        }
+      ],
+      "content_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers. Source: NPR \u2014 How the social safety net has shrunk under Trump",
+      "date_published": "2026-12-30T15:48:53+00:00",
+      "id": "https://ctsignal.org/story/797faed5a836",
+      "image": "https://ctsignal.org/assets/story-797faed5a836.png",
+      "title": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
+      "url": "https://ctsignal.org/story/797faed5a836"
+    },
+    {
+      "_tags": [
         "weather"
       ],
       "attachments": [
@@ -15,8 +33,8 @@
           "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
         }
       ],
-      "content_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-29 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: CT Examiner \u2014 High Winds, Heavy Rain Batter State as Second Nor\u2019easter Hits",
-      "date_published": "2026-12-30T00:10:07+00:00",
+      "content_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-29 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 More Snow Forecast For CT: Here's When, What To Know - Patch",
+      "date_published": "2026-12-30T15:48:49+00:00",
       "id": "https://ctsignal.org/story/0785479c5e31",
       "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
       "title": "Is Connecticut running warmer or colder than normal?",
@@ -147,24 +165,6 @@
       "image": "https://ctsignal.org/assets/story-517fafa716bc.png",
       "title": "Are Connecticut homes expensive by national standards?",
       "url": "https://ctsignal.org/story/517fafa716bc"
-    },
-    {
-      "_tags": [
-        "equity"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 154795,
-          "url": "https://ctsignal.org/assets/story-797faed5a836.png"
-        }
-      ],
-      "content_text": "9.1% of Connecticut residents live below the poverty line (2025), the 6th-lowest of 52 peers. Census margin of error added; the estimate did not change. Source: CT Mirror \u2014 CT\u2019s food insecurity crisis needs a two-prong response",
-      "date_published": "2026-12-26T04:15:25+00:00",
-      "id": "https://ctsignal.org/story/797faed5a836",
-      "image": "https://ctsignal.org/assets/story-797faed5a836.png",
-      "title": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
-      "url": "https://ctsignal.org/story/797faed5a836"
     },
     {
       "_tags": [
