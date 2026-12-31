@@ -1,10 +1,10 @@
 {
   "cards": [
     {
-      "answer_text": "Connecticut ran 7.8\u00b0F warmer than normal over the 30 days ending 2026-12-30 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
+      "answer_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-30 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals.",
       "answer_values": {
         "date": "2026-12-30",
-        "value": 7.8
+        "value": 7.9
       },
       "cache": false,
       "chart": {
@@ -190,6 +190,11 @@
               "value": 9.5
             },
             {
+              "date": "2026-12-30",
+              "series": "Bradley Intl",
+              "value": 5.0
+            },
+            {
               "date": "2026-12-01",
               "series": "Danbury",
               "value": 1.0
@@ -300,6 +305,16 @@
               "value": 31.0
             },
             {
+              "date": "2026-12-25",
+              "series": "Danbury",
+              "value": 18.0
+            },
+            {
+              "date": "2026-12-26",
+              "series": "Danbury",
+              "value": 6.5
+            },
+            {
               "date": "2026-12-27",
               "series": "Danbury",
               "value": 5.5
@@ -313,6 +328,11 @@
               "date": "2026-12-29",
               "series": "Danbury",
               "value": 8.0
+            },
+            {
+              "date": "2026-12-30",
+              "series": "Danbury",
+              "value": 7.5
             }
           ]
         },
@@ -394,15 +414,15 @@
       "citations": [
         "https://data.rcc-acis.org/StnData"
       ],
-      "generated_at": "2026-12-31T02:12:33+00:00",
+      "generated_at": "2026-12-31T10:16:48+00:00",
       "headline": {
-        "id": "1d0341e36a97",
-        "published": "Wed, 30 Dec 2026 16:36:32 GMT",
-        "published_sort": 1798648592,
-        "source": "Google News (CT)",
+        "id": "16f2613a615f",
+        "published": "Mon, 28 Dec 2026 21:23:25 +0000",
+        "published_sort": 1798493005,
+        "source": "CT Examiner",
         "stream": "ct",
-        "title": "How much snow fell in Connecticut? Some towns see season's first measurable snowfall - CT Insider",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQm5LX0twNFN6NHMwODN1SURoVnpKS09EdVVtTTgycWZWX05SbXR4WlMwendTRTJlVGVGNldBZUlxYjF4UmdTMHI4TlQ3UkZPZjZoUzBwYmY5U0kwWFFDaVhEZlNsbEVYNzA0alR3Qk5HUnhDNzdqcDlPUUkwQmdOdWJYQjBCbFpEMkU3czFtWWxYYVFGSFd3?oc=5"
+        "title": "High Winds, Heavy Rain Batter State as Second Nor\u2019easter Hits",
+        "url": "https://ctexaminer.com/2026/12/28/high-winds-heavy-rain-batter-state-as-second-noreaster-hits/"
       },
       "id": "0785479c5e31",
       "indicator": "weather_anomaly",
@@ -36948,5 +36968,5 @@
       "topic": "equity"
     }
   ],
-  "generated_at": "2026-12-31T02:12:33+00:00"
+  "generated_at": "2026-12-31T10:16:48+00:00"
 }
