@@ -6,12 +6,30 @@
   "items": [
     {
       "_tags": [
+        "weather"
+      ],
+      "attachments": [
+        {
+          "mime_type": "image/png",
+          "size_in_bytes": 138154,
+          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
+        }
+      ],
+      "content_text": "Connecticut ran 7.8\u00b0F warmer than normal over the 30 days ending 2026-12-30 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 How much snow fell in Connecticut? Some towns see season's first measurable snowfall - CT Insider",
+      "date_published": "2026-12-31T02:12:33+00:00",
+      "id": "https://ctsignal.org/story/0785479c5e31",
+      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
+      "title": "Is Connecticut running warmer or colder than normal?",
+      "url": "https://ctsignal.org/story/0785479c5e31"
+    },
+    {
+      "_tags": [
         "housing"
       ],
       "attachments": [
         {
           "mime_type": "image/png",
-          "size_in_bytes": 145261,
+          "size_in_bytes": 145818,
           "url": "https://ctsignal.org/assets/story-5db571f537f4.png"
         }
       ],
@@ -39,24 +57,6 @@
       "image": "https://ctsignal.org/assets/story-797faed5a836.png",
       "title": "How many Connecticut residents live below the poverty line compared with the rest of the country?",
       "url": "https://ctsignal.org/story/797faed5a836"
-    },
-    {
-      "_tags": [
-        "weather"
-      ],
-      "attachments": [
-        {
-          "mime_type": "image/png",
-          "size_in_bytes": 138154,
-          "url": "https://ctsignal.org/assets/story-0785479c5e31.png"
-        }
-      ],
-      "content_text": "Connecticut ran 7.9\u00b0F warmer than normal over the 30 days ending 2026-12-29 \u2014 measured at Bradley International and Danbury, each against its own 1991-2020 normals. Source: Google News (CT) \u2014 More Snow Forecast For CT: Here's When, What To Know - Patch",
-      "date_published": "2026-12-30T15:48:49+00:00",
-      "id": "https://ctsignal.org/story/0785479c5e31",
-      "image": "https://ctsignal.org/assets/story-0785479c5e31.png",
-      "title": "Is Connecticut running warmer or colder than normal?",
-      "url": "https://ctsignal.org/story/0785479c5e31"
     },
     {
       "_tags": [
