@@ -998,11 +998,11 @@
       "value": "5.1%"
     },
     {
-      "date": "2025",
+      "date": "2024",
       "id": "median_home_value",
       "n": 52,
-      "rank": 18,
-      "rank_label": "18th-highest",
+      "rank": 19,
+      "rank_label": "19th-highest",
       "strip": {
         "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
         "background": "transparent",
@@ -1039,367 +1039,367 @@
           "values": [
             {
               "highlight": false,
-              "moe": 16299.0,
+              "moe": 14013.0,
               "rank": 1,
               "state": "Hawaii",
-              "value": 901500.0
+              "value": 875900.0
             },
             {
               "highlight": false,
-              "moe": 3949.0,
+              "moe": 3644.0,
               "rank": 2,
               "state": "California",
-              "value": 770700.0
+              "value": 759500.0
             },
             {
               "highlight": false,
-              "moe": 24713.0,
+              "moe": 25632.0,
               "rank": 3,
               "state": "District of Columbia",
-              "value": 715500.0
+              "value": 733400.0
             },
             {
               "highlight": false,
-              "moe": 4178.0,
+              "moe": 3979.0,
               "rank": 4,
               "state": "Massachusetts",
-              "value": 626900.0
+              "value": 607400.0
             },
             {
               "highlight": false,
-              "moe": 4205.0,
+              "moe": 3897.0,
               "rank": 5,
               "state": "Washington",
-              "value": 605600.0
+              "value": 602200.0
             },
             {
               "highlight": false,
-              "moe": 5009.0,
+              "moe": 3773.0,
               "rank": 6,
               "state": "Colorado",
-              "value": 567600.0
+              "value": 574600.0
             },
             {
               "highlight": false,
-              "moe": 4242.0,
+              "moe": 6188.0,
               "rank": 7,
               "state": "Utah",
-              "value": 543400.0
+              "value": 545200.0
             },
             {
               "highlight": false,
-              "moe": 3638.0,
+              "moe": 3618.0,
               "rank": 8,
-              "state": "New Jersey",
-              "value": 530800.0
-            },
-            {
-              "highlight": false,
-              "moe": 4066.0,
-              "rank": 9,
               "state": "Oregon",
-              "value": 507900.0
+              "value": 497500.0
             },
             {
               "highlight": false,
-              "moe": 8193.0,
+              "moe": 2982.0,
+              "rank": 9,
+              "state": "New Jersey",
+              "value": 496000.0
+            },
+            {
+              "highlight": false,
+              "moe": 6138.0,
               "rank": 10,
               "state": "New Hampshire",
-              "value": 487100.0
+              "value": 458800.0
             },
             {
               "highlight": false,
-              "moe": 8075.0,
+              "moe": 6647.0,
               "rank": 11,
               "state": "Rhode Island",
-              "value": 478700.0
+              "value": 455700.0
             },
             {
               "highlight": false,
-              "moe": 5866.0,
+              "moe": 3836.0,
               "rank": 12,
-              "state": "New York",
-              "value": 470900.0
-            },
-            {
-              "highlight": false,
-              "moe": 5404.0,
-              "rank": 13,
               "state": "Nevada",
-              "value": 459400.0
+              "value": 455500.0
             },
             {
               "highlight": false,
-              "moe": 6135.0,
+              "moe": 3718.0,
+              "rank": 13,
+              "state": "New York",
+              "value": 449800.0
+            },
+            {
+              "highlight": false,
+              "moe": 5301.0,
               "rank": 14,
               "state": "Idaho",
-              "value": 457800.0
+              "value": 446400.0
             },
             {
               "highlight": false,
-              "moe": 3662.0,
+              "moe": 3089.0,
               "rank": 15,
               "state": "Maryland",
-              "value": 445800.0
+              "value": 436300.0
             },
             {
               "highlight": false,
-              "moe": 2683.0,
+              "moe": 2728.0,
               "rank": 16,
               "state": "Arizona",
-              "value": 427600.0
+              "value": 426000.0
             },
             {
               "highlight": false,
-              "moe": 6599.0,
+              "moe": 10246.0,
               "rank": 17,
               "state": "Montana",
-              "value": 427500.0
+              "value": 425400.0
+            },
+            {
+              "highlight": false,
+              "moe": 3411.0,
+              "rank": 18,
+              "state": "Virginia",
+              "value": 403500.0
             },
             {
               "highlight": true,
-              "moe": 4096.0,
-              "rank": 18,
-              "state": "Connecticut",
-              "value": 423900.0
-            },
-            {
-              "highlight": false,
-              "moe": 3315.0,
+              "moe": 3745.0,
               "rank": 19,
-              "state": "Virginia",
-              "value": 422600.0
+              "state": "Connecticut",
+              "value": 396900.0
             },
             {
               "highlight": false,
-              "moe": 2125.0,
+              "moe": 1617.0,
               "rank": 20,
               "state": "Florida",
-              "value": 396700.0
+              "value": 396900.0
             },
             {
               "highlight": false,
-              "moe": 7385.0,
+              "moe": 7020.0,
               "rank": 21,
-              "state": "Delaware",
-              "value": 392600.0
-            },
-            {
-              "highlight": false,
-              "moe": 8954.0,
-              "rank": 22,
               "state": "Alaska",
-              "value": 385100.0
+              "value": 376500.0
             },
             {
               "highlight": false,
-              "moe": 5877.0,
+              "moe": 4972.0,
+              "rank": 22,
+              "state": "Delaware",
+              "value": 371600.0
+            },
+            {
+              "highlight": false,
+              "moe": 7277.0,
               "rank": 23,
-              "state": "Maine",
-              "value": 370300.0
-            },
-            {
-              "highlight": false,
-              "moe": 8499.0,
-              "rank": 24,
               "state": "Vermont",
-              "value": 359800.0
+              "value": 352800.0
             },
             {
               "highlight": false,
-              "moe": 9475.0,
-              "rank": 25,
-              "state": "Wyoming",
-              "value": 357300.0
-            },
-            {
-              "highlight": false,
-              "moe": 2300.0,
-              "rank": 26,
+              "moe": 1807.0,
+              "rank": 24,
               "state": "Minnesota",
-              "value": 353800.0
+              "value": 344600.0
             },
             {
               "highlight": false,
-              "moe": 2425.0,
-              "rank": 27,
+              "moe": 2287.0,
+              "rank": 25,
               "state": "Georgia",
-              "value": 346500.0
+              "value": 343300.0
             },
             {
               "highlight": false,
-              "moe": 2737.0,
+              "moe": 4987.0,
+              "rank": 26,
+              "state": "Maine",
+              "value": 341900.0
+            },
+            {
+              "highlight": false,
+              "moe": 8452.0,
+              "rank": 27,
+              "state": "Wyoming",
+              "value": 339500.0
+            },
+            {
+              "highlight": false,
+              "moe": 1908.0,
               "rank": 28,
               "state": "North Carolina",
-              "value": 342800.0
+              "value": 333000.0
             },
             {
               "highlight": false,
-              "moe": 3027.0,
+              "moe": 2448.0,
               "rank": 29,
               "state": "Tennessee",
-              "value": 341200.0
+              "value": 332600.0
             },
             {
               "highlight": false,
-              "moe": 1418.0,
+              "moe": 1780.0,
               "rank": 30,
               "state": "Texas",
-              "value": 318100.0
+              "value": 313200.0
             },
             {
               "highlight": false,
-              "moe": 2156.0,
+              "moe": 3303.0,
               "rank": 31,
-              "state": "Wisconsin",
-              "value": 316500.0
-            },
-            {
-              "highlight": false,
-              "moe": 3027.0,
-              "rank": 32,
               "state": "South Carolina",
-              "value": 306200.0
+              "value": 299500.0
             },
             {
               "highlight": false,
-              "moe": 6467.0,
+              "moe": 1862.0,
+              "rank": 32,
+              "state": "Wisconsin",
+              "value": 294700.0
+            },
+            {
+              "highlight": false,
+              "moe": 6421.0,
               "rank": 33,
               "state": "South Dakota",
-              "value": 299100.0
+              "value": 289600.0
             },
             {
               "highlight": false,
-              "moe": 1931.0,
+              "moe": 1768.0,
               "rank": 34,
               "state": "Illinois",
-              "value": 294400.0
+              "value": 280700.0
             },
             {
               "highlight": false,
-              "moe": 5069.0,
+              "moe": 4338.0,
               "rank": 35,
               "state": "New Mexico",
-              "value": 293400.0
+              "value": 279900.0
             },
             {
               "highlight": false,
-              "moe": 1766.0,
+              "moe": 1517.0,
               "rank": 36,
               "state": "Pennsylvania",
-              "value": 292400.0
+              "value": 277600.0
             },
             {
               "highlight": false,
-              "moe": 6105.0,
+              "moe": 5332.0,
               "rank": 37,
               "state": "North Dakota",
-              "value": 281700.0
+              "value": 266100.0
             },
             {
               "highlight": false,
-              "moe": 3160.0,
+              "moe": 3117.0,
               "rank": 38,
               "state": "Nebraska",
-              "value": 279200.0
+              "value": 263100.0
             },
             {
               "highlight": false,
-              "moe": 2495.0,
+              "moe": 2059.0,
               "rank": 39,
               "state": "Missouri",
-              "value": 271400.0
+              "value": 254400.0
             },
             {
               "highlight": false,
-              "moe": 1932.0,
+              "moe": 1616.0,
               "rank": 40,
               "state": "Michigan",
-              "value": 269500.0
+              "value": 254200.0
             },
             {
               "highlight": false,
-              "moe": 2289.0,
+              "moe": 1916.0,
               "rank": 41,
               "state": "Indiana",
-              "value": 255200.0
+              "value": 243500.0
             },
             {
               "highlight": false,
-              "moe": 1892.0,
+              "moe": 1395.0,
               "rank": 42,
               "state": "Ohio",
-              "value": 254100.0
+              "value": 239800.0
             },
             {
               "highlight": false,
-              "moe": 4302.0,
+              "moe": 2937.0,
               "rank": 43,
               "state": "Kansas",
-              "value": 252600.0
+              "value": 238700.0
             },
             {
               "highlight": false,
-              "moe": 3108.0,
+              "moe": 2461.0,
               "rank": 44,
               "state": "Alabama",
-              "value": 246500.0
+              "value": 233300.0
             },
             {
               "highlight": false,
-              "moe": 2467.0,
+              "moe": 2299.0,
               "rank": 45,
-              "state": "Kentucky",
-              "value": 242000.0
-            },
-            {
-              "highlight": false,
-              "moe": 2264.0,
-              "rank": 46,
               "state": "Iowa",
-              "value": 237000.0
+              "value": 227300.0
             },
             {
               "highlight": false,
-              "moe": 2384.0,
+              "moe": 2611.0,
+              "rank": 46,
+              "state": "Kentucky",
+              "value": 226000.0
+            },
+            {
+              "highlight": false,
+              "moe": 2575.0,
               "rank": 47,
-              "state": "Oklahoma",
-              "value": 234000.0
-            },
-            {
-              "highlight": false,
-              "moe": 2979.0,
-              "rank": 48,
               "state": "Louisiana",
-              "value": 231800.0
+              "value": 223200.0
             },
             {
               "highlight": false,
-              "moe": 3677.0,
+              "moe": 2147.0,
+              "rank": 48,
+              "state": "Oklahoma",
+              "value": 222100.0
+            },
+            {
+              "highlight": false,
+              "moe": 3253.0,
               "rank": 49,
               "state": "Arkansas",
-              "value": 228400.0
+              "value": 215600.0
             },
             {
               "highlight": false,
-              "moe": 4627.0,
+              "moe": 3787.0,
               "rank": 50,
               "state": "Mississippi",
-              "value": 192700.0
+              "value": 186500.0
             },
             {
               "highlight": false,
-              "moe": 4940.0,
+              "moe": 2594.0,
               "rank": 51,
               "state": "West Virginia",
-              "value": 176300.0
+              "value": 170800.0
             },
             {
               "highlight": false,
-              "moe": 1837.0,
+              "moe": 1869.0,
               "rank": 52,
               "state": "Puerto Rico",
-              "value": 152800.0
+              "value": 142100.0
             }
           ]
         },
@@ -1523,7 +1523,7 @@
       },
       "title": "Median home value",
       "topic": "housing",
-      "value": "$423,900"
+      "value": "$396,900"
     },
     {
       "date": "2025",
